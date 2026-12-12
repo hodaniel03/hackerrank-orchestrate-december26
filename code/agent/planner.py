@@ -54,6 +54,26 @@ def _limit_for(ctx: CaseContext, scope_id: str, ad_id: str) -> Optional[dict]:
     return rows[-1]
 
 
+def _signed_terms(ctx: CaseContext, scope_id: str, ad_id: str, block: bool):
+    """Latest visible limit row carrying usable signed block/finance terms for the current booking."""
+    from . import data
+
+    as_of = ctx.req["as_of"]
+    rows = [l for l in data.limits_by_scope().get(scope_id, [])
+            if l["ad_id"] == ad_id and l["reported_on"] <= as_of and l["effective_on"] <= as_of
+            and "Not approved for the current booking" not in l["reason"] and not R.is_superseded(l["reason"])]
+    for l in sorted(rows, key=lambda l: (l["effective_on"], l["reported_on"], l["limit_id"]), reverse=True):
+        if block:
+            p = R.parse_block_price(l["reason"])
+            if p is not None:
+                return l, p, None
+        else:
+            ft = R.parse_finance_terms(l["reason"])
+            if ft:
+                return l, ft[0], ft[1]
+    return None, None, None
+
+
 def apply_value_overrides(ctx: CaseContext, rr: R.RequestRules) -> None:
     """Per-ad signed contribution from the request text (net_value cases without a value column)."""
     if not rr.per_ad_value:
@@ -117,15 +137,9 @@ def make_plan(ctx: CaseContext, rr: R.RequestRules, creative_ok: Optional[dict] 
     if rr.block_mode or rr.alternatives_mode:
         projs: list[Projection] = []
         for c in pool:
-            lim = _limit_for(ctx, c.scope_id, c.ad_id)
+            lim, price, contrib = _signed_terms(ctx, c.scope_id, c.ad_id, rr.block_mode)
             if lim is None:
                 continue
-            if rr.block_mode:
-                price = R.parse_block_price(lim["reason"])
-                contrib = None
-            else:
-                ft = R.parse_finance_terms(lim["reason"])
-                price, contrib = (ft if ft else (None, None))
             if price is None or not c.spend:
                 continue
             proj = math.floor(price * c.outcomes / c.spend + 1e-9)

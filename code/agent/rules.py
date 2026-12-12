@@ -122,8 +122,10 @@ def parse(question: str) -> RequestRules:
         r.family.append("audit")
 
     r.test_requested = bool(re.search(
-        r"\b(A/B test|follow-up test|propose (?:a|one|an)[^.]*test|test (?:a|one|the)|comparison|experiment|"
-        r"how would you test|what should happen to the test|isolate)\b", q, re.I))
+        r"\b(A/B test|A/B design|follow-up test|future test|testable|propose (?:a|one|an)[^.]*test|"
+        r"test (?:a|one|the)|recommend a comparison|proposed creative comparison|specify the comparison|"
+        r"experiment|trial possible|how would you test|what should happen to the test|isolate|justify switching|"
+        r"would justify switching)\b", q, re.I))
     r.wants_timestamp = bool(re.search(r"timestamp|image detail|line of copy", q, re.I))
     r.wants_peer_idea = bool(re.search(r"idea from the peer|peer creative|borrow", q, re.I))
     r.wants_completed_arms = bool(re.search(r"completed arms|completed trial|finished test|completed comparison|"

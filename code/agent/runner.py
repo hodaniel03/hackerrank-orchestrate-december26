@@ -9,7 +9,7 @@ import os
 import time
 from typing import Optional
 
-from . import compose as C, data, engine, planner as P, rules as R
+from . import compose as C, data, engine, planner as P, rules as R, testplan
 
 
 class Trace:
@@ -75,7 +75,8 @@ def run_case(req: dict, creative=None, polisher=None, trace_dir: Optional[str] =
     for k, note in creative_notes.items():
         crecs += note.get("recommendations", [])
         refs += note.get("refs", [])
-    want_test = rr.test_requested or rr.draft_test_question or rr.test_per_arm_usd is not None
+    slot_opts, slot_src = testplan.case_slot_options(ctx)
+    want_test = bool(rr.test_requested or rr.draft_test_question or rr.test_per_arm_usd is not None or slot_opts)
     if rr.zero_count_test_ad:
         zc = [c for c in ctx.candidates if c.ad_id == rr.zero_count_test_ad and c.outcome_status == "confirmed"]
         want_test = bool(zc) and all(c.outcomes == 0 for c in zc)
@@ -84,7 +85,43 @@ def run_case(req: dict, creative=None, polisher=None, trace_dir: Optional[str] =
         element = (seg_recs[0]["proposed_change"] if seg_recs else
                    (f"the change asked in the draft question ({rr.draft_test_question})" if rr.draft_test_question
                     else "a single creative edit"))
-        comps.append(C.proposed_test(ctx, rr, plan, element, base, rr.test_scope_hint))
+        t = C.proposed_test(ctx, rr, plan, element, base, rr.test_scope_hint)
+        deadline = testplan.question_deadline(req["question"], req["as_of"])
+        if slot_opts:
+            testplan.evaluate_options(slot_opts, plan.balance_for_test, deadline)
+            pick = testplan.choose(slot_opts)
+            shown = pick or min(slot_opts, key=lambda o: o["estimated_cost_usd"])
+            t["estimated_cost_usd"] = engine.num(shown["estimated_cost_usd"])
+            t["available_for_test_usd"] = engine.num(plan.balance_for_test)
+            t["fits_budget"] = shown["fits_budget"]
+            if deadline:
+                t["fits_deadline"] = shown["fits_deadline"]
+            t["feasibility"] = {
+                "selected_slot": pick["slot"] if pick else None,
+                "options": [{k: (engine.num(v) if isinstance(v, float) else v) for k, v in o.items()
+                             if k not in ("scope_id",)} for o in slot_opts],
+                "rule": "result date = start date (day zero) + ceil(required per arm / per-arm daily delivery) "
+                        "delivery days + review days",
+            }
+            if not pick:
+                why = []
+                if not shown["fits_budget"]:
+                    why.append(f"it needs {C.money(shown['estimated_cost_usd'])} but only "
+                               f"{C.money(plan.balance_for_test)} remains after the rollout")
+                if not shown["inventory_ok"]:
+                    why.append(f"only {shown['available_per_arm']} eligible recipients per arm are available "
+                               f"against {shown['required_per_arm']} required")
+                if deadline and not shown.get("fits_deadline", True):
+                    why.append(f"results would land {C.pretty_date(shown['result_date'])}, after "
+                               f"{C.pretty_date(deadline)}")
+                t["decision_rule"] += " Do not book the test today: " + "; ".join(why or ["no slot is feasible"]) + "."
+            src = shown["source_id"]
+            lim = next(l for s in ctx.scopes for l in data.limits_by_scope().get(s["scope_id"], [])
+                       if l["limit_id"] == src)
+            refs.append({"source_id": src, "detail": f"Signed test terms: {lim['reason']}"})
+        elif deadline and "estimated_cost_usd" in t:
+            t["deadline"] = deadline
+        comps.append(t)
     rationale = C.rationale(ctx, plan)
     row = {
         "case_id": req["case_id"],

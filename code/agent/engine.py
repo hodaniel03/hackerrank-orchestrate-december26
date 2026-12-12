@@ -193,17 +193,22 @@ def build_candidate(req: dict, scope_id: str, ad_id: str, dels: list[dict]) -> C
     incentive = _f(req.get("incentive_cost_usd")) or 0.0
     primary_value = rank = None
     net = npd = None
-    pname, punit = "cost_per_outcome", "USD"
+    # Name the metric by objective regardless of status. net_value without a stated unit value is ranked
+    # on historical cost per outcome until per-ad terms (question text or signed limits) override it.
+    if objective == "max_confirmed_outcomes":
+        pname, punit = "confirmed_outcomes", "count"
+    elif objective == "net_value" and value_per is not None:
+        pname, punit = "net_value", "USD"
+    else:
+        pname, punit = "cost_per_outcome", "USD"
     if ostat == "confirmed":
         if objective == "cost_per_outcome":
             primary_value = spend / ocount if ocount else None
             rank = primary_value
         elif objective == "max_confirmed_outcomes":
-            pname, punit = "confirmed_outcomes", "count"
             primary_value = float(ocount)
             rank = -float(ocount)
         elif objective == "net_value":
-            pname, punit = "net_value", "USD"
             if value_per is not None:
                 net = ocount * (value_per - incentive) - spend
                 npd = net / spend if spend else None

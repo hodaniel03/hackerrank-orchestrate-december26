@@ -54,6 +54,8 @@ def metric_entry(ctx: CaseContext, c: engine.Candidate, plan: P.Plan) -> dict:
     else:
         pstat = "unavailable"
     pval = num(c.primary_value) if pstat == "confirmed" else None
+    if pstat == "confirmed" and pval is None:
+        pstat = "unavailable"  # e.g. zero settled outcomes: cost per outcome has no denominator
     e = {
         "ad_variant_id": c.ad_id,
         "scope": {"scope_id": c.scope_id},
@@ -79,11 +81,17 @@ def metric_entry(ctx: CaseContext, c: engine.Candidate, plan: P.Plan) -> dict:
     for pr in plan.projections:
         if pr.ad_id == c.ad_id and pr.scope_id == c.scope_id:
             e["projection"] = {"block_price_usd": num(pr.price), "projected_outcomes": pr.projected_outcomes,
-                               "method": "floor(block price / historical spend x historical outcomes)"}
+                               "method": "floor(block price / historical spend x historical outcomes)",
+                               "source_id": pr.limit_id}
             if pr.net_value is not None:
                 e["projection"]["contribution_per_outcome_usd"] = num(pr.contribution_per_outcome)
                 e["projection"]["incentive_per_outcome_usd"] = num(float(req["incentive_cost_usd"] or 0))
                 e["projection"]["projected_net_value_usd"] = num(pr.net_value)
+                e["historical_cost_per_outcome_usd"] = num(c.spend / c.outcomes) if c.outcomes else None
+                e["primary"] = {"name": "net_value", "value": num(pr.net_value), "unit": "USD", "status": "projected"}
+            else:
+                e["primary"] = {"name": "confirmed_outcomes", "value": pr.projected_outcomes, "unit": "count",
+                                "status": "projected"}
     return e
 
 
@@ -363,11 +371,38 @@ def evidence_refs(ctx: CaseContext, plan: P.Plan) -> list[dict]:
                 exp = f" Expected {pretty_date(c.sec.settles_on)}." if c.sec.settles_on else ""
                 refs.append({"source_id": rid, "detail": f"{metric_label(req['secondary_metric']).capitalize()} for "
                                                          f"{c.ad_id} in {sl[c.scope_id]} is {c.sec.status} at the cutoff.{exp}"})
+    # Records behind ineligible scopes: the stronger-looking numbers that cannot be booked.
+    for c in ctx.candidates:
+        if c.scope_id in elig or c.outcome_status != "confirmed":
+            continue
+        for d in c.deliveries:
+            refs.append({"source_id": d["delivery_id"],
+                         "detail": f"{c.ad_id} ran in the ineligible {sl[c.scope_id]} scope ({c.scope_id}) on "
+                                   f"{pretty_date(d['delivery_date'])}; its results cannot back this booking."})
+        for rid in c.outcome_report_ids:
+            refs.append({"source_id": rid, "detail": f"{c.outcomes} qualifying outcomes for {c.ad_id} came from the "
+                                                     f"ineligible {sl[c.scope_id]} scope ({c.scope_id})."})
+    # Every effective ad limit in eligible scopes (caps used, zero-dollar hard stops, signed terms).
+    for sid in sorted(elig):
+        for ad_id in sorted(ctx.limits.get(sid, {})):
+            lim = P._limit_for(ctx, sid, ad_id)
+            if lim is None:
+                continue
+            refs.append({"source_id": lim["limit_id"], "detail": f"Ad limit for {ad_id} in {sl[sid]}: "
+                                                                 f"{money(engine._f(lim['max_spend_usd']))}. {lim['reason']}"})
+    for pr in plan.projections:
+        if pr.limit_id:
+            lim = next(l for l in data.limits_by_scope()[pr.scope_id] if l["limit_id"] == pr.limit_id)
+            refs.append({"source_id": pr.limit_id, "detail": f"Signed terms for {pr.ad_id} in {sl[pr.scope_id]}: "
+                                                             f"{lim['reason']}"})
+    # Creative actually funded.
     for a in plan.allocations:
-        if a.limit_id:
-            lim = next(l for l in data.limits_by_scope()[a.scope_id] if l["limit_id"] == a.limit_id)
-            refs.append({"source_id": a.limit_id, "detail": f"Ad limit for {a.ad_id} in {sl[a.scope_id]}: "
-                                                            f"{money(engine._f(lim['max_spend_usd']))}. {lim['reason']}"})
+        ad = data.ad_by_id().get(a.ad_id)
+        if ad:
+            copy = (ad["ad_copy"] or "").strip().replace("\n", " ")
+            media = "text only" if not ad["media_path"] else ad["media_path"].split("\n")[0]
+            refs.append({"source_id": a.ad_id, "detail": f"Funded creative copy: “{copy[:160]}” CTA "
+                                                         f"“{ad['cta']}”; media: {media}."})
     for x in plan.excluded:
         if x.get("source_id") and x["source_id"].startswith("ad-limit"):
             refs.append({"source_id": x["source_id"], "detail": f"{x['ad_id']} in {sl.get(x['scope_id'], x['scope_id'])}: {x['why']}"})
