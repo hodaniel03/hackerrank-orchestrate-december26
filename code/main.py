@@ -1,0 +1,83 @@
+"""Entry point: generate one campaign plan per scored request.
+
+    python3 code/main.py                       # scored run -> ./output.csv
+    python3 code/main.py --samples             # sample run -> code/runs/sample_output.csv
+    python3 code/main.py --no-llm              # deterministic only (no API key needed)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from agent import data, runner  # noqa: E402
+
+HEADER = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
+          "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
+CODE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def compact(o) -> str:
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--samples", action="store_true", help="run on the 37 sample requests")
+    ap.add_argument("--no-llm", action="store_true", help="skip creative vision and prose polish")
+    ap.add_argument("--only", nargs="*", help="case ids to run")
+    ap.add_argument("--out", help="output CSV path")
+    args = ap.parse_args()
+
+    if args.samples:
+        src = os.path.join(data.DATASET, "sample_marketing_requests.csv")
+        out = args.out or os.path.join(CODE_DIR, "runs", "sample_output.csv")
+        trace_dir = os.path.join(CODE_DIR, "runs", "sample_traces")
+    else:
+        src = os.path.join(data.DATASET, "marketing_requests.csv")
+        out = args.out or os.path.join(data.REPO_ROOT, "output.csv")
+        trace_dir = os.path.join(CODE_DIR, "traces")
+    reqs = data.read_requests(src)
+    if args.only:
+        reqs = [r for r in reqs if r["case_id"] in set(args.only)]
+
+    creative = polisher = None
+    if not args.no_llm:
+        try:
+            from agent import creative as creative_mod
+            creative = creative_mod.CreativeInspector()
+        except Exception as e:  # missing key / module: fall back loudly
+            print(f"[warn] creative inspector unavailable ({e}); creative conditions not checked", file=sys.stderr)
+        try:
+            from agent import llm_polish
+            polisher = llm_polish.Polisher()
+        except Exception as e:
+            print(f"[warn] prose polisher unavailable ({e}); using templated text", file=sys.stderr)
+
+    rows = []
+    for i, req in enumerate(reqs, 1):
+        row = runner.run_case(req, creative=creative, polisher=polisher, trace_dir=trace_dir)
+        rows.append(row)
+        if i % 50 == 0:
+            print(f"{i}/{len(reqs)}", file=sys.stderr)
+
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(HEADER)
+        for r in rows:
+            w.writerow([r["case_id"], compact(r["allocations_json"]), r["unallocated_budget_usd"],
+                        compact(r["decision_metrics_json"]), compact(r["creative_recommendations_json"]),
+                        compact(r["comparisons_json"]), compact(r["evidence_refs_json"]), r["rationale"]])
+    if polisher is not None or creative is not None:
+        from agent import llm
+        llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs))
+    print(f"wrote {len(rows)} rows to {out}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

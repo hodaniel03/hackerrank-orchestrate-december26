@@ -1,0 +1,13 @@
+# Generated / local files kept out of version control (see AGENTS.md, SUBMISSION.md)
+log.txt
+output.csv
+*.zip
+agent-trace/
+submission-stage/
+code/traces/
+code/runs/
+code/cache/
+__pycache__/
+*.pyc
+.venv/
+.env
