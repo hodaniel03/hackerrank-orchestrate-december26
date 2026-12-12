@@ -2,14 +2,11 @@
  "mode": "scored",
  "output": "output.csv",
  "counts": {
-  "PASS": 408,
+  "PASS": 438,
   "WARN": 62,
-  "FAIL": 30
+  "FAIL": 0
  },
- "fail_categories": {
-  "metrics.primary_value": 20,
-  "metrics.primary_status": 10
- },
+ "fail_categories": {},
  "warn_categories": {
   "creative.limit_condition_unverified": 42,
   "creative.requirement_unverified": 20
@@ -26,30 +23,6 @@
    "case_103",
    "case_126",
    "case_127"
-  ],
-  "metrics.primary_value": [
-   "case_54",
-   "case_59",
-   "case_63",
-   "case_145",
-   "case_197",
-   "case_245",
-   "case_247",
-   "case_282",
-   "case_291",
-   "case_307"
-  ],
-  "metrics.primary_status": [
-   "case_55",
-   "case_109",
-   "case_119",
-   "case_124",
-   "case_168",
-   "case_172",
-   "case_281",
-   "case_482",
-   "case_571",
-   "case_578"
   ],
   "creative.requirement_unverified": [
    "case_61",
@@ -310,22 +283,9 @@
   },
   {
    "case_id": "case_54",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_41@scope_336: primary confirmed_outcomes=11 vs recomputed 108.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_41@scope_336: primary confirmed_outcomes=11 vs recomputed 108.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_42@scope_336: primary confirmed_outcomes=7 vs recomputed 156.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -333,7 +293,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_825, outcome-report_1654, secondary-report_894, delivery_826, outcome-report_1653, secondary-report_895"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_41@scope_336 $150 / scope cap $160 / limit ad-limit_713 $150 / sec 7.63% <= 10; unallocated $10 of $160"
@@ -342,16 +302,9 @@
   },
   {
    "case_id": "case_55",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_46@scope_338: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_46@scope_338: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -359,7 +312,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_828, outcome-report_1661, secondary-report_897, delivery_829, outcome-report_1659, secondary-report_898"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_47@scope_338 $60 / scope cap $120 / limit ad-limit_72 $60 / sec 5.31% <= 8; unallocated $60 of $120"
@@ -407,22 +360,9 @@
   },
   {
    "case_id": "case_59",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_101@scope_340: primary net_value=46.65 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_101@scope_340: primary net_value=46.65 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_102@scope_340: primary net_value=26 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -430,7 +370,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_832, outcome-report_1668, secondary-report_901, delivery_831, outcome-report_1666, secondary-report_900"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_101@scope_340 $135 / scope cap $135 / limit ad-limit_737 $135 / sec 6.19% <= 8; unallocated $0 of $135"
@@ -503,22 +443,9 @@
   },
   {
    "case_id": "case_63",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_28@scope_345: primary confirmed_outcomes=15 vs recomputed 48.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_28@scope_345: primary confirmed_outcomes=15 vs recomputed 48.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_29@scope_345: primary confirmed_outcomes=9 vs recomputed 64.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -526,7 +453,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_837, outcome-report_1682, secondary-report_906, delivery_838, outcome-report_1681, secondary-report_907"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_28@scope_345 $131 / limit ad-limit_707 $131 / sec 7.69% <= 10; unallocated $14 of $145"
@@ -1234,16 +1161,9 @@
   },
   {
    "case_id": "case_109",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_58@scope_366: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_58@scope_366: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1251,7 +1171,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_871, outcome-report_1762, secondary-report_940, delivery_872, outcome-report_1760, secondary-report_941"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_61@scope_366 $67 / limit ad-limit_79 $67 / sec 10.11% <= 12; unallocated $68 of $135"
@@ -1415,16 +1335,9 @@
   },
   {
    "case_id": "case_119",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_54@scope_377: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_54@scope_377: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1432,7 +1345,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_887, outcome-report_1799, secondary-report_956, delivery_888, outcome-report_1797, secondary-report_957"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_55@scope_377 $65 / limit ad-limit_82 $65 / sec 18.06% <= 20; unallocated $65 of $130"
@@ -1503,16 +1416,9 @@
   },
   {
    "case_id": "case_124",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_113@scope_381: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_113@scope_381: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1520,7 +1426,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_893, outcome-report_1813, secondary-report_962, delivery_894, outcome-report_1811, secondary-report_963"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_114@scope_381 $72 / scope cap $145 / limit ad-limit_83 $72 / sec 7.48% <= 10; unallocated $73 of $145"
@@ -1843,22 +1749,9 @@
   },
   {
    "case_id": "case_145",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_92@scope_389: primary net_value=343 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_92@scope_389: primary net_value=343 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_93@scope_389: primary net_value=259 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1866,7 +1759,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_906, outcome-report_1844, secondary-report_975, delivery_907, outcome-report_1843, secondary-report_976"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_92@scope_389 $125 / scope cap $125 / limit ad-limit_749 $125 / sec 7.14% <= 10; unallocated $0 of $125"
@@ -2217,16 +2110,9 @@
   },
   {
    "case_id": "case_168",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_28@scope_404: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_28@scope_404: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2234,7 +2120,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_929, outcome-report_1895, secondary-report_998, delivery_930, outcome-report_1893, secondary-report_999"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_29@scope_404 $72 / limit ad-limit_87 $72 / sec 7.55% <= 10; unallocated $73 of $145"
@@ -2307,16 +2193,9 @@
   },
   {
    "case_id": "case_172",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_75@scope_406: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_75@scope_406: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2324,7 +2203,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_932, outcome-report_1903, secondary-report_1001, delivery_933, outcome-report_1901, secondary-report_1002"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_76@scope_406 $77 / scope cap $155 / limit ad-limit_88 $77 / sec 15.93% <= 18; unallocated $78 of $155"
@@ -2696,22 +2575,9 @@
   },
   {
    "case_id": "case_197",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_76@scope_417: primary confirmed_outcomes=32 vs recomputed 100.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_76@scope_417: primary confirmed_outcomes=32 vs recomputed 100.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_75@scope_417: primary confirmed_outcomes=20 vs recomputed 130.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2719,7 +2585,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_949, outcome-report_1938, secondary-report_1018, delivery_950, outcome-report_1940, secondary-report_1019"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_76@scope_417 $142 / limit ad-limit_727 $142 / sec 15.31% <= 18; unallocated $13 of $155"
@@ -3547,22 +3413,9 @@
   },
   {
    "case_id": "case_245",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_33@scope_449: primary net_value=45 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_33@scope_449: primary net_value=45 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_34@scope_449: primary net_value=9.6 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3570,7 +3423,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_997, outcome-report_2052, secondary-report_1066, delivery_998, outcome-report_2051, secondary-report_1067"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_33@scope_449 $150 / scope cap $150 / limit ad-limit_743 $150 / sec 7.63% <= 10; unallocated $0 of $150"
@@ -3607,22 +3460,9 @@
   },
   {
    "case_id": "case_247",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_132@scope_451: primary confirmed_outcomes=17 vs recomputed 98.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_132@scope_451: primary confirmed_outcomes=17 vs recomputed 98.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_131@scope_451: primary confirmed_outcomes=12 vs recomputed 140.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3630,7 +3470,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1000, outcome-report_2056, secondary-report_1069, delivery_1001, outcome-report_2058, secondary-report_1070"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_132@scope_451 $107 / scope cap $120 / limit ad-limit_733 $107 / sec 7.04% <= 10; unallocated $13 of $120"
@@ -4137,16 +3977,9 @@
   },
   {
    "case_id": "case_281",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_135@scope_469: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_135@scope_469: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4154,7 +3987,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1028, outcome-report_2125, secondary-report_1097, delivery_1029, outcome-report_2123, secondary-report_1098"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_136@scope_469 $62 / limit ad-limit_100 $62 / sec 10.47% <= 12; unallocated $63 of $125"
@@ -4163,22 +3996,9 @@
   },
   {
    "case_id": "case_282",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_34@scope_471: primary net_value=68.75 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_34@scope_471: primary net_value=68.75 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_33@scope_471: primary net_value=21.2 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4186,7 +4006,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1031, outcome-report_2130, secondary-report_1100, delivery_1032, outcome-report_2132, secondary-report_1101"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_34@scope_471 $150 / scope cap $150 / limit ad-limit_748 $150 / sec 7.25% <= 10; unallocated $0 of $150"
@@ -4309,22 +4129,9 @@
   },
   {
    "case_id": "case_291",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_128@scope_475: primary net_value=88.4 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_128@scope_475: primary net_value=88.4 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_127@scope_475: primary net_value=49.3 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4332,7 +4139,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1037, outcome-report_2143, secondary-report_1106, delivery_1038, outcome-report_2145, secondary-report_1107"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_128@scope_475 $160 / scope cap $160 / limit ad-limit_763 $160 / sec 7.46% <= 10; unallocated $0 of $160"
@@ -4613,22 +4420,9 @@
   },
   {
    "case_id": "case_307",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_42@scope_480: primary confirmed_outcomes=18 vs recomputed 130.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_42@scope_480: primary confirmed_outcomes=18 vs recomputed 130.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_41@scope_480: primary confirmed_outcomes=13 vs recomputed 190.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4636,7 +4430,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1045, outcome-report_2161, secondary-report_1114, delivery_1046, outcome-report_2163, secondary-report_1115"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_42@scope_480 $151 / scope cap $160 / limit ad-limit_718 $151 / sec 7.41% <= 10; unallocated $9 of $160"
@@ -4645,22 +4439,9 @@
   },
   {
    "case_id": "case_308",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_131@scope_482: primary confirmed_outcomes=12 vs recomputed 70.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_131@scope_482: primary confirmed_outcomes=12 vs recomputed 70.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_132@scope_482: primary confirmed_outcomes=8 vs recomputed 98.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4668,7 +4449,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1048, outcome-report_2171, secondary-report_1117, delivery_1049, outcome-report_2170, secondary-report_1118"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_131@scope_482 $112 / scope cap $120 / limit ad-limit_734 $112 / sec 7.92% <= 10; unallocated $8 of $120"
@@ -5244,22 +5025,9 @@
   },
   {
    "case_id": "case_343",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_82@scope_500: primary net_value=89.4 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_82@scope_500: primary net_value=89.4 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_81@scope_500: primary net_value=57.3 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -5267,7 +5035,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1075, outcome-report_2230, secondary-report_1144, delivery_1076, outcome-report_2232, secondary-report_1145"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_82@scope_500 $160 / scope cap $160 / limit ad-limit_757 $160 / sec 7.23% <= 10; unallocated $0 of $160"
@@ -5276,22 +5044,9 @@
   },
   {
    "case_id": "case_346",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_93@scope_504: primary net_value=396.85 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_93@scope_504: primary net_value=396.85 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_92@scope_504: primary net_value=289.4 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -5299,7 +5054,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1081, outcome-report_2244, secondary-report_1150, delivery_1082, outcome-report_2246, secondary-report_1151"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_93@scope_504 $125 / scope cap $125 / limit ad-limit_754 $125 / sec 7.00% <= 10; unallocated $0 of $125"
@@ -6919,22 +6674,9 @@
   },
   {
    "case_id": "case_440",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_29@scope_556: primary confirmed_outcomes=19 vs recomputed 64.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_29@scope_556: primary confirmed_outcomes=19 vs recomputed 64.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_28@scope_556: primary confirmed_outcomes=12 vs recomputed 88.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -6942,7 +6684,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1160, outcome-report_2424, secondary-report_1229, delivery_1161, outcome-report_2426, secondary-report_1230"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_29@scope_556 $138 / limit ad-limit_712 $138 / sec 7.46% <= 10; unallocated $7 of $145"
@@ -7537,22 +7279,9 @@
   },
   {
    "case_id": "case_470",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_101@scope_564: primary net_value=-35.25 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_101@scope_564: primary net_value=-35.25 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_102@scope_564: primary net_value=-44 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -7560,7 +7289,7 @@
      "16 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1173, outcome-report_2451, secondary-report_1242, delivery_1172, outcome-report_2452, secondary-report_1241"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "no allocation; unallocated $135 of $135"
@@ -7647,22 +7376,9 @@
   },
   {
    "case_id": "case_477",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_12@scope_568: primary confirmed_outcomes=18 vs recomputed 187.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_12@scope_568: primary confirmed_outcomes=18 vs recomputed 187.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_13@scope_568: primary confirmed_outcomes=12 vs recomputed 253.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -7670,7 +7386,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1179, outcome-report_2464, secondary-report_1248, delivery_1178, outcome-report_2462, secondary-report_1247"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_12@scope_568 $116 / limit ad-limit_719 $116 / sec 7.14% <= 10; unallocated $14 of $130"
@@ -7737,16 +7453,9 @@
   },
   {
    "case_id": "case_482",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_102@scope_574: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_102@scope_574: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -7754,7 +7463,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1188, outcome-report_2482, secondary-report_1257, delivery_1187, outcome-report_2484, secondary-report_1256"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_101@scope_574 $67 / scope cap $135 / limit ad-limit_113 $67 / sec 5.94% <= 8; unallocated $68 of $135"
@@ -8298,22 +8007,9 @@
   },
   {
    "case_id": "case_518",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_127@scope_594: primary net_value=70.95 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_127@scope_594: primary net_value=70.95 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_128@scope_594: primary net_value=50.6 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8321,7 +8017,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1218, outcome-report_2551, secondary-report_1287, delivery_1219, outcome-report_2550, secondary-report_1288"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_127@scope_594 $160 / scope cap $160 / limit ad-limit_764 $160 / sec 7.69% <= 10; unallocated $0 of $160"
@@ -8349,22 +8045,9 @@
   },
   {
    "case_id": "case_520",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_13@scope_596: primary confirmed_outcomes=13 vs recomputed 91.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_13@scope_596: primary confirmed_outcomes=13 vs recomputed 91.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_12@scope_596: primary confirmed_outcomes=8 vs recomputed 119.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8372,7 +8055,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1222, outcome-report_2557, secondary-report_1291, delivery_1221, outcome-report_2558, secondary-report_1290"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_13@scope_596 $123 / limit ad-limit_724 $123 / sec 7.89% <= 10; unallocated $7 of $130"
@@ -9167,16 +8850,9 @@
   },
   {
    "case_id": "case_571",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_21@scope_628: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_21@scope_628: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9184,7 +8860,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1272, outcome-report_2674, secondary-report_1341, delivery_1273, outcome-report_2672, secondary-report_1342"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_23@scope_628 $67 / limit ad-limit_123 $67 / sec 6.06% <= 8; unallocated $68 of $135"
@@ -9314,16 +8990,9 @@
   },
   {
    "case_id": "case_578",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_status: ad_107@scope_632: primary status unavailable vs recomputed confirmed",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_status",
-     "message": "ad_107@scope_632: primary status unavailable vs recomputed confirmed"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9331,7 +9000,7 @@
      "14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1278, outcome-report_2688, secondary-report_1347, delivery_1279, outcome-report_2686, secondary-report_1348"
     ],
     "reasoning": [
-     "metrics 1/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_108@scope_632 $70 / scope cap $140 / limit ad-limit_124 $70 / sec 0.00% <= 2; unallocated $70 of $140"
@@ -9469,22 +9138,9 @@
   },
   {
    "case_id": "case_586",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_75@scope_638: primary confirmed_outcomes=29 vs recomputed 96.0 (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_75@scope_638: primary confirmed_outcomes=29 vs recomputed 96.0"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_76@scope_638: primary confirmed_outcomes=19 vs recomputed 120.0"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9492,7 +9148,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1287, outcome-report_2708, secondary-report_1356, delivery_1288, outcome-report_2707, secondary-report_1357"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_75@scope_638 $139 / limit ad-limit_728 $139 / sec 15.66% <= 18; unallocated $16 of $155"
@@ -10227,22 +9883,9 @@
   },
   {
    "case_id": "case_626",
-   "verdict": "FAIL",
-   "reason": "metrics.primary_value: ad_81@scope_649: primary net_value=109.1 vs recomputed None (+1 more)",
-   "issues": [
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_81@scope_649: primary net_value=109.1 vs recomputed None"
-    },
-    {
-     "severity": "FAIL",
-     "area": "reasoning",
-     "category": "metrics.primary_value",
-     "message": "ad_82@scope_649: primary net_value=27 vs recomputed None"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -10250,7 +9893,7 @@
      "17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1304, outcome-report_2748, secondary-report_1373, delivery_1305, outcome-report_2747, secondary-report_1374"
     ],
     "reasoning": [
-     "metrics 0/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation"
     ],
     "decision": [
      "ad_81@scope_649 $160 / scope cap $160 / limit ad-limit_758 $160 / sec 8.00% <= 10; unallocated $0 of $160"

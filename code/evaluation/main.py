@@ -602,6 +602,27 @@ def check_single_pick(cm: CaseModel, per_pair, res: CaseResult):
                 f"{', '.join(f'{a}@{s}' for s, a in chosen) or 'nothing'}")
 
 
+def projected_primary(cm: CaseModel, sid: str, ad: str, c: dict, name: str) -> Optional[float]:
+    """floor(signed price x historical outcomes / historical spend); net value subtracts incentive and price."""
+    if not c["spend"] or c["outcomes"] is None:
+        return None
+    pattern = FINANCE_RE if name == "net_value" else BLOCK_RE
+    row = signed_term_row(sid, ad, cm.as_of, pattern)
+    rows = [l for l in IDX.limits_by_scope_ad.get((sid, ad), [])
+            if l["effective_on"] <= cm.as_of and l["reported_on"] <= cm.as_of and pattern.search(l["reason"])
+            and "Not approved for the current booking" not in l["reason"]]
+    row = sorted(rows, key=lambda l: (l["effective_on"], l["reported_on"]))[-1] if rows else row
+    if row is None:
+        return None
+    m = pattern.search(row["reason"])
+    price = float(m.group(1).replace(",", ""))
+    proj = math.floor(price * c["outcomes"] / c["spend"] + 1e-9)
+    if name != "net_value":
+        return float(proj)
+    inc = _fnum(cm.req.get("incentive_cost_usd")) or 0.0
+    return proj * (float(m.group(2).replace(",", "")) - inc) - price
+
+
 def check_metrics(cm: CaseModel, p: dict, res: CaseResult):
     req = cm.req
     entries = p["decision_metrics_json"]
@@ -620,12 +641,24 @@ def check_metrics(cm: CaseModel, p: dict, res: CaseResult):
         bad = False
         name = pr.get("name")
         exp_status = c["out_status"]
-        if pr.get("status") not in (exp_status, "projected", "partial_window"):
+        if pr.get("status") == "projected":
+            # Forecast for a signed block / full-budget alternative: recompute it independently.
+            expv = projected_primary(cm, sid, ad, c, name)
+            if expv is None or not close(pr.get("value"), round(expv, 2)):
+                res.add(FAIL, "reasoning", "metrics.projected_value",
+                        f"{tag}: projected {name}={pr.get('value')} vs recomputed {None if expv is None else round(expv, 2)}")
+                bad = True
+            ok += not bad
+            continue
+        expv = cm.primary(name, sid, ad)
+        allowed = {exp_status, "partial_window"}
+        if exp_status == "confirmed" and expv is None:
+            allowed.add("unavailable")  # zero settled outcomes: cost per outcome has a zero denominator
+        if pr.get("status") not in allowed:
             res.add(FAIL, "reasoning", "metrics.primary_status", f"{tag}: primary status {pr.get('status')} vs recomputed {exp_status}")
             bad = True
         if name != exp_name:
             res.add(WARN, "reasoning", "metrics.primary_name", f"{tag}: primary name {name} but objective is {req['objective']}")
-        expv = cm.primary(name, sid, ad)
         if exp_status != "confirmed":
             if pr.get("value") is not None:
                 res.add(FAIL, "reasoning", "metrics.pending_not_null", f"{tag}: primary value {pr.get('value')} reported for {exp_status} outcomes")

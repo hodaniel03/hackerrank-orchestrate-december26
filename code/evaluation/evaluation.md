@@ -6,8 +6,7 @@ Checks recompute every number independently from the raw dataset tables (cutoff 
 
 ## Summary
 
-- Cases evaluated: **500** · PASS **408** · WARN **62** · FAIL **30**
-- Top FAIL categories: `metrics.primary_value` ×20 (e.g. case_54, case_59, case_63); `metrics.primary_status` ×10 (e.g. case_55, case_109, case_119)
+- Cases evaluated: **500** · PASS **438** · WARN **62** · FAIL **0**
 - Top WARN categories: `creative.limit_condition_unverified` ×42 (e.g. case_52, case_71, case_75); `creative.requirement_unverified` ×20 (e.g. case_61, case_64, case_132)
 
 ## Verdicts
@@ -84,16 +83,16 @@ creative.limit_condition_unverified: funded under a creative-conditioned limit w
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_52; 0 proposed | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_71@scope_191 (ad-limit_703)
 - Decision: ad_71@scope_191 $150 / scope cap $150 / limit ad-limit_703 $150 / sec 9.17% <= 10; unallocated $0 of $150
 
-### case_54 — FAIL
-metrics.primary_value: ad_41@scope_336: primary confirmed_outcomes=11 vs recomputed 108.0 (+1 more)
+### case_54 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_825, outcome-report_1654, secondary-report_894, delivery_826, outcome-report_1653, secondary-report_895
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_41@scope_336: primary confirmed_outcomes=11 vs recomputed 108.0; [FAIL] ad_42@scope_336: primary confirmed_outcomes=7 vs recomputed 156.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_41@scope_336 $150 / scope cap $160 / limit ad-limit_713 $150 / sec 7.63% <= 10; unallocated $10 of $160
 
-### case_55 — FAIL
-metrics.primary_status: ad_46@scope_338: primary status unavailable vs recomputed confirmed
+### case_55 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-19; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_828, outcome-report_1661, secondary-report_897, delivery_829, outcome-report_1659, secondary-report_898
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_46@scope_338: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_47@scope_338 $60 / scope cap $120 / limit ad-limit_72 $60 / sec 5.31% <= 8; unallocated $60 of $120
 
 ### case_57 — PASS
@@ -108,10 +107,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_58; 0 proposed
 - Decision: ad_131@scope_241 $120 / scope cap $120 / sec 8.89% <= 10; unallocated $0 of $120
 
-### case_59 — FAIL
-metrics.primary_value: ad_101@scope_340: primary net_value=46.65 vs recomputed None (+1 more)
+### case_59 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_832, outcome-report_1668, secondary-report_901, delivery_831, outcome-report_1666, secondary-report_900
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_101@scope_340: primary net_value=46.65 vs recomputed None; [FAIL] ad_102@scope_340: primary net_value=26 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_101@scope_340 $135 / scope cap $135 / limit ad-limit_737 $135 / sec 6.19% <= 8; unallocated $0 of $135
 
 ### case_60 — PASS
@@ -132,10 +131,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_136@scope_675 $62 / scope cap $75 / limit ad-limit_140 $62 / sec 10.34% <= 12; unallocated $63 of $125
 
-### case_63 — FAIL
-metrics.primary_value: ad_28@scope_345: primary confirmed_outcomes=15 vs recomputed 48.0 (+1 more)
+### case_63 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_837, outcome-report_1682, secondary-report_906, delivery_838, outcome-report_1681, secondary-report_907
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_28@scope_345: primary confirmed_outcomes=15 vs recomputed 48.0; [FAIL] ad_29@scope_345: primary confirmed_outcomes=9 vs recomputed 64.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_28@scope_345 $131 / limit ad-limit_707 $131 / sec 7.69% <= 10; unallocated $14 of $145
 
 ### case_64 — WARN
@@ -336,10 +335,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_107; 1 proposed
 - Decision: ad_156@scope_160 $160 / scope cap $160 / sec 8.55% <= 10; unallocated $0 of $160
 
-### case_109 — FAIL
-metrics.primary_status: ad_58@scope_366: primary status unavailable vs recomputed confirmed
+### case_109 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-07; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_871, outcome-report_1762, secondary-report_940, delivery_872, outcome-report_1760, secondary-report_941
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_58@scope_366: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_61@scope_366 $67 / limit ad-limit_79 $67 / sec 10.11% <= 12; unallocated $68 of $135
 
 ### case_111 — PASS
@@ -390,10 +389,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_38@scope_376 $77 / limit ad-limit_81 $77 / sec 5.49% <= 8; unallocated $78 of $155
 
-### case_119 — FAIL
-metrics.primary_status: ad_54@scope_377: primary status unavailable vs recomputed confirmed
+### case_119 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-13; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_887, outcome-report_1799, secondary-report_956, delivery_888, outcome-report_1797, secondary-report_957
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_54@scope_377: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_55@scope_377 $65 / limit ad-limit_82 $65 / sec 18.06% <= 20; unallocated $65 of $130
 
 ### case_121 — PASS
@@ -414,10 +413,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_123; 0 proposed
 - Decision: ad_176@scope_217 $135 / scope cap $135 / sec 7.50% <= 8; unallocated $0 of $135
 
-### case_124 — FAIL
-metrics.primary_status: ad_113@scope_381: primary status unavailable vs recomputed confirmed
+### case_124 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-04; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_893, outcome-report_1813, secondary-report_962, delivery_894, outcome-report_1811, secondary-report_963
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_113@scope_381: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_114@scope_381 $72 / scope cap $145 / limit ad-limit_83 $72 / sec 7.48% <= 10; unallocated $73 of $145
 
 ### case_126 — WARN
@@ -510,10 +509,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: none analyzed; 1 proposed
 - Decision: ad_113@scope_1385 $82 / scope cap $110 / limit ad-limit_498 $82 / sec 7.69% <= 10; ad_114@scope_1386 $63 / scope cap $90 / limit ad-limit_499 $63 / sec 7.45% <= 10; unallocated $0 of $145
 
-### case_145 — FAIL
-metrics.primary_value: ad_92@scope_389: primary net_value=343 vs recomputed None (+1 more)
+### case_145 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_906, outcome-report_1844, secondary-report_975, delivery_907, outcome-report_1843, secondary-report_976
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_92@scope_389: primary net_value=343 vs recomputed None; [FAIL] ad_93@scope_389: primary net_value=259 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_92@scope_389 $125 / scope cap $125 / limit ad-limit_749 $125 / sec 7.14% <= 10; unallocated $0 of $125
 
 ### case_147 — PASS
@@ -618,10 +617,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_166; 0 proposed
 - Decision: ad_179@scope_223 $145 / scope cap $145 / sec 8.54% <= 10; unallocated $0 of $145
 
-### case_168 — FAIL
-metrics.primary_status: ad_28@scope_404: primary status unavailable vs recomputed confirmed
+### case_168 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-11; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_929, outcome-report_1895, secondary-report_998, delivery_930, outcome-report_1893, secondary-report_999
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_28@scope_404: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_29@scope_404 $72 / limit ad-limit_87 $72 / sec 7.55% <= 10; unallocated $73 of $145
 
 ### case_169 — PASS
@@ -642,10 +641,10 @@ creative.requirement_unverified: placement requires creative to use 'weekend ret
 - Reasoning: metrics 2/2 entries match the recomputation | issues: [WARN] placement requires creative to use 'weekend retailer availability multipack video' but no creative inspection in trace
 - Decision: ad_67@scope_1151 $145 / scope cap $145 / sec 5.00% <= 8; unallocated $0 of $145
 
-### case_172 — FAIL
-metrics.primary_status: ad_75@scope_406: primary status unavailable vs recomputed confirmed
+### case_172 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-22; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_932, outcome-report_1903, secondary-report_1001, delivery_933, outcome-report_1901, secondary-report_1002
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_75@scope_406: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_76@scope_406 $77 / scope cap $155 / limit ad-limit_88 $77 / sec 15.93% <= 18; unallocated $78 of $155
 
 ### case_173 — PASS
@@ -756,10 +755,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_196; 0 proposed
 - Decision: ad_170@scope_198 $160 / scope cap $160 / sec 9.09% <= 10; unallocated $0 of $160
 
-### case_197 — FAIL
-metrics.primary_value: ad_76@scope_417: primary confirmed_outcomes=32 vs recomputed 100.0 (+1 more)
+### case_197 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_949, outcome-report_1938, secondary-report_1018, delivery_950, outcome-report_1940, secondary-report_1019
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_76@scope_417: primary confirmed_outcomes=32 vs recomputed 100.0; [FAIL] ad_75@scope_417: primary confirmed_outcomes=20 vs recomputed 130.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_76@scope_417 $142 / limit ad-limit_727 $142 / sec 15.31% <= 18; unallocated $13 of $155
 
 ### case_198 — PASS
@@ -1002,10 +1001,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_244; 0 proposed
 - Decision: ad_150@scope_146 $140 / scope cap $140 / sec 6.84% <= 8; unallocated $0 of $140
 
-### case_245 — FAIL
-metrics.primary_value: ad_33@scope_449: primary net_value=45 vs recomputed None (+1 more)
+### case_245 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_997, outcome-report_2052, secondary-report_1066, delivery_998, outcome-report_2051, secondary-report_1067
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_33@scope_449: primary net_value=45 vs recomputed None; [FAIL] ad_34@scope_449: primary net_value=9.6 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_33@scope_449 $150 / scope cap $150 / limit ad-limit_743 $150 / sec 7.63% <= 10; unallocated $0 of $150
 
 ### case_246 — WARN
@@ -1014,10 +1013,10 @@ creative.limit_condition_unverified: funded under a creative-conditioned limit w
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_246; 1 proposed; 1 creative rec(s): ad_207 video opening 00:02.1–00:03 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_207@scope_1190 (ad-limit_856)
 - Decision: ad_207@scope_1190 $125 / scope cap $125 / limit ad-limit_856 $125 / sec 8.70% <= 12; unallocated $0 of $125
 
-### case_247 — FAIL
-metrics.primary_value: ad_132@scope_451: primary confirmed_outcomes=17 vs recomputed 98.0 (+1 more)
+### case_247 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1000, outcome-report_2056, secondary-report_1069, delivery_1001, outcome-report_2058, secondary-report_1070
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_132@scope_451: primary confirmed_outcomes=17 vs recomputed 98.0; [FAIL] ad_131@scope_451: primary confirmed_outcomes=12 vs recomputed 140.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_132@scope_451 $107 / scope cap $120 / limit ad-limit_733 $107 / sec 7.04% <= 10; unallocated $13 of $120
 
 ### case_249 — WARN
@@ -1164,16 +1163,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_139@scope_1207 $130 / scope cap $130 / sec 10.53% <= 12; unallocated $0 of $130
 
-### case_281 — FAIL
-metrics.primary_status: ad_135@scope_469: primary status unavailable vs recomputed confirmed
+### case_281 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-06; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1028, outcome-report_2125, secondary-report_1097, delivery_1029, outcome-report_2123, secondary-report_1098
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_135@scope_469: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_136@scope_469 $62 / limit ad-limit_100 $62 / sec 10.47% <= 12; unallocated $63 of $125
 
-### case_282 — FAIL
-metrics.primary_value: ad_34@scope_471: primary net_value=68.75 vs recomputed None (+1 more)
+### case_282 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1031, outcome-report_2130, secondary-report_1100, delivery_1032, outcome-report_2132, secondary-report_1101
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_34@scope_471: primary net_value=68.75 vs recomputed None; [FAIL] ad_33@scope_471: primary net_value=21.2 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_34@scope_471 $150 / scope cap $150 / limit ad-limit_748 $150 / sec 7.25% <= 10; unallocated $0 of $150
 
 ### case_283 — PASS
@@ -1212,10 +1211,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_128@scope_825 $80 / scope cap $160 / limit ad-limit_255 $80 / sec 7.59% <= 10; unallocated $80 of $160
 
-### case_291 — FAIL
-metrics.primary_value: ad_128@scope_475: primary net_value=88.4 vs recomputed None (+1 more)
+### case_291 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1037, outcome-report_2143, secondary-report_1106, delivery_1038, outcome-report_2145, secondary-report_1107
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_128@scope_475: primary net_value=88.4 vs recomputed None; [FAIL] ad_127@scope_475: primary net_value=49.3 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_128@scope_475 $160 / scope cap $160 / limit ad-limit_763 $160 / sec 7.46% <= 10; unallocated $0 of $160
 
 ### case_293 — PASS
@@ -1296,16 +1295,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_63@scope_1232 $140 / scope cap $140 / sec 2.56% <= 5; unallocated $0 of $140
 
-### case_307 — FAIL
-metrics.primary_value: ad_42@scope_480: primary confirmed_outcomes=18 vs recomputed 130.0 (+1 more)
+### case_307 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1045, outcome-report_2161, secondary-report_1114, delivery_1046, outcome-report_2163, secondary-report_1115
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_42@scope_480: primary confirmed_outcomes=18 vs recomputed 130.0; [FAIL] ad_41@scope_480: primary confirmed_outcomes=13 vs recomputed 190.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_42@scope_480 $151 / scope cap $160 / limit ad-limit_718 $151 / sec 7.41% <= 10; unallocated $9 of $160
 
-### case_308 — FAIL
-metrics.primary_value: ad_131@scope_482: primary confirmed_outcomes=12 vs recomputed 70.0 (+1 more)
+### case_308 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1048, outcome-report_2171, secondary-report_1117, delivery_1049, outcome-report_2170, secondary-report_1118
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_131@scope_482: primary confirmed_outcomes=12 vs recomputed 70.0; [FAIL] ad_132@scope_482: primary confirmed_outcomes=8 vs recomputed 98.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_131@scope_482 $112 / scope cap $120 / limit ad-limit_734 $112 / sec 7.92% <= 10; unallocated $8 of $120
 
 ### case_309 — PASS
@@ -1482,16 +1481,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 4/4 entries match the recomputation
 - Decision: ad_101@scope_860 $135 / scope cap $135 / sec 5.58% <= 8; unallocated $0 of $135
 
-### case_343 — FAIL
-metrics.primary_value: ad_82@scope_500: primary net_value=89.4 vs recomputed None (+1 more)
+### case_343 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1075, outcome-report_2230, secondary-report_1144, delivery_1076, outcome-report_2232, secondary-report_1145
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_82@scope_500: primary net_value=89.4 vs recomputed None; [FAIL] ad_81@scope_500: primary net_value=57.3 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_82@scope_500 $160 / scope cap $160 / limit ad-limit_757 $160 / sec 7.23% <= 10; unallocated $0 of $160
 
-### case_346 — FAIL
-metrics.primary_value: ad_93@scope_504: primary net_value=396.85 vs recomputed None (+1 more)
+### case_346 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1081, outcome-report_2244, secondary-report_1150, delivery_1082, outcome-report_2246, secondary-report_1151
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_93@scope_504: primary net_value=396.85 vs recomputed None; [FAIL] ad_92@scope_504: primary net_value=289.4 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_93@scope_504 $125 / scope cap $125 / limit ad-limit_754 $125 / sec 7.00% <= 10; unallocated $0 of $125
 
 ### case_347 — PASS
@@ -1974,10 +1973,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_438; 0 proposed
 - Decision: ad_163@scope_179 $135 / scope cap $135 / sec 10.81% <= 12; unallocated $0 of $135
 
-### case_440 — FAIL
-metrics.primary_value: ad_29@scope_556: primary confirmed_outcomes=19 vs recomputed 64.0 (+1 more)
+### case_440 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1160, outcome-report_2424, secondary-report_1229, delivery_1161, outcome-report_2426, secondary-report_1230
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_29@scope_556: primary confirmed_outcomes=19 vs recomputed 64.0; [FAIL] ad_28@scope_556: primary confirmed_outcomes=12 vs recomputed 88.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_29@scope_556 $138 / limit ad-limit_712 $138 / sec 7.46% <= 10; unallocated $7 of $145
 
 ### case_441 — PASS
@@ -2148,10 +2147,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_37@scope_1309 $155 / scope cap $155 / sec 5.41% <= 8; unallocated $0 of $155
 
-### case_470 — FAIL
-metrics.primary_value: ad_101@scope_564: primary net_value=-35.25 vs recomputed None (+1 more)
+### case_470 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24; 16 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1173, outcome-report_2451, secondary-report_1242, delivery_1172, outcome-report_2452, secondary-report_1241
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_101@scope_564: primary net_value=-35.25 vs recomputed None; [FAIL] ad_102@scope_564: primary net_value=-44 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: no allocation; unallocated $135 of $135
 
 ### case_471 — PASS
@@ -2178,10 +2177,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_474; 0 proposed
 - Decision: ad_182@scope_231 $155 / scope cap $155 / sec 7.53% <= 8; unallocated $0 of $155
 
-### case_477 — FAIL
-metrics.primary_value: ad_12@scope_568: primary confirmed_outcomes=18 vs recomputed 187.0 (+1 more)
+### case_477 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1179, outcome-report_2464, secondary-report_1248, delivery_1178, outcome-report_2462, secondary-report_1247
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_12@scope_568: primary confirmed_outcomes=18 vs recomputed 187.0; [FAIL] ad_13@scope_568: primary confirmed_outcomes=12 vs recomputed 253.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_12@scope_568 $116 / limit ad-limit_719 $116 / sec 7.14% <= 10; unallocated $14 of $130
 
 ### case_479 — PASS
@@ -2202,10 +2201,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_107@scope_572 $140 / sec 2.00% <= 2; unallocated $0 of $140
 
-### case_482 — FAIL
-metrics.primary_status: ad_102@scope_574: primary status unavailable vs recomputed confirmed
+### case_482 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-22; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1188, outcome-report_2482, secondary-report_1257, delivery_1187, outcome-report_2484, secondary-report_1256
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_102@scope_574: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_101@scope_574 $67 / scope cap $135 / limit ad-limit_113 $67 / sec 5.94% <= 8; unallocated $68 of $135
 
 ### case_483 — PASS
@@ -2370,10 +2369,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_33@scope_1328 $150 / scope cap $150 / sec 6.06% <= 10; unallocated $0 of $150
 
-### case_518 — FAIL
-metrics.primary_value: ad_127@scope_594: primary net_value=70.95 vs recomputed None (+1 more)
+### case_518 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1218, outcome-report_2551, secondary-report_1287, delivery_1219, outcome-report_2550, secondary-report_1288
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_127@scope_594: primary net_value=70.95 vs recomputed None; [FAIL] ad_128@scope_594: primary net_value=50.6 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_127@scope_594 $160 / scope cap $160 / limit ad-limit_764 $160 / sec 7.69% <= 10; unallocated $0 of $160
 
 ### case_519 — PASS
@@ -2382,10 +2381,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation
 - Decision: ad_24@scope_984 $140 / scope cap $140 / sec 6.35% <= 8; unallocated $0 of $140
 
-### case_520 — FAIL
-metrics.primary_value: ad_13@scope_596: primary confirmed_outcomes=13 vs recomputed 91.0 (+1 more)
+### case_520 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1222, outcome-report_2557, secondary-report_1291, delivery_1221, outcome-report_2558, secondary-report_1290
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_13@scope_596: primary confirmed_outcomes=13 vs recomputed 91.0; [FAIL] ad_12@scope_596: primary confirmed_outcomes=8 vs recomputed 119.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_13@scope_596 $123 / limit ad-limit_724 $123 / sec 7.89% <= 10; unallocated $7 of $130
 
 ### case_521 — PASS
@@ -2628,10 +2627,10 @@ creative.limit_condition_unverified: funded under a creative-conditioned limit w
 - Reasoning: metrics 2/2 entries match the recomputation; 1 creative rec(s): ad_13 video opening 00:04–00:07.8 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_12@scope_1335 (ad-limit_632)
 - Decision: ad_12@scope_1335 $130 / scope cap $130 / limit ad-limit_632 $130 / sec 6.52% <= 10; unallocated $0 of $130
 
-### case_571 — FAIL
-metrics.primary_status: ad_21@scope_628: primary status unavailable vs recomputed confirmed
+### case_571 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-09; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1272, outcome-report_2674, secondary-report_1341, delivery_1273, outcome-report_2672, secondary-report_1342
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_21@scope_628: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_23@scope_628 $67 / limit ad-limit_123 $67 / sec 6.06% <= 8; unallocated $68 of $135
 
 ### case_572 — WARN
@@ -2670,10 +2669,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_51@scope_630 $125 / scope cap $125 / sec 6.00% <= 8; unallocated $0 of $125
 
-### case_578 — FAIL
-metrics.primary_status: ad_107@scope_632: primary status unavailable vs recomputed confirmed
+### case_578 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-21; 14 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, limit 1, ad 1); e.g. delivery_1278, outcome-report_2688, secondary-report_1347, delivery_1279, outcome-report_2686, secondary-report_1348
-- Reasoning: metrics 1/2 entries match the recomputation | issues: [FAIL] ad_107@scope_632: primary status unavailable vs recomputed confirmed
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_108@scope_632 $70 / scope cap $140 / limit ad-limit_124 $70 / sec 0.00% <= 2; unallocated $70 of $140
 
 ### case_579 — WARN
@@ -2712,10 +2711,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation
 - Decision: ad_118@scope_1035 $75 / scope cap $75 / limit ad-limit_458 $75 / sec 6.67% <= 10; ad_118@scope_1036 $35 / scope cap $35 / sec 7.28% <= 10; unallocated $40 of $150
 
-### case_586 — FAIL
-metrics.primary_value: ad_75@scope_638: primary confirmed_outcomes=29 vs recomputed 96.0 (+1 more)
+### case_586 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1287, outcome-report_2708, secondary-report_1356, delivery_1288, outcome-report_2707, secondary-report_1357
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_75@scope_638: primary confirmed_outcomes=29 vs recomputed 96.0; [FAIL] ad_76@scope_638: primary confirmed_outcomes=19 vs recomputed 120.0
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_75@scope_638 $139 / limit ad-limit_728 $139 / sec 15.66% <= 18; unallocated $16 of $155
 
 ### case_587 — PASS
@@ -2928,10 +2927,10 @@ creative.limit_condition_unverified: funded under a creative-conditioned limit w
 - Reasoning: metrics 2/2 entries match the recomputation | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_75@scope_1375 (ad-limit_695)
 - Decision: ad_75@scope_1375 $155 / scope cap $155 / limit ad-limit_695 $155 / sec 14.00% <= 18; unallocated $0 of $155
 
-### case_626 — FAIL
-metrics.primary_value: ad_81@scope_649: primary net_value=109.1 vs recomputed None (+1 more)
+### case_626 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03; 17 refs (limit 4, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1304, outcome-report_2748, secondary-report_1373, delivery_1305, outcome-report_2747, secondary-report_1374
-- Reasoning: metrics 0/2 entries match the recomputation | issues: [FAIL] ad_81@scope_649: primary net_value=109.1 vs recomputed None; [FAIL] ad_82@scope_649: primary net_value=27 vs recomputed None
+- Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_81@scope_649 $160 / scope cap $160 / limit ad-limit_758 $160 / sec 8.00% <= 10; unallocated $0 of $160
 
 ### case_627 — WARN
