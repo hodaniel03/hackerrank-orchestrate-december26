@@ -156,8 +156,17 @@ CREATIVE_CONDITION_HINTS = re.compile(
     r"\b(must show|must explicitly|needs the|show a|show both|Keep the|keep the|Use the silent|Start on the card|"
     r"accepts exactly one image|caption-only|only cleared render|is excluded|are outside|outside this booking|"
     r"does not qualify|not the accepted|Check the media as served|requires a side-on|cannot use this booking|"
-    r"is reserved for)\b")
+    r"is reserved for|Apply the limit to the footage|Keep both|must introduce|must see|must be visible|"
+    r"must be readable|must fit the slot|requires (?:a|the) |cleared only|only if viewers|only approved presentation|"
+    r"is the version cleared|is cleared for the|Reserve only the|signed off only the|Artwork must|artwork must|"
+    r"actual image shows|both legible|visibly on screen|in body copy|temporary text placement|The creative names|"
+    r"needs a|must be the|Keep its|Require provider|Only the in-hand|Expand to the)\b")
+# Reasons that read like a condition but only describe timing/pricing of a separate test slot, or lift one.
+NON_CREATIVE_REASON = re.compile(r"^Signed placement clearance for the current rollout\.|^Both slots attach to|"
+                                 r"replaces the caption-only placement")
 
 
 def has_creative_condition(reason: str) -> bool:
+    if NON_CREATIVE_REASON.search(reason):
+        return False
     return bool(CREATIVE_CONDITION_HINTS.search(reason))
