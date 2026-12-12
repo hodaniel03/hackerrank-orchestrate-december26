@@ -9,7 +9,8 @@
  "fail_categories": {},
  "warn_categories": {
   "creative.limit_condition_unverified": 42,
-  "creative.requirement_unverified": 20
+  "creative.requirement_unverified": 20,
+  "objective.idle_budget": 5
  },
  "examples": {
   "creative.limit_condition_unverified": [
@@ -35,6 +36,13 @@
    "case_267",
    "case_276",
    "case_304"
+  ],
+  "objective.idle_budget": [
+   "case_103",
+   "case_188",
+   "case_236",
+   "case_614",
+   "case_625"
   ]
  },
  "extra_rows": [],
@@ -269,12 +277,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (1 eligible); 4 ad×scope retrieved at 2026-05-22",
-     "19 refs (delivery 4, outcome 4, scope 3, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_622, outcome-report_1300, secondary-report_715, delivery_621, outcome-report_1298, secondary-report_714"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (1 eligible); 4 ad×scope retrieved at 2026-05-22",
+     "23 refs (delivery 4, outcome 4, limit 4, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_622, outcome-report_1300, secondary-report_715, delivery_621, outcome-report_1298, secondary-report_714"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_52; 0 proposed"
+     "comparisons: ab-test_52; 0 proposed",
+     "2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren”"
     ],
     "decision": [
      "ad_71@scope_191 $150 / scope cap $150 / limit ad-limit_703 $150 / sec 9.17% <= 10; unallocated $0 of $150"
@@ -411,14 +420,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1968, outcome-report_4136, secondary-report_2035, delivery_1969, outcome-report_4138, secondary-report_2036"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1968, outcome-report_4136, secondary-report_2035, delivery_1969, outcome-report_4138, secondary-report_2036"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”"
     ],
     "decision": [
-     "ad_63@scope_1087 $140 / scope cap $140 / sec 1.67% <= 5; unallocated $0 of $140"
+     "ad_64@scope_1087 $140 / scope cap $140 / sec 2.27% <= 5; unallocated $0 of $140"
     ]
    }
   },
@@ -475,14 +485,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_1971, outcome-report_4142, secondary-report_2038, delivery_1972, outcome-report_4144, secondary-report_2039"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1971, outcome-report_4142, secondary-report_2038, delivery_1972, outcome-report_4144, secondary-report_2039"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”"
     ],
     "decision": [
-     "ad_131@scope_1089 $120 / scope cap $120 / sec 7.84% <= 10; unallocated $0 of $120"
+     "ad_132@scope_1089 $120 / scope cap $120 / sec 6.35% <= 10; unallocated $0 of $120"
     ]
    }
   },
@@ -565,28 +576,28 @@
   {
    "case_id": "case_71",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_201@scope_1094 (ad-limit_820)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_201@scope_1094 (ad-limit_820)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1978, outcome-report_5234, secondary-report_2044, delivery_1979, outcome-report_5235, secondary-report_2045"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1978, outcome-report_5234, secondary-report_2044, delivery_1979, outcome-report_5235, secondary-report_2045"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_71; 1 proposed",
-     "1 creative rec(s): ad_201 video opening 00:34.6–00:35.8"
+     "3 creative rec(s): ad_200 video opening 00:03.2–00:04.4; ad_200 placement condition 00:00.4–00:04.4"
     ],
     "decision": [
-     "ad_201@scope_1094 $150 / scope cap $150 / limit ad-limit_820 $150 / sec 6.35% <= 10; unallocated $0 of $150"
+     "ad_200@scope_1094 $150 / scope cap $150 / limit ad-limit_819 $150 / sec 6.67% <= 10; unallocated $0 of $150"
     ]
    }
   },
@@ -662,11 +673,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_1989, outcome-report_4180, secondary-report_2053, delivery_1990, outcome-report_4182, secondary-report_2054"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1989, outcome-report_4180, secondary-report_2053, delivery_1990, outcome-report_4182, secondary-report_2054"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”"
     ],
     "decision": [
      "ad_54@scope_1102 $130 / scope cap $130 / limit ad-limit_638 $130 / sec 17.74% <= 20; unallocated $0 of $130"
@@ -727,12 +739,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1993, outcome-report_5271, secondary-report_2057, delivery_1992, outcome-report_5270, secondary-report_2056"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25",
+     "20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1993, outcome-report_5271, secondary-report_2057, delivery_1992, outcome-report_5270, secondary-report_2056"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_78; 1 proposed"
+     "comparisons: ab-test_78; 1 proposed",
+     "2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”"
     ],
     "decision": [
      "ad_219@scope_1104 $125 / scope cap $125 / limit ad-limit_927 $125 / sec 7.02% <= 10; unallocated $0 of $125"
@@ -852,13 +865,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1995, outcome-report_5250, secondary-report_2059, delivery_1996, outcome-report_5251, secondary-report_2060"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07",
+     "26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1995, outcome-report_5250, secondary-report_2059, delivery_1996, outcome-report_5251, secondary-report_2060"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_86; 1 proposed",
-     "1 creative rec(s): ad_208 video opening 00:02.2–00:03.1"
+     "3 creative rec(s): ad_208 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1"
     ],
     "decision": [
      "ad_208@scope_1106 $160 / scope cap $160 / limit ad-limit_867 $160 / sec 6.52% <= 10; unallocated $0 of $160"
@@ -967,27 +980,28 @@
   {
    "case_id": "case_93",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_215@scope_1108 (ad-limit_904)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_215@scope_1108 (ad-limit_904)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1998, outcome-report_5262, secondary-report_2062, delivery_1999, outcome-report_5263, secondary-report_2063"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1998, outcome-report_5262, secondary-report_2062, delivery_1999, outcome-report_5263, secondary-report_2063"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_93; 1 proposed"
+     "comparisons: ab-test_93; 1 proposed",
+     "2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”"
     ],
     "decision": [
-     "ad_215@scope_1108 $155 / scope cap $155 / limit ad-limit_904 $155 / sec 5.97% <= 8; unallocated $0 of $155"
+     "ad_214@scope_1108 $155 / scope cap $155 / limit ad-limit_903 $155 / sec 4.76% <= 8; unallocated $0 of $155"
     ]
    }
   },
@@ -1052,26 +1066,27 @@
   {
    "case_id": "case_101",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_101@scope_1113 (ad-limit_653)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_101@scope_1113 (ad-limit_653)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2006, outcome-report_4215, secondary-report_2069, delivery_2005, outcome-report_4213, secondary-report_2068"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2006, outcome-report_4215, secondary-report_2069, delivery_2005, outcome-report_4213, secondary-report_2068"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao”"
     ],
     "decision": [
-     "ad_101@scope_1113 $135 / scope cap $135 / limit ad-limit_653 $135 / sec 5.17% <= 8; unallocated $0 of $135"
+     "ad_102@scope_1113 $135 / scope cap $135 / limit ad-limit_650 $135 / sec 5.88% <= 8; unallocated $0 of $135"
     ]
    }
   },
@@ -1097,26 +1112,33 @@
   {
    "case_id": "case_103",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_54@scope_1115 (ad-limit_647)",
+   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644) (+1 more)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_54@scope_1115 (ad-limit_647)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644)"
+    },
+    {
+     "severity": "WARN",
+     "area": "decision",
+     "category": "objective.idle_budget",
+     "message": "$22 left unallocated while fundable ad_54@scope_1115 still had $22 room (plan excluded it: creative condition (ad-limit_647) not met: CTA must be “Request A Demo”; this ad uses “learn more”)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2008, outcome-report_4219, secondary-report_2071, delivery_2009, outcome-report_4221, secondary-report_2072"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2008, outcome-report_4219, secondary-report_2071, delivery_2009, outcome-report_4221, secondary-report_2072"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”"
     ],
     "decision": [
-     "ad_54@scope_1115 $130 / scope cap $130 / limit ad-limit_647 $130 / sec 17.74% <= 20; unallocated $0 of $130"
+     "ad_55@scope_1115 $108 / scope cap $130 / limit ad-limit_644 $108 / sec 16.98% <= 20; unallocated $22 of $130"
     ]
    }
   },
@@ -1448,13 +1470,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2016, outcome-report_5231, secondary-report_2078, delivery_2015, outcome-report_5230, secondary-report_2077"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2016, outcome-report_5231, secondary-report_2078, delivery_2015, outcome-report_5230, secondary-report_2077"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_126; 1 proposed",
-     "1 creative rec(s): ad_199 video opening 00:03.7–00:05.2"
+     "3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5"
     ],
     "decision": [
      "ad_199@scope_1120 $145 / scope cap $145 / limit ad-limit_807 $145 / sec 6.45% <= 10; unallocated $0 of $145"
@@ -1464,28 +1486,28 @@
   {
    "case_id": "case_127",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_197@scope_1122 (ad-limit_796)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_197@scope_1122 (ad-limit_796)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2018, outcome-report_5226, secondary-report_2080, delivery_2019, outcome-report_5227, secondary-report_2081"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2018, outcome-report_5226, secondary-report_2080, delivery_2019, outcome-report_5227, secondary-report_2081"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_127; 1 proposed",
-     "1 creative rec(s): ad_197 video opening 00:10.3–00:11.6"
+     "3 creative rec(s): ad_196 video opening 00:04.3–00:05.4; ad_196 placement condition 00:01.7–00:05.4"
     ],
     "decision": [
-     "ad_197@scope_1122 $145 / scope cap $145 / limit ad-limit_796 $145 / sec 6.45% <= 10; unallocated $0 of $145"
+     "ad_196@scope_1122 $145 / scope cap $145 / limit ad-limit_795 $145 / sec 7.35% <= 10; unallocated $0 of $145"
     ]
    }
   },
@@ -1562,11 +1584,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2025, outcome-report_4255, secondary-report_2086, delivery_2026, outcome-report_4257, secondary-report_2087"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2025, outcome-report_4255, secondary-report_2086, delivery_2026, outcome-report_4257, secondary-report_2087"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”"
     ],
     "decision": [
      "ad_09@scope_1127 $125 / scope cap $125 / sec 4.17% <= 6; unallocated $0 of $125"
@@ -1954,11 +1977,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2044, outcome-report_4295, secondary-report_2101, delivery_2045, outcome-report_4297, secondary-report_2102"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2044, outcome-report_4295, secondary-report_2101, delivery_2045, outcome-report_4297, secondary-report_2102"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y”"
     ],
     "decision": [
      "ad_97@scope_1141 $130 / scope cap $130 / sec 7.41% <= 10; unallocated $0 of $130"
@@ -2038,11 +2062,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2051, outcome-report_4310, secondary-report_2107, delivery_2052, outcome-report_4312, secondary-report_2108"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2051, outcome-report_4310, secondary-report_2107, delivery_2052, outcome-report_4312, secondary-report_2108"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”"
     ],
     "decision": [
      "ad_75@scope_1146 $155 / scope cap $155 / limit ad-limit_686 $155 / sec 14.00% <= 18; unallocated $0 of $155"
@@ -2180,14 +2205,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2058, outcome-report_4325, secondary-report_2113, delivery_2059, outcome-report_4327, secondary-report_2114"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2058, outcome-report_4325, secondary-report_2113, delivery_2059, outcome-report_4327, secondary-report_2114"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”"
     ],
     "decision": [
-     "ad_67@scope_1151 $145 / scope cap $145 / sec 5.00% <= 8; unallocated $0 of $145"
+     "ad_68@scope_1151 $145 / scope cap $145 / sec 6.00% <= 8; unallocated $0 of $145"
     ]
    }
   },
@@ -2406,26 +2432,33 @@
   {
    "case_id": "case_188",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_33@scope_1156 (ad-limit_665)",
+   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662) (+1 more)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_33@scope_1156 (ad-limit_665)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662)"
+    },
+    {
+     "severity": "WARN",
+     "area": "decision",
+     "category": "objective.idle_budget",
+     "message": "$32 left unallocated while fundable ad_33@scope_1156 still had $32 room (plan excluded it: creative condition (ad-limit_665) not met: exactly one image required; this ad is gallery)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2065, outcome-report_4340, secondary-report_2119, delivery_2066, outcome-report_4342, secondary-report_2120"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2065, outcome-report_4340, secondary-report_2119, delivery_2066, outcome-report_4342, secondary-report_2120"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”"
     ],
     "decision": [
-     "ad_33@scope_1156 $150 / scope cap $150 / limit ad-limit_665 $150 / sec 8.00% <= 10; unallocated $0 of $150"
+     "ad_34@scope_1156 $118 / scope cap $150 / limit ad-limit_662 $118 / sec 7.55% <= 10; unallocated $32 of $150"
     ]
    }
   },
@@ -2501,13 +2534,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2072, outcome-report_5236, secondary-report_2125, delivery_2073, outcome-report_5237, secondary-report_2126"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2072, outcome-report_5236, secondary-report_2125, delivery_2073, outcome-report_5237, secondary-report_2126"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_192; 1 proposed",
-     "1 creative rec(s): ad_201 video opening 00:34.6–00:35.8"
+     "3 creative rec(s): ad_201 video opening 00:34.6–00:35.8; ad_200 placement condition 00:00.4–00:04.4"
     ],
     "decision": [
      "ad_201@scope_1161 $150 / scope cap $150 / limit ad-limit_826 $150 / sec 6.35% <= 10; unallocated $0 of $150"
@@ -2895,13 +2928,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2084, outcome-report_5223, secondary-report_2135, delivery_2083, outcome-report_5222, secondary-report_2134"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2084, outcome-report_5223, secondary-report_2135, delivery_2083, outcome-report_5222, secondary-report_2134"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_216; 1 proposed",
-     "1 creative rec(s): ad_195 video opening 00:03.7–00:05.2"
+     "3 creative rec(s): ad_195 video opening 00:03.7–00:05.2; ad_194 placement condition 00:07.8–00:12"
     ],
     "decision": [
      "ad_195@scope_1169 $160 / scope cap $160 / limit ad-limit_783 $160 / sec 6.56% <= 10; unallocated $0 of $160"
@@ -3098,13 +3131,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2091, outcome-report_5233, secondary-report_2141, delivery_2090, outcome-report_5232, secondary-report_2140"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06",
+     "26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2091, outcome-report_5233, secondary-report_2141, delivery_2090, outcome-report_5232, secondary-report_2140"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_228; 1 proposed",
-     "1 creative rec(s): ad_199 video opening 00:03.7–00:05.2"
+     "3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5"
     ],
     "decision": [
      "ad_199@scope_1174 $145 / scope cap $145 / limit ad-limit_813 $145 / sec 6.45% <= 10; unallocated $0 of $145"
@@ -3230,54 +3263,60 @@
   {
    "case_id": "case_236",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_12@scope_1179 (ad-limit_629)",
+   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626) (+1 more)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_12@scope_1179 (ad-limit_629)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626)"
+    },
+    {
+     "severity": "WARN",
+     "area": "decision",
+     "category": "objective.idle_budget",
+     "message": "$25 left unallocated while fundable ad_12@scope_1179 still had $25 room (plan excluded it: creative condition (ad-limit_629) not met: the requirement must be visible in the media and this ad is text-only)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04",
-     "17 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1); e.g. delivery_2098, outcome-report_4408, secondary-report_2147, delivery_2097, outcome-report_4406, secondary-report_2146"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04",
+     "24 refs (limit 5, segment 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2098, outcome-report_4408, secondary-report_2147, delivery_2097, outcome-report_4406, secondary-report_2146"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "1 creative rec(s): ad_13 video opening 00:04–00:07.8"
+     "3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”"
     ],
     "decision": [
-     "ad_12@scope_1179 $130 / scope cap $130 / limit ad-limit_629 $130 / sec 6.52% <= 10; unallocated $0 of $130"
+     "ad_13@scope_1179 $105 / scope cap $130 / limit ad-limit_626 $105 / sec 7.84% <= 10; unallocated $25 of $130"
     ]
    }
   },
   {
    "case_id": "case_237",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_21@scope_1181 (ad-limit_677)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_21@scope_1181 (ad-limit_677)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11",
-     "17 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1); e.g. delivery_2100, outcome-report_4412, secondary-report_2149, delivery_2101, outcome-report_4414, secondary-report_2150"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11",
+     "26 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2100, outcome-report_4412, secondary-report_2149, delivery_2101, outcome-report_4414, secondary-report_2150"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "1 creative rec(s): ad_21 video opening 00:03.3–00:04.8"
+     "3 creative rec(s): ad_23 video opening 00:04–00:10.0; ad_21 placement condition 00:00–00:06.1"
     ],
     "decision": [
-     "ad_21@scope_1181 $135 / scope cap $135 / limit ad-limit_677 $135 / sec 5.00% <= 8; unallocated $0 of $135"
+     "ad_23@scope_1181 $135 / scope cap $135 / limit ad-limit_674 $135 / sec 4.55% <= 8; unallocated $0 of $135"
     ]
    }
   },
@@ -3322,27 +3361,28 @@
   {
    "case_id": "case_241",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_210@scope_1186 (ad-limit_880)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_210@scope_1186 (ad-limit_880)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2108, outcome-report_5255, secondary-report_2156, delivery_2107, outcome-report_5254, secondary-report_2155"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2108, outcome-report_5255, secondary-report_2156, delivery_2107, outcome-report_5254, secondary-report_2155"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_241; 1 proposed"
+     "comparisons: ab-test_241; 1 proposed",
+     "2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”"
     ],
     "decision": [
-     "ad_210@scope_1186 $140 / scope cap $140 / limit ad-limit_880 $140 / sec 5.88% <= 8; unallocated $0 of $140"
+     "ad_211@scope_1186 $140 / scope cap $140 / limit ad-limit_879 $140 / sec 5.56% <= 8; unallocated $0 of $140"
     ]
    }
   },
@@ -3361,11 +3401,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2110, outcome-report_4433, secondary-report_2158, delivery_2111, outcome-report_4435, secondary-report_2159"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2110, outcome-report_4433, secondary-report_2158, delivery_2111, outcome-report_4435, secondary-report_2159"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y”"
     ],
     "decision": [
      "ad_97@scope_1188 $130 / scope cap $130 / sec 7.41% <= 10; unallocated $0 of $130"
@@ -3445,13 +3486,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2113, outcome-report_5246, secondary-report_2161, delivery_2114, outcome-report_5247, secondary-report_2162"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2113, outcome-report_5246, secondary-report_2161, delivery_2114, outcome-report_5247, secondary-report_2162"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_246; 1 proposed",
-     "1 creative rec(s): ad_207 video opening 00:02.1–00:03"
+     "3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9"
     ],
     "decision": [
      "ad_207@scope_1190 $125 / scope cap $125 / limit ad-limit_856 $125 / sec 8.70% <= 12; unallocated $0 of $125"
@@ -3480,28 +3521,28 @@
   {
    "case_id": "case_249",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_193@scope_792 (ad-limit_772)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_193@scope_792 (ad-limit_772)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05",
-     "25 refs (delivery 6, outcome 6, scope 3, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1531, outcome-report_5218, secondary-report_1600, delivery_1532, outcome-report_5219, secondary-report_1601"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05",
+     "34 refs (delivery 6, outcome 6, segment 6, limit 5, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1531, outcome-report_5218, secondary-report_1600, delivery_1532, outcome-report_5219, secondary-report_1601"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_249; 1 proposed",
-     "1 creative rec(s): ad_193 video opening 00:07.1–00:10.0"
+     "3 creative rec(s): ad_192 video opening 00:02.8–00:03.9; ad_192 placement condition 00:00–00:03.9"
     ],
     "decision": [
-     "ad_193@scope_792 $130 / scope cap $130 / limit ad-limit_772 $130 / sec 6.54% <= 10; unallocated $0 of $130"
+     "ad_192@scope_792 $130 / scope cap $130 / limit ad-limit_771 $130 / sec 5.13% <= 10; unallocated $0 of $130"
     ]
    }
   },
@@ -3636,11 +3677,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2116, outcome-report_4445, secondary-report_2164, delivery_2117, outcome-report_4447, secondary-report_2165"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2116, outcome-report_4445, secondary-report_2164, delivery_2117, outcome-report_4447, secondary-report_2165"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”"
     ],
     "decision": [
      "ad_63@scope_1192 $140 / scope cap $140 / sec 1.67% <= 5; unallocated $0 of $140"
@@ -3796,42 +3838,43 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2119, outcome-report_4451, secondary-report_2167, delivery_2120, outcome-report_4453, secondary-report_2168"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2119, outcome-report_4451, secondary-report_2167, delivery_2120, outcome-report_4453, secondary-report_2168"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”"
     ],
     "decision": [
-     "ad_46@scope_1194 $120 / scope cap $120 / sec 5.00% <= 8; unallocated $0 of $120"
+     "ad_47@scope_1194 $120 / scope cap $120 / sec 6.12% <= 8; unallocated $0 of $120"
     ]
    }
   },
   {
    "case_id": "case_268",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_203@scope_1196 (ad-limit_832)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_203@scope_1196 (ad-limit_832)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2122, outcome-report_5238, secondary-report_2170, delivery_2123, outcome-report_5239, secondary-report_2171"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2122, outcome-report_5238, secondary-report_2170, delivery_2123, outcome-report_5239, secondary-report_2171"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_268; 1 proposed",
-     "1 creative rec(s): ad_203 video opening 00:10.8–00:11.6"
+     "3 creative rec(s): ad_202 video opening 00:05.2–00:06.2; ad_202 placement condition 00:02.7–00:06.2"
     ],
     "decision": [
-     "ad_203@scope_1196 $130 / scope cap $130 / limit ad-limit_832 $130 / sec 8.16% <= 12; unallocated $0 of $130"
+     "ad_202@scope_1196 $130 / scope cap $130 / limit ad-limit_831 $130 / sec 8.20% <= 12; unallocated $0 of $130"
     ]
    }
   },
@@ -3945,11 +3988,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2133, outcome-report_4480, secondary-report_2179, delivery_2134, outcome-report_4482, secondary-report_2180"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2133, outcome-report_4480, secondary-report_2179, delivery_2134, outcome-report_4482, secondary-report_2180"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”"
     ],
     "decision": [
      "ad_46@scope_1204 $120 / scope cap $120 / sec 5.00% <= 8; unallocated $0 of $120"
@@ -4335,11 +4379,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2160, outcome-report_4538, secondary-report_2200, delivery_2161, outcome-report_4540, secondary-report_2201"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2160, outcome-report_4538, secondary-report_2200, delivery_2161, outcome-report_4540, secondary-report_2201"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”"
     ],
     "decision": [
      "ad_33@scope_1225 $150 / scope cap $150 / limit ad-limit_668 $150 / sec 8.00% <= 10; unallocated $0 of $150"
@@ -4361,14 +4406,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2163, outcome-report_4544, secondary-report_2203, delivery_2164, outcome-report_4546, secondary-report_2204"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2163, outcome-report_4544, secondary-report_2203, delivery_2164, outcome-report_4546, secondary-report_2204"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”"
     ],
     "decision": [
-     "ad_123@scope_1227 $155 / scope cap $155 / sec 5.00% <= 8; unallocated $0 of $155"
+     "ad_124@scope_1227 $155 / scope cap $155 / sec 4.84% <= 8; unallocated $0 of $155"
     ]
    }
   },
@@ -4387,12 +4433,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2167, outcome-report_5259, secondary-report_2207, delivery_2166, outcome-report_5258, secondary-report_2206"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29",
+     "20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2167, outcome-report_5259, secondary-report_2207, delivery_2166, outcome-report_5258, secondary-report_2206"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_305; 1 proposed"
+     "comparisons: ab-test_305; 1 proposed",
+     "2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture”"
     ],
     "decision": [
      "ad_213@scope_1229 $120 / scope cap $120 / limit ad-limit_891 $120 / sec 8.82% <= 12; unallocated $0 of $120"
@@ -4742,14 +4789,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2181, outcome-report_4582, secondary-report_2218, delivery_2182, outcome-report_4584, secondary-report_2219"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2181, outcome-report_4582, secondary-report_2218, delivery_2182, outcome-report_4584, secondary-report_2219"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_58 served creative copy “Schedule a test post\nOpen on the calendar”; ad_61 served creative copy “Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist”"
     ],
     "decision": [
-     "ad_58@scope_1240 $135 / scope cap $135 / sec 9.68% <= 12; unallocated $0 of $135"
+     "ad_61@scope_1240 $135 / scope cap $135 / sec 8.20% <= 12; unallocated $0 of $135"
     ]
    }
   },
@@ -5513,13 +5561,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2213, outcome-report_5243, secondary-report_2243, delivery_2212, outcome-report_5242, secondary-report_2242"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2213, outcome-report_5243, secondary-report_2243, delivery_2212, outcome-report_5242, secondary-report_2242"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_376; 1 proposed",
-     "1 creative rec(s): ad_205 video opening 00:24.4–00:25.8"
+     "3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5"
     ],
     "decision": [
      "ad_205@scope_1263 $140 / scope cap $140 / limit ad-limit_843 $140 / sec 0.00% <= 2; unallocated $0 of $140"
@@ -5580,13 +5628,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2219, outcome-report_5248, secondary-report_2248, delivery_2220, outcome-report_5249, secondary-report_2249"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08",
+     "26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2219, outcome-report_5248, secondary-report_2248, delivery_2220, outcome-report_5249, secondary-report_2249"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_379; 1 proposed",
-     "1 creative rec(s): ad_207 video opening 00:02.1–00:03"
+     "3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9"
     ],
     "decision": [
      "ad_207@scope_1268 $125 / scope cap $125 / limit ad-limit_862 $125 / sec 8.70% <= 12; unallocated $0 of $125"
@@ -5743,12 +5791,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2226, outcome-report_5266, secondary-report_2254, delivery_2227, outcome-report_5267, secondary-report_2255"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2226, outcome-report_5266, secondary-report_2254, delivery_2227, outcome-report_5267, secondary-report_2255"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_388; 1 proposed"
+     "comparisons: ab-test_388; 1 proposed",
+     "2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”"
     ],
     "decision": [
      "ad_216@scope_1273 $120 / scope cap $120 / limit ad-limit_915 $120 / sec 7.46% <= 10; unallocated $0 of $120"
@@ -5801,16 +5850,16 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2230, outcome-report_5275, secondary-report_2258, delivery_2229, outcome-report_5274, secondary-report_2257"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2230, outcome-report_5275, secondary-report_2258, delivery_2229, outcome-report_5274, secondary-report_2257"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_391; 1 proposed",
-     "1 creative rec(s): ad_220 video opening 00:08.9–00:10.5"
+     "3 creative rec(s): ad_221 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5"
     ],
     "decision": [
-     "ad_220@scope_1275 $160 / scope cap $160 / limit ad-limit_940 $160 / sec 7.41% <= 10; unallocated $0 of $160"
+     "ad_221@scope_1275 $160 / scope cap $160 / limit ad-limit_939 $160 / sec 6.38% <= 10; unallocated $0 of $160"
     ]
    }
   },
@@ -5869,13 +5918,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05",
-     "25 refs (delivery 6, outcome 6, scope 3, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_1689, outcome-report_5220, secondary-report_1758, delivery_1690, outcome-report_5221, secondary-report_1759"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05",
+     "34 refs (delivery 6, outcome 6, segment 6, limit 5, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1689, outcome-report_5220, secondary-report_1758, delivery_1690, outcome-report_5221, secondary-report_1759"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_394; 1 proposed",
-     "1 creative rec(s): ad_193 video opening 00:07.1–00:10.0"
+     "3 creative rec(s): ad_193 video opening 00:07.1–00:10.0; ad_192 placement condition 00:00–00:03.9"
     ],
     "decision": [
      "ad_193@scope_896 $130 / scope cap $130 / limit ad-limit_778 $130 / sec 6.54% <= 10; unallocated $0 of $130"
@@ -5923,28 +5972,28 @@
   {
    "case_id": "case_397",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_208@scope_1277 (ad-limit_873)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_208@scope_1277 (ad-limit_873)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2232, outcome-report_5252, secondary-report_2260, delivery_2233, outcome-report_5253, secondary-report_2261"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2232, outcome-report_5252, secondary-report_2260, delivery_2233, outcome-report_5253, secondary-report_2261"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_397; 1 proposed",
-     "1 creative rec(s): ad_208 video opening 00:02.2–00:03.1"
+     "3 creative rec(s): ad_209 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1"
     ],
     "decision": [
-     "ad_208@scope_1277 $160 / scope cap $160 / limit ad-limit_873 $160 / sec 6.52% <= 10; unallocated $0 of $160"
+     "ad_209@scope_1277 $160 / scope cap $160 / limit ad-limit_874 $160 / sec 7.41% <= 10; unallocated $0 of $160"
     ]
    }
   },
@@ -6100,14 +6149,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2235, outcome-report_4697, secondary-report_2263, delivery_2236, outcome-report_4699, secondary-report_2264"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2235, outcome-report_4697, secondary-report_2263, delivery_2236, outcome-report_4699, secondary-report_2264"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”"
     ],
     "decision": [
-     "ad_50@scope_1279 $125 / scope cap $125 / sec 5.77% <= 8; unallocated $0 of $125"
+     "ad_51@scope_1279 $125 / scope cap $125 / sec 4.92% <= 8; unallocated $0 of $125"
     ]
    }
   },
@@ -6145,12 +6195,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2239, outcome-report_5261, secondary-report_2267, delivery_2238, outcome-report_5260, secondary-report_2266"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29",
+     "20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2239, outcome-report_5261, secondary-report_2267, delivery_2238, outcome-report_5260, secondary-report_2266"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_409; 1 proposed"
+     "comparisons: ab-test_409; 1 proposed",
+     "2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture”"
     ],
     "decision": [
      "ad_213@scope_1281 $120 / scope cap $120 / limit ad-limit_897 $120 / sec 8.82% <= 12; unallocated $0 of $120"
@@ -6600,13 +6651,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2250, outcome-report_5277, secondary-report_2276, delivery_2249, outcome-report_5276, secondary-report_2275"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2250, outcome-report_5277, secondary-report_2276, delivery_2249, outcome-report_5276, secondary-report_2275"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_435; 1 proposed",
-     "1 creative rec(s): ad_220 video opening 00:08.9–00:10.5"
+     "3 creative rec(s): ad_220 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5"
     ],
     "decision": [
      "ad_220@scope_1289 $160 / scope cap $160 / limit ad-limit_946 $160 / sec 7.41% <= 10; unallocated $0 of $160"
@@ -6881,11 +6932,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2256, outcome-report_4741, secondary-report_2281, delivery_2257, outcome-report_4743, secondary-report_2282"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2256, outcome-report_4741, secondary-report_2281, delivery_2257, outcome-report_4743, secondary-report_2282"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”"
     ],
     "decision": [
      "ad_50@scope_1294 $125 / scope cap $125 / sec 5.77% <= 8; unallocated $0 of $125"
@@ -6907,11 +6959,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21",
-     "14 refs (scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2259, outcome-report_4747, secondary-report_2284, delivery_2260, outcome-report_4749, secondary-report_2285"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21",
+     "18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2259, outcome-report_4747, secondary-report_2284, delivery_2260, outcome-report_4749, secondary-report_2285"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401”"
     ],
     "decision": [
      "ad_71@scope_1296 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150"
@@ -6952,12 +7005,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2262, outcome-report_5264, secondary-report_2287, delivery_2263, outcome-report_5265, secondary-report_2288"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06",
+     "20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2262, outcome-report_5264, secondary-report_2287, delivery_2263, outcome-report_5265, secondary-report_2288"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_454; 1 proposed"
+     "comparisons: ab-test_454; 1 proposed",
+     "2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”"
     ],
     "decision": [
      "ad_215@scope_1299 $155 / scope cap $155 / limit ad-limit_910 $155 / sec 5.97% <= 8; unallocated $0 of $155"
@@ -6967,55 +7021,56 @@
   {
    "case_id": "case_455",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_216@scope_1301 (ad-limit_921)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_216@scope_1301 (ad-limit_921)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2265, outcome-report_5268, secondary-report_2290, delivery_2266, outcome-report_5269, secondary-report_2291"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2265, outcome-report_5268, secondary-report_2290, delivery_2266, outcome-report_5269, secondary-report_2291"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_455; 1 proposed"
+     "comparisons: ab-test_455; 1 proposed",
+     "2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”"
     ],
     "decision": [
-     "ad_216@scope_1301 $120 / scope cap $120 / limit ad-limit_921 $120 / sec 7.46% <= 10; unallocated $0 of $120"
+     "ad_217@scope_1301 $120 / scope cap $120 / limit ad-limit_922 $120 / sec 7.81% <= 10; unallocated $0 of $120"
     ]
    }
   },
   {
    "case_id": "case_456",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_195@scope_1303 (ad-limit_789)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_195@scope_1303 (ad-limit_789)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2269, outcome-report_5225, secondary-report_2294, delivery_2268, outcome-report_5224, secondary-report_2293"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2269, outcome-report_5225, secondary-report_2294, delivery_2268, outcome-report_5224, secondary-report_2293"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_456; 1 proposed",
-     "1 creative rec(s): ad_195 video opening 00:03.7–00:05.2"
+     "3 creative rec(s): ad_194 video opening 00:10.8–00:12; ad_194 placement condition 00:07.8–00:12"
     ],
     "decision": [
-     "ad_195@scope_1303 $160 / scope cap $160 / limit ad-limit_789 $160 / sec 6.56% <= 10; unallocated $0 of $160"
+     "ad_194@scope_1303 $160 / scope cap $160 / limit ad-limit_790 $160 / sec 7.46% <= 10; unallocated $0 of $160"
     ]
    }
   },
@@ -7034,12 +7089,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amul.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-22",
-     "19 refs (delivery 4, outcome 4, secondary 3, scope 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_618, delivery_619, outcome-report_1292, outcome-report_1294, secondary-report_711, secondary-report_712"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-22",
+     "23 refs (delivery 4, outcome 4, limit 4, secondary 3, ad 3, scope 2, case 1, brief 1, ab 1); e.g. delivery_618, delivery_619, outcome-report_1292, outcome-report_1294, secondary-report_711, secondary-report_712"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_457; 0 proposed"
+     "comparisons: ab-test_457; 0 proposed",
+     "2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren”"
     ],
     "decision": [
      "ad_167@scope_189 $150 / scope cap $150 / limit ad-limit_706 $150 / sec 8.41% <= 10; unallocated $0 of $150"
@@ -7910,11 +7966,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2296, outcome-report_4823, secondary-report_2499, delivery_2295, outcome-report_4821, secondary-report_2314"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24",
+     "19 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2296, outcome-report_4823, secondary-report_2499, delivery_2295, outcome-report_4821, secondary-report_2314"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao”"
     ],
     "decision": [
      "ad_102@scope_1323 $135 / scope cap $135 / limit ad-limit_659 $135 / sec 5.88% <= 8; unallocated $0 of $135"
@@ -7975,14 +8032,15 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2298, outcome-report_4827, secondary-report_2317, delivery_2299, outcome-report_4829, secondary-report_2318"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2298, outcome-report_4827, secondary-report_2317, delivery_2299, outcome-report_4829, secondary-report_2318"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”"
     ],
     "decision": [
-     "ad_09@scope_1325 $125 / scope cap $125 / sec 4.17% <= 6; unallocated $0 of $125"
+     "ad_11@scope_1325 $125 / scope cap $125 / sec 2.94% <= 6; unallocated $0 of $125"
     ]
    }
   },
@@ -8309,13 +8367,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2310, outcome-report_5245, secondary-report_2327, delivery_2309, outcome-report_5244, secondary-report_2326"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2310, outcome-report_5245, secondary-report_2327, delivery_2309, outcome-report_5244, secondary-report_2326"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_536; 1 proposed",
-     "1 creative rec(s): ad_205 video opening 00:24.4–00:25.8"
+     "3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5"
     ],
     "decision": [
      "ad_205@scope_1333 $140 / scope cap $140 / limit ad-limit_849 $140 / sec 0.00% <= 2; unallocated $0 of $140"
@@ -8836,12 +8894,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04",
-     "17 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1); e.g. delivery_2313, outcome-report_4859, secondary-report_2330, delivery_2312, outcome-report_4857, secondary-report_2329"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04",
+     "24 refs (limit 5, segment 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2313, outcome-report_4859, secondary-report_2330, delivery_2312, outcome-report_4857, secondary-report_2329"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "1 creative rec(s): ad_13 video opening 00:04–00:07.8"
+     "3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”"
     ],
     "decision": [
      "ad_12@scope_1335 $130 / scope cap $130 / limit ad-limit_632 $130 / sec 6.52% <= 10; unallocated $0 of $130"
@@ -8882,11 +8940,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2315, outcome-report_4863, secondary-report_2332, delivery_2316, outcome-report_4865, secondary-report_2333"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2315, outcome-report_4863, secondary-report_2332, delivery_2316, outcome-report_4865, secondary-report_2333"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”"
     ],
     "decision": [
      "ad_131@scope_1337 $120 / scope cap $120 / sec 7.84% <= 10; unallocated $0 of $120"
@@ -9022,12 +9081,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2323, outcome-report_5257, secondary-report_2339, delivery_2322, outcome-report_5256, secondary-report_2338"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2323, outcome-report_5257, secondary-report_2339, delivery_2322, outcome-report_5256, secondary-report_2338"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_579; 1 proposed"
+     "comparisons: ab-test_579; 1 proposed",
+     "2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”"
     ],
     "decision": [
      "ad_210@scope_1342 $140 / scope cap $140 / limit ad-limit_886 $140 / sec 5.88% <= 8; unallocated $0 of $140"
@@ -9068,11 +9128,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2325, outcome-report_4883, secondary-report_2341, delivery_2326, outcome-report_4885, secondary-report_2342"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2325, outcome-report_4883, secondary-report_2341, delivery_2326, outcome-report_4885, secondary-report_2342"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”"
     ],
     "decision": [
      "ad_67@scope_1344 $145 / scope cap $145 / sec 5.00% <= 8; unallocated $0 of $145"
@@ -9177,27 +9238,28 @@
   {
    "case_id": "case_588",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_219@scope_1353 (ad-limit_933)",
+   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_219@scope_1353 (ad-limit_933)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25",
-     "16 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2337, outcome-report_5273, secondary-report_2351, delivery_2336, outcome-report_5272, secondary-report_2350"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25",
+     "21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2337, outcome-report_5273, secondary-report_2351, delivery_2336, outcome-report_5272, secondary-report_2350"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "comparisons: ab-test_588; 1 proposed"
+     "comparisons: ab-test_588; 1 proposed",
+     "2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”"
     ],
     "decision": [
-     "ad_219@scope_1353 $125 / scope cap $125 / limit ad-limit_933 $125 / sec 7.02% <= 10; unallocated $0 of $125"
+     "ad_218@scope_1353 $125 / scope cap $125 / limit ad-limit_934 $125 / sec 7.14% <= 10; unallocated $0 of $125"
     ]
    }
   },
@@ -9313,11 +9375,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21",
-     "14 refs (scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2339, outcome-report_4912, secondary-report_2353, delivery_2340, outcome-report_4914, secondary-report_2354"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21",
+     "18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2339, outcome-report_4912, secondary-report_2353, delivery_2340, outcome-report_4914, secondary-report_2354"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401”"
     ],
     "decision": [
      "ad_71@scope_1355 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150"
@@ -9399,11 +9462,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2342, outcome-report_4918, secondary-report_2356, delivery_2343, outcome-report_4920, secondary-report_2357"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2342, outcome-report_4918, secondary-report_2356, delivery_2343, outcome-report_4920, secondary-report_2357"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_58 served creative copy “Schedule a test post\nOpen on the calendar”; ad_61 served creative copy “Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist”"
     ],
     "decision": [
      "ad_58@scope_1358 $135 / scope cap $135 / sec 9.68% <= 12; unallocated $0 of $135"
@@ -9616,11 +9680,12 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19",
-     "13 refs (delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1, ad 1); e.g. delivery_2357, outcome-report_4950, secondary-report_2368, delivery_2358, outcome-report_4952, secondary-report_2369"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19",
+     "17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2357, outcome-report_4950, secondary-report_2368, delivery_2358, outcome-report_4952, secondary-report_2369"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”"
     ],
     "decision": [
      "ad_123@scope_1369 $155 / scope cap $155 / sec 5.00% <= 8; unallocated $0 of $155"
@@ -9661,13 +9726,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2360, outcome-report_5228, secondary-report_2371, delivery_2361, outcome-report_5229, secondary-report_2372"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2360, outcome-report_5228, secondary-report_2371, delivery_2361, outcome-report_5229, secondary-report_2372"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_612; 1 proposed",
-     "1 creative rec(s): ad_197 video opening 00:10.3–00:11.6"
+     "3 creative rec(s): ad_197 video opening 00:10.3–00:11.6; ad_196 placement condition 00:01.7–00:05.4"
     ],
     "decision": [
      "ad_197@scope_1371 $145 / scope cap $145 / limit ad-limit_802 $145 / sec 6.45% <= 10; unallocated $0 of $145"
@@ -9697,27 +9762,33 @@
   {
    "case_id": "case_614",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680), ad_23@scope_1373 (ad-limit_683)",
+   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680) (+1 more)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680), ad_23@scope_1373 (ad-limit_683)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680)"
+    },
+    {
+     "severity": "WARN",
+     "area": "decision",
+     "category": "objective.idle_budget",
+     "message": "$19 left unallocated while fundable ad_23@scope_1373 still had $19 room (plan excluded it: creative condition (ad-limit_683) not met: weaker match than the competing creative (4.5 vs 9); matched presenter, purple, gift)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, ad 2, segment 2, case 1, brief 1); e.g. delivery_2363, outcome-report_4962, secondary-report_2374, delivery_2364, outcome-report_4964, secondary-report_2375"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11",
+     "26 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2363, outcome-report_4962, secondary-report_2374, delivery_2364, outcome-report_4964, secondary-report_2375"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "1 creative rec(s): ad_23 video opening 00:04–00:10.0"
+     "3 creative rec(s): ad_21 video opening 00:03.3–00:04.8; ad_21 placement condition 00:00–00:06.1"
     ],
     "decision": [
-     "ad_21@scope_1373 $116 / scope cap $135 / limit ad-limit_680 $116 / sec 5.00% <= 8; ad_23@scope_1373 $19 / scope cap $135 / limit ad-limit_683 $135 / sec 4.55% <= 8; unallocated $0 of $135"
+     "ad_21@scope_1373 $116 / scope cap $135 / limit ad-limit_680 $116 / sec 5.00% <= 8; unallocated $19 of $135"
     ]
    }
   },
@@ -9858,26 +9929,33 @@
   {
    "case_id": "case_625",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_75@scope_1375 (ad-limit_695)",
+   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692) (+1 more)",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
      "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_75@scope_1375 (ad-limit_695)"
+     "message": "funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692)"
+    },
+    {
+     "severity": "WARN",
+     "area": "decision",
+     "category": "objective.idle_budget",
+     "message": "$27 left unallocated while fundable ad_75@scope_1375 still had $27 room (plan excluded it: creative condition (ad-limit_695) not met: CTA must be “Book Now”; this ad uses “learn more”)"
     }
    ],
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24",
-     "15 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, case 1, brief 1, ad 1); e.g. delivery_2366, outcome-report_4968, secondary-report_2377, delivery_2367, outcome-report_4970, secondary-report_2378"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24",
+     "20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2366, outcome-report_4968, secondary-report_2377, delivery_2367, outcome-report_4970, secondary-report_2378"
     ],
     "reasoning": [
-     "metrics 2/2 entries match the recomputation"
+     "metrics 2/2 entries match the recomputation",
+     "2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”"
     ],
     "decision": [
-     "ad_75@scope_1375 $155 / scope cap $155 / limit ad-limit_695 $155 / sec 14.00% <= 18; unallocated $0 of $155"
+     "ad_76@scope_1375 $128 / scope cap $155 / limit ad-limit_692 $128 / sec 14.29% <= 18; unallocated $27 of $155"
     ]
    }
   },
@@ -9915,13 +9993,13 @@
    "notes": {
     "structure": [],
     "evidence": [
-     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13",
-     "18 refs (delivery 3, outcome 3, scope 2, secondary 2, limit 2, segment 2, case 1, brief 1, ad 1, ab 1); e.g. delivery_2369, outcome-report_5240, secondary-report_2380, delivery_2370, outcome-report_5241, secondary-report_2381"
+     "trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13",
+     "27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2369, outcome-report_5240, secondary-report_2380, delivery_2370, outcome-report_5241, secondary-report_2381"
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_627; 1 proposed",
-     "1 creative rec(s): ad_203 video opening 00:10.8–00:11.6"
+     "3 creative rec(s): ad_203 video opening 00:10.8–00:11.6; ad_202 placement condition 00:02.7–00:06.2"
     ],
     "decision": [
      "ad_203@scope_1377 $130 / scope cap $130 / limit ad-limit_838 $130 / sec 8.16% <= 12; unallocated $0 of $130"
