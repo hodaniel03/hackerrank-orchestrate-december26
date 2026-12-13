@@ -2,13 +2,13 @@
  "mode": "scored",
  "output": "output.csv",
  "counts": {
-  "PASS": 481,
-  "WARN": 19,
+  "PASS": 483,
+  "WARN": 17,
   "FAIL": 0
  },
  "fail_categories": {},
  "warn_categories": {
-  "creative.condition_uncertain": 14,
+  "creative.condition_uncertain": 12,
   "objective.idle_budget": 5
  },
  "examples": {
@@ -21,8 +21,8 @@
    "case_305",
    "case_379",
    "case_409",
-   "case_452",
-   "case_454"
+   "case_454",
+   "case_457"
   ],
   "objective.idle_budget": [
    "case_103",
@@ -6776,16 +6776,9 @@
   },
   {
    "case_id": "case_452",
-   "verdict": "WARN",
-   "reason": "creative.condition_uncertain: ad_71@scope_1296 funded; creative inspection could not decide the condition",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.condition_uncertain",
-     "message": "ad_71@scope_1296 funded; creative inspection could not decide the condition"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -6794,11 +6787,12 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain",
+     "ad_72@scope_1297: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_71=no, ad_72=yes",
      "2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served"
     ],
     "decision": [
-     "ad_71@scope_1296 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150"
+     "ad_72@scope_1297 $150 / scope cap $150 / sec 8.00% <= 10; unallocated $0 of $150"
     ]
    }
   },
@@ -9151,16 +9145,9 @@
   },
   {
    "case_id": "case_595",
-   "verdict": "WARN",
-   "reason": "creative.condition_uncertain: ad_71@scope_1355 funded; creative inspection could not decide the condition",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.condition_uncertain",
-     "message": "ad_71@scope_1355 funded; creative inspection could not decide the condition"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9169,7 +9156,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
-     "creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain",
+     "ad_71@scope_1355: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_71=yes, ad_72=no",
      "2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served"
     ],
     "decision": [

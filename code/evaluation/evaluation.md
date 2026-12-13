@@ -6,8 +6,8 @@ Checks recompute every number independently from the raw dataset tables (cutoff 
 
 ## Summary
 
-- Cases evaluated: **500** · PASS **481** · WARN **19** · FAIL **0**
-- Top WARN categories: `creative.condition_uncertain` ×14 (e.g. case_52, case_78, case_86); `objective.idle_budget` ×5 (e.g. case_103, case_188, case_236)
+- Cases evaluated: **500** · PASS **483** · WARN **17** · FAIL **0**
+- Top WARN categories: `creative.condition_uncertain` ×12 (e.g. case_52, case_78, case_86); `objective.idle_budget` ×5 (e.g. case_103, case_188, case_236)
 
 ## Verdicts
 
@@ -2039,11 +2039,11 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; ad_50@scope_1294: creative condition met per inspection; creative inspections (inspect_creative_local): ad_50=yes, ad_51=no; 2 creative rec(s): ad_50 served creative image as served; ad_51 served creative image as served
 - Decision: ad_50@scope_1294 $125 / scope cap $125 / sec 5.77% <= 8; unallocated $0 of $125
 
-### case_452 — WARN
-creative.condition_uncertain: ad_71@scope_1296 funded; creative inspection could not decide the condition
+### case_452 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21; 18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2259, outcome-report_4747, secondary-report_2284, delivery_2260, outcome-report_4749, secondary-report_2285
-- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain; 2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served | issues: [WARN] ad_71@scope_1296 funded; creative inspection could not decide the condition
-- Decision: ad_71@scope_1296 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150
+- Reasoning: metrics 2/2 entries match the recomputation; ad_72@scope_1297: creative condition met per inspection; creative inspections (inspect_creative_local): ad_71=no, ad_72=yes; 2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served
+- Decision: ad_72@scope_1297 $150 / scope cap $150 / sec 8.00% <= 10; unallocated $0 of $150
 
 ### case_453 — PASS
 All structural, evidence, metric and decision checks agree with the independent recomputation.
@@ -2759,10 +2759,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_139@scope_1041 $130 / scope cap $130 / sec 10.22% <= 12; unallocated $0 of $130
 
-### case_595 — WARN
-creative.condition_uncertain: ad_71@scope_1355 funded; creative inspection could not decide the condition
+### case_595 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21; 18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2339, outcome-report_4912, secondary-report_2353, delivery_2340, outcome-report_4914, secondary-report_2354
-- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain; 2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served | issues: [WARN] ad_71@scope_1355 funded; creative inspection could not decide the condition
+- Reasoning: metrics 2/2 entries match the recomputation; ad_71@scope_1355: creative condition met per inspection; creative inspections (inspect_creative_local): ad_71=yes, ad_72=no; 2 creative rec(s): ad_71 served creative image as served; ad_72 served creative image as served
 - Decision: ad_71@scope_1355 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150
 
 ### case_596 — PASS

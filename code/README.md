@@ -95,7 +95,7 @@ evaluation/main.py ─► independent recomputation from raw tables → evaluati
 It writes one verdict per case: PASS, WARN (soft issue) or FAIL (a hard check broke), with the reason and the relevant trace steps.
 
 Current results:
-- **Scored run:** 500 cases, 481 PASS, 19 WARN, 0 FAIL. The WARNs are 14 creative conditions the local checker could not decide and 5 cases where budget is left idle because no other fundable candidate exists.
+- **Scored run:** 500 cases, 483 PASS, 17 WARN, 0 FAIL. The WARNs are 12 creative conditions the local checker could not decide and 5 cases where budget is left idle because no other fundable candidate exists.
 - **Samples (vs `dataset/sample_output.csv`):** allocations match exactly in 37/37, metric values 270/270, source recall 99.1%, comparison sets 37/37.
 
 We tested the evaluator by planting errors (overspend, cap breach, ineligible scope, tampered metric, bad citation). It flagged each one.
@@ -105,8 +105,8 @@ We tested the evaluator by planting errors (overspend, cap breach, ineligible sc
 - **Creative judgement is the weakest link.**
   - Against 27 hand-labelled checks (`evaluation/creative_gold.json`, used only by the test script, never at runtime), the local checker gets 26 correct, 0 wrong and 1 undecided.
   - Two tuning steps were made after seeing those labels, so this figure is optimistic.
-  - Of the 128 checks in the scored set, 28 come back undecided. Those keep the default ranking.
-  - Mirrored case pairs (for example a "dark device" slot and a "silver device" slot over the same two ads) fund opposite ads in 26 of 32 pairs.
+  - Of the 128 checks in the scored set, 24 come back undecided. Those keep the default ranking.
+  - Mirrored case pairs (for example a "dark device" slot and a "silver device" slot over the same two ads) fund opposite ads in 27 of 32 pairs.
   - Claude vision (`--creative api`) is the intended upgrade, estimated at $1.5–4.3 for the 128 checks.
 - **Request parsing is template-driven.** `rules.py` covers the question families in this dataset. An unseen phrasing falls back to the base greedy plan, which still respects every hard constraint.
 - **Platform dependence.** The Vision probe needs macOS. Elsewhere the local checker uses copy, CTA and media structure only, so creative verdicts can differ.

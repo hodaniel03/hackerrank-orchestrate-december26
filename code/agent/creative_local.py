@@ -282,6 +282,7 @@ def condition_terms(cond: str) -> tuple[list, list]:
         if not s or BOILERPLATE.search(s):
             continue
         (neg if NEGATIVE.search(s) else pos).extend(_terms(s))
+    # repeated terms keep their repeat weight (a condition that names a colour twice stresses it);
     # a term demanded positively is not also penalised
     pset = {t for t, _ in pos}
     neg = [(t, w) for t, w in neg if t not in pset]
@@ -329,9 +330,10 @@ class LocalCreativeInspector(CR.CreativeInspector):
             return {}, {}
         groups = defaultdict(list)
         for chk in checks:
-            groups[(chk.scope_id, chk.condition)].append(chk)
+            # all creatives competing under the same written condition in this case are compared together
+            groups[chk.condition].append(chk)
         results = []
-        for (_, cond), chks in groups.items():
+        for cond, chks in groups.items():
             judged = []
             for chk in chks:
                 ev = evidence(chk)
