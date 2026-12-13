@@ -31,7 +31,7 @@ assert n_traces >= 500, f"only {n_traces} traces"
 
 out = os.path.join(ROOT, "code.zip")
 if os.path.exists(out):
-    shutil.move(out, out + ".prev")
+    os.remove(out)
 subprocess.run(["zip", "-qr", out, "."], cwd=STAGE, check=True)
 with zipfile.ZipFile(out) as z:
     names = z.namelist()
