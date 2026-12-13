@@ -65,12 +65,6 @@ def main():
         from agent import creative_local
         creative = creative_local.LocalCreativeInspector()
     print(f"creative checker: {mode}", file=sys.stderr)
-    if not args.no_llm:
-        try:
-            from agent import llm_polish
-            polisher = llm_polish.Polisher()
-        except Exception as e:
-            print(f"[warn] prose polisher unavailable ({e}); using templated text", file=sys.stderr)
 
     rows = []
     for i, req in enumerate(reqs, 1):
@@ -87,9 +81,10 @@ def main():
             w.writerow([r["case_id"], compact(r["allocations_json"]), r["unallocated_budget_usd"],
                         compact(r["decision_metrics_json"]), compact(r["creative_recommendations_json"]),
                         compact(r["comparisons_json"]), compact(r["evidence_refs_json"]), r["rationale"]])
-    if polisher is not None or mode == "api":
+    if not args.samples and not args.only:
         from agent import llm
-        llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs))
+        llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs),
+                                creative_mode=mode)
     print(f"wrote {len(rows)} rows to {out}", file=sys.stderr)
 
 

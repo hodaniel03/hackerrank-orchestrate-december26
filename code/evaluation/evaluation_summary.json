@@ -2,40 +2,27 @@
  "mode": "scored",
  "output": "output.csv",
  "counts": {
-  "PASS": 438,
-  "WARN": 62,
+  "PASS": 481,
+  "WARN": 19,
   "FAIL": 0
  },
  "fail_categories": {},
  "warn_categories": {
-  "creative.limit_condition_unverified": 42,
-  "creative.requirement_unverified": 20,
+  "creative.condition_uncertain": 14,
   "objective.idle_budget": 5
  },
  "examples": {
-  "creative.limit_condition_unverified": [
+  "creative.condition_uncertain": [
    "case_52",
-   "case_71",
-   "case_75",
    "case_78",
    "case_86",
-   "case_93",
-   "case_101",
-   "case_103",
-   "case_126",
-   "case_127"
-  ],
-  "creative.requirement_unverified": [
-   "case_61",
-   "case_64",
-   "case_132",
    "case_157",
-   "case_171",
-   "case_242",
-   "case_257",
-   "case_267",
-   "case_276",
-   "case_304"
+   "case_228",
+   "case_305",
+   "case_379",
+   "case_409",
+   "case_452",
+   "case_454"
   ],
   "objective.idle_budget": [
    "case_103",
@@ -265,13 +252,13 @@
   {
    "case_id": "case_52",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_71@scope_191 (ad-limit_703)",
+   "reason": "creative.condition_uncertain: ad_71@scope_191 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_71@scope_191 (ad-limit_703)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_71@scope_191 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -283,6 +270,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_52; 0 proposed",
+     "creative inspections (inspect_creative_local): ad_167=uncertain, ad_71=uncertain",
      "2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren”"
     ],
     "decision": [
@@ -407,16 +395,9 @@
   },
   {
    "case_id": "case_61",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'football-season first-app-session explainer' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'football-season first-app-session explainer' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -425,6 +406,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_64@scope_1087: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_63=no, ad_64=yes",
      "2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”"
     ],
     "decision": [
@@ -472,16 +455,9 @@
   },
   {
    "case_id": "case_64",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'views-without-conversions creative and copy' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'views-without-conversions creative and copy' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -490,6 +466,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_132@scope_1089: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_131=no, ad_132=yes",
      "2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”"
     ],
     "decision": [
@@ -575,16 +553,9 @@
   },
   {
    "case_id": "case_71",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -594,6 +565,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_71; 1 proposed",
+     "ad_200@scope_1094: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_200=yes, ad_201=no",
      "3 creative rec(s): ad_200 video opening 00:03.2–00:04.4; ad_200 placement condition 00:00.4–00:04.4"
     ],
     "decision": [
@@ -660,16 +633,9 @@
   },
   {
    "case_id": "case_75",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_54@scope_1102 (ad-limit_638)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_54@scope_1102 (ad-limit_638)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -678,6 +644,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_54@scope_1102: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_54=yes, ad_55=no",
      "2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”"
     ],
     "decision": [
@@ -727,13 +695,13 @@
   {
    "case_id": "case_78",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_219@scope_1104 (ad-limit_927)",
+   "reason": "creative.condition_uncertain: ad_219@scope_1104 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_219@scope_1104 (ad-limit_927)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_219@scope_1104 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -745,6 +713,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_78; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_218=uncertain, ad_219=uncertain",
      "2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”"
     ],
     "decision": [
@@ -853,13 +822,13 @@
   {
    "case_id": "case_86",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_208@scope_1106 (ad-limit_867)",
+   "reason": "creative.condition_uncertain: ad_208@scope_1106 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_208@scope_1106 (ad-limit_867)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_208@scope_1106 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -871,6 +840,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_86; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_208=uncertain, ad_209=uncertain",
      "3 creative rec(s): ad_208 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1"
     ],
     "decision": [
@@ -979,16 +949,9 @@
   },
   {
    "case_id": "case_93",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -998,6 +961,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_93; 1 proposed",
+     "ad_214@scope_1108: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_214=yes, ad_215=no",
      "2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”"
     ],
     "decision": [
@@ -1065,16 +1030,9 @@
   },
   {
    "case_id": "case_101",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1083,6 +1041,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_102@scope_1113: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_101=no, ad_102=yes",
      "2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao”"
     ],
     "decision": [
@@ -1112,14 +1072,8 @@
   {
    "case_id": "case_103",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644) (+1 more)",
+   "reason": "objective.idle_budget: $22 left unallocated while fundable ad_54@scope_1115 still had $22 room (plan excluded it: creative condition (ad-limit_647) not met: CTA must be “Request A Demo”; this ad uses “learn more”)",
    "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644)"
-    },
     {
      "severity": "WARN",
      "area": "decision",
@@ -1135,6 +1089,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_55@scope_1115: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_54=no, ad_55=yes",
      "2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”"
     ],
     "decision": [
@@ -1457,16 +1413,9 @@
   },
   {
    "case_id": "case_126",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_199@scope_1120 (ad-limit_807)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_199@scope_1120 (ad-limit_807)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1476,6 +1425,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_126; 1 proposed",
+     "ad_199@scope_1120: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_198=no, ad_199=yes",
      "3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5"
     ],
     "decision": [
@@ -1485,16 +1436,9 @@
   },
   {
    "case_id": "case_127",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1504,6 +1448,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_127; 1 proposed",
+     "ad_196@scope_1122: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_196=yes, ad_197=no",
      "3 creative rec(s): ad_196 video opening 00:04.3–00:05.4; ad_196 placement condition 00:01.7–00:05.4"
     ],
     "decision": [
@@ -1571,16 +1517,9 @@
   },
   {
    "case_id": "case_132",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Apple Watch close-up' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Apple Watch close-up' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -1589,6 +1528,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_09@scope_1127: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_09=yes, ad_11=no",
      "2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”"
     ],
     "decision": [
@@ -1965,13 +1906,13 @@
   {
    "case_id": "case_157",
    "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'first app order browsing wording and visual' but no creative inspection in trace",
+   "reason": "creative.condition_uncertain: ad_97@scope_1141 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'first app order browsing wording and visual' but no creative inspection in trace"
+     "category": "creative.condition_uncertain",
+     "message": "ad_97@scope_1141 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -1982,6 +1923,7 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "creative inspections (inspect_creative_local): ad_97=uncertain, ad_98=uncertain",
      "2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y”"
     ],
     "decision": [
@@ -2049,16 +1991,9 @@
   },
   {
    "case_id": "case_162",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_75@scope_1146 (ad-limit_686)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_75@scope_1146 (ad-limit_686)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2067,6 +2002,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_75@scope_1146: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_75=yes, ad_76=no",
      "2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”"
     ],
     "decision": [
@@ -2192,16 +2129,9 @@
   },
   {
    "case_id": "case_171",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'weekend retailer availability multipack video' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'weekend retailer availability multipack video' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2210,6 +2140,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_68@scope_1151: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_67=no, ad_68=yes",
      "2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”"
     ],
     "decision": [
@@ -2432,14 +2364,8 @@
   {
    "case_id": "case_188",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662) (+1 more)",
+   "reason": "objective.idle_budget: $32 left unallocated while fundable ad_33@scope_1156 still had $32 room (plan excluded it: creative condition (ad-limit_665) not met: exactly one image required; this ad is gallery)",
    "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662)"
-    },
     {
      "severity": "WARN",
      "area": "decision",
@@ -2455,6 +2381,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_34@scope_1156: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_33=no, ad_34=yes",
      "2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”"
     ],
     "decision": [
@@ -2521,16 +2449,9 @@
   },
   {
    "case_id": "case_192",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_201@scope_1161 (ad-limit_826)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_201@scope_1161 (ad-limit_826)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2540,6 +2461,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_192; 1 proposed",
+     "ad_201@scope_1161: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_200=no, ad_201=yes",
      "3 creative rec(s): ad_201 video opening 00:34.6–00:35.8; ad_200 placement condition 00:00.4–00:04.4"
     ],
     "decision": [
@@ -2915,16 +2838,9 @@
   },
   {
    "case_id": "case_216",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_195@scope_1169 (ad-limit_783)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_195@scope_1169 (ad-limit_783)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -2934,6 +2850,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_216; 1 proposed",
+     "ad_195@scope_1169: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_194=no, ad_195=yes",
      "3 creative rec(s): ad_195 video opening 00:03.7–00:05.2; ad_194 placement condition 00:07.8–00:12"
     ],
     "decision": [
@@ -3119,13 +3037,13 @@
   {
    "case_id": "case_228",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_199@scope_1174 (ad-limit_813)",
+   "reason": "creative.condition_uncertain: ad_199@scope_1174 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_199@scope_1174 (ad-limit_813)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_199@scope_1174 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -3137,6 +3055,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_228; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_198=uncertain, ad_199=uncertain",
      "3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5"
     ],
     "decision": [
@@ -3263,14 +3182,8 @@
   {
    "case_id": "case_236",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626) (+1 more)",
+   "reason": "objective.idle_budget: $25 left unallocated while fundable ad_12@scope_1179 still had $25 room (plan excluded it: creative condition (ad-limit_629) not met: the requirement must be visible in the media and this ad is text-only)",
    "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626)"
-    },
     {
      "severity": "WARN",
      "area": "decision",
@@ -3286,6 +3199,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_13@scope_1179: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_12=no, ad_13=yes",
      "3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”"
     ],
     "decision": [
@@ -3295,16 +3210,9 @@
   },
   {
    "case_id": "case_237",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3313,6 +3221,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_23@scope_1181: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_21=no, ad_23=yes",
      "3 creative rec(s): ad_23 video opening 00:04–00:10.0; ad_21 placement condition 00:00–00:06.1"
     ],
     "decision": [
@@ -3360,16 +3270,9 @@
   },
   {
    "case_id": "case_241",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3379,6 +3282,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_241; 1 proposed",
+     "ad_211@scope_1186: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_210=no, ad_211=yes",
      "2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”"
     ],
     "decision": [
@@ -3388,16 +3293,9 @@
   },
   {
    "case_id": "case_242",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'early-access drop wording and visual' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'early-access drop wording and visual' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3406,6 +3304,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_97@scope_1188: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_97=yes, ad_98=no",
      "2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y”"
     ],
     "decision": [
@@ -3473,16 +3373,9 @@
   },
   {
    "case_id": "case_246",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_207@scope_1190 (ad-limit_856)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_207@scope_1190 (ad-limit_856)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3492,6 +3385,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_246; 1 proposed",
+     "ad_207@scope_1190: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_206=no, ad_207=yes",
      "3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9"
     ],
     "decision": [
@@ -3520,16 +3415,9 @@
   },
   {
    "case_id": "case_249",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3539,6 +3427,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_249; 1 proposed",
+     "ad_192@scope_792: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_192=yes, ad_193=no",
      "3 creative rec(s): ad_192 video opening 00:02.8–00:03.9; ad_192 placement condition 00:00–00:03.9"
     ],
     "decision": [
@@ -3664,16 +3554,9 @@
   },
   {
    "case_id": "case_257",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Battle Royale first-session explainer' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Battle Royale first-session explainer' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3682,6 +3565,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_63@scope_1192: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_63=yes, ad_64=no",
      "2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”"
     ],
     "decision": [
@@ -3825,16 +3710,9 @@
   },
   {
    "case_id": "case_267",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'cost and capacity sizing guide message' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'cost and capacity sizing guide message' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3843,6 +3721,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_47@scope_1194: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_46=no, ad_47=yes",
      "2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”"
     ],
     "decision": [
@@ -3852,16 +3732,9 @@
   },
   {
    "case_id": "case_268",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3871,6 +3744,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_268; 1 proposed",
+     "ad_202@scope_1196: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_202=yes, ad_203=no",
      "3 creative rec(s): ad_202 video opening 00:05.2–00:06.2; ad_202 placement condition 00:02.7–00:06.2"
     ],
     "decision": [
@@ -3975,16 +3850,9 @@
   },
   {
    "case_id": "case_276",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'AI factory build and infrastructure guide message' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'AI factory build and infrastructure guide message' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -3993,6 +3861,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_46@scope_1204: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_46=yes, ad_47=no",
      "2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”"
     ],
     "decision": [
@@ -4366,16 +4236,9 @@
   },
   {
    "case_id": "case_303",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_33@scope_1225 (ad-limit_668)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_33@scope_1225 (ad-limit_668)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4384,6 +4247,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_33@scope_1225: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_33=yes, ad_34=no",
      "2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”"
     ],
     "decision": [
@@ -4393,16 +4258,9 @@
   },
   {
    "case_id": "case_304",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'QuietComfort Coastal Collection headphones creative' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'QuietComfort Coastal Collection headphones creative' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4411,6 +4269,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_124@scope_1227: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_123=no, ad_124=yes",
      "2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”"
     ],
     "decision": [
@@ -4421,13 +4281,13 @@
   {
    "case_id": "case_305",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_213@scope_1229 (ad-limit_891)",
+   "reason": "creative.condition_uncertain: ad_213@scope_1229 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_213@scope_1229 (ad-limit_891)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_213@scope_1229 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -4439,6 +4299,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_305; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_212=uncertain, ad_213=uncertain",
      "2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture”"
     ],
     "decision": [
@@ -4776,16 +4637,9 @@
   },
   {
    "case_id": "case_326",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'scheduled-post preview wording with checklist' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'scheduled-post preview wording with checklist' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -4794,6 +4648,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_61@scope_1240: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_58=no, ad_61=yes",
      "2 creative rec(s): ad_58 served creative copy “Schedule a test post\nOpen on the calendar”; ad_61 served creative copy “Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist”"
     ],
     "decision": [
@@ -5567,6 +5423,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_376; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_204=no, ad_205=yes",
      "3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5"
     ],
     "decision": [
@@ -5616,13 +5473,13 @@
   {
    "case_id": "case_379",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_207@scope_1268 (ad-limit_862)",
+   "reason": "creative.condition_uncertain: ad_207@scope_1268 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_207@scope_1268 (ad-limit_862)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_207@scope_1268 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -5634,6 +5491,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_379; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_206=uncertain, ad_207=uncertain",
      "3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9"
     ],
     "decision": [
@@ -5778,16 +5636,9 @@
   },
   {
    "case_id": "case_388",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_216@scope_1273 (ad-limit_915)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_216@scope_1273 (ad-limit_915)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -5797,6 +5648,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_388; 1 proposed",
+     "ad_216@scope_1273: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_216=yes, ad_217=no",
      "2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”"
     ],
     "decision": [
@@ -5856,6 +5709,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_391; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_220=no, ad_221=yes",
      "3 creative rec(s): ad_221 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5"
     ],
     "decision": [
@@ -5905,16 +5759,9 @@
   },
   {
    "case_id": "case_394",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_193@scope_896 (ad-limit_778)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_193@scope_896 (ad-limit_778)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -5924,6 +5771,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_394; 1 proposed",
+     "ad_193@scope_896: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_192=no, ad_193=yes",
      "3 creative rec(s): ad_193 video opening 00:07.1–00:10.0; ad_192 placement condition 00:00–00:03.9"
     ],
     "decision": [
@@ -5971,16 +5820,9 @@
   },
   {
    "case_id": "case_397",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -5990,6 +5832,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_397; 1 proposed",
+     "ad_209@scope_1277: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_208=no, ad_209=yes",
      "3 creative rec(s): ad_209 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1"
     ],
     "decision": [
@@ -6136,16 +5980,9 @@
   },
   {
    "case_id": "case_407",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Country Home play-focused creative' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Country Home play-focused creative' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -6154,6 +5991,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_51@scope_1279: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_50=no, ad_51=yes",
      "2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”"
     ],
     "decision": [
@@ -6183,13 +6022,13 @@
   {
    "case_id": "case_409",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_213@scope_1281 (ad-limit_897)",
+   "reason": "creative.condition_uncertain: ad_213@scope_1281 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_213@scope_1281 (ad-limit_897)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_213@scope_1281 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -6201,6 +6040,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_409; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_212=uncertain, ad_213=uncertain",
      "2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture”"
     ],
     "decision": [
@@ -6638,16 +6478,9 @@
   },
   {
    "case_id": "case_435",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_220@scope_1289 (ad-limit_946)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_220@scope_1289 (ad-limit_946)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -6657,6 +6490,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_435; 1 proposed",
+     "ad_220@scope_1289: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_220=yes, ad_221=no",
      "3 creative rec(s): ad_220 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5"
     ],
     "decision": [
@@ -6919,16 +6754,9 @@
   },
   {
    "case_id": "case_451",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Cozy Cottage unboxing or gift-focused copy' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Cozy Cottage unboxing or gift-focused copy' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -6937,6 +6765,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_50@scope_1294: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_50=yes, ad_51=no",
      "2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”"
     ],
     "decision": [
@@ -6947,13 +6777,13 @@
   {
    "case_id": "case_452",
    "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Parbhani participating parlour wording and storefront creati' but no creative inspection in trace",
+   "reason": "creative.condition_uncertain: ad_71@scope_1296 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Parbhani participating parlour wording and storefront creati' but no creative inspection in trace"
+     "category": "creative.condition_uncertain",
+     "message": "ad_71@scope_1296 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -6964,6 +6794,7 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain",
      "2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401”"
     ],
     "decision": [
@@ -6993,13 +6824,13 @@
   {
    "case_id": "case_454",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_215@scope_1299 (ad-limit_910)",
+   "reason": "creative.condition_uncertain: ad_215@scope_1299 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_215@scope_1299 (ad-limit_910)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_215@scope_1299 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -7011,6 +6842,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_454; 1 proposed",
+     "creative inspections (inspect_creative_local): ad_214=uncertain, ad_215=uncertain",
      "2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”"
     ],
     "decision": [
@@ -7020,16 +6852,9 @@
   },
   {
    "case_id": "case_455",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -7039,6 +6864,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_455; 1 proposed",
+     "ad_217@scope_1301: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_216=no, ad_217=yes",
      "2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”"
     ],
     "decision": [
@@ -7048,16 +6875,9 @@
   },
   {
    "case_id": "case_456",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -7067,6 +6887,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_456; 1 proposed",
+     "ad_194@scope_1303: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_194=yes, ad_195=no",
      "3 creative rec(s): ad_194 video opening 00:10.8–00:12; ad_194 placement condition 00:07.8–00:12"
     ],
     "decision": [
@@ -7077,13 +6899,13 @@
   {
    "case_id": "case_457",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_167@scope_189 (ad-limit_706)",
+   "reason": "creative.condition_uncertain: ad_167@scope_189 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_167@scope_189 (ad-limit_706)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_167@scope_189 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -7095,6 +6917,7 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_457; 0 proposed",
+     "creative inspections (inspect_creative_local): ad_167=uncertain, ad_71=uncertain",
      "2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren”"
     ],
     "decision": [
@@ -7954,13 +7777,13 @@
   {
    "case_id": "case_513",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_102@scope_1323 (ad-limit_659)",
+   "reason": "creative.condition_uncertain: ad_102@scope_1323 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_102@scope_1323 (ad-limit_659)"
+     "category": "creative.condition_uncertain",
+     "message": "ad_102@scope_1323 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -7971,6 +7794,7 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "creative inspections (inspect_creative_local): ad_101=uncertain, ad_102=uncertain",
      "2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao”"
     ],
     "decision": [
@@ -8019,16 +7843,9 @@
   },
   {
    "case_id": "case_516",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'AirPods Max 2 creative' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'AirPods Max 2 creative' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8037,6 +7854,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_11@scope_1325: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_09=no, ad_11=yes",
      "2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”"
     ],
     "decision": [
@@ -8354,16 +8173,9 @@
   },
   {
    "case_id": "case_536",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_205@scope_1333 (ad-limit_849)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_205@scope_1333 (ad-limit_849)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8373,6 +8185,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_536; 1 proposed",
+     "ad_205@scope_1333: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_204=no, ad_205=yes",
      "3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5"
     ],
     "decision": [
@@ -8881,16 +8695,9 @@
   },
   {
    "case_id": "case_570",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_12@scope_1335 (ad-limit_632)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_12@scope_1335 (ad-limit_632)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8899,6 +8706,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_12@scope_1335: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_12=yes, ad_13=no",
      "3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”"
     ],
     "decision": [
@@ -8927,16 +8736,9 @@
   },
   {
    "case_id": "case_572",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'first sandbox publish walkthrough copy' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'first sandbox publish walkthrough copy' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -8945,6 +8747,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_131@scope_1337: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_131=yes, ad_132=no",
      "2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”"
     ],
     "decision": [
@@ -9068,16 +8872,9 @@
   },
   {
    "case_id": "case_579",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_210@scope_1342 (ad-limit_886)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_210@scope_1342 (ad-limit_886)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9087,6 +8884,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_579; 1 proposed",
+     "ad_210@scope_1342: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_210=yes, ad_211=no",
      "2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”"
     ],
     "decision": [
@@ -9115,16 +8914,9 @@
   },
   {
    "case_id": "case_581",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'festive get-together multipack video' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'festive get-together multipack video' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9133,6 +8925,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_67@scope_1344: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_67=yes, ad_68=no",
      "2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”"
     ],
     "decision": [
@@ -9237,16 +9031,9 @@
   },
   {
    "case_id": "case_588",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9256,6 +9043,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_588; 1 proposed",
+     "ad_218@scope_1353: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_218=yes, ad_219=no",
      "2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”"
     ],
     "decision": [
@@ -9363,13 +9152,13 @@
   {
    "case_id": "case_595",
    "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Panchvati, Nashik parlour wording and storefront creative' but no creative inspection in trace",
+   "reason": "creative.condition_uncertain: ad_71@scope_1355 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Panchvati, Nashik parlour wording and storefront creative' but no creative inspection in trace"
+     "category": "creative.condition_uncertain",
+     "message": "ad_71@scope_1355 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -9380,6 +9169,7 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain",
      "2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401”"
     ],
     "decision": [
@@ -9450,13 +9240,13 @@
   {
    "case_id": "case_599",
    "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'calendar-first text proof with no checklist' but no creative inspection in trace",
+   "reason": "creative.condition_uncertain: ad_58@scope_1358 funded; creative inspection could not decide the condition",
    "issues": [
     {
      "severity": "WARN",
      "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'calendar-first text proof with no checklist' but no creative inspection in trace"
+     "category": "creative.condition_uncertain",
+     "message": "ad_58@scope_1358 funded; creative inspection could not decide the condition"
     }
    ],
    "notes": {
@@ -9467,6 +9257,7 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "creative inspections (inspect_creative_local): ad_58=uncertain, ad_61=uncertain",
      "2 creative rec(s): ad_58 served creative copy “Schedule a test post\nOpen on the calendar”; ad_61 served creative copy “Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist”"
     ],
     "decision": [
@@ -9667,16 +9458,9 @@
   },
   {
    "case_id": "case_610",
-   "verdict": "WARN",
-   "reason": "creative.requirement_unverified: placement requires creative to use 'Coastal Collection open-ear earbuds still' but no creative inspection in trace",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.requirement_unverified",
-     "message": "placement requires creative to use 'Coastal Collection open-ear earbuds still' but no creative inspection in trace"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9685,6 +9469,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_123@scope_1369: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_123=yes, ad_124=no",
      "2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”"
     ],
     "decision": [
@@ -9713,16 +9499,9 @@
   },
   {
    "case_id": "case_612",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_197@scope_1371 (ad-limit_802)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_197@scope_1371 (ad-limit_802)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9732,6 +9511,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_612; 1 proposed",
+     "ad_197@scope_1371: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_196=no, ad_197=yes",
      "3 creative rec(s): ad_197 video opening 00:10.3–00:11.6; ad_196 placement condition 00:01.7–00:05.4"
     ],
     "decision": [
@@ -9762,14 +9543,8 @@
   {
    "case_id": "case_614",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680) (+1 more)",
+   "reason": "objective.idle_budget: $19 left unallocated while fundable ad_23@scope_1373 still had $19 room (plan excluded it: creative condition (ad-limit_683) not met: weaker match than the competing creative (4.5 vs 9); matched presenter, purple, gift)",
    "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680)"
-    },
     {
      "severity": "WARN",
      "area": "decision",
@@ -9785,6 +9560,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_21@scope_1373: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_21=yes, ad_23=no",
      "3 creative rec(s): ad_21 video opening 00:03.3–00:04.8; ad_21 placement condition 00:00–00:06.1"
     ],
     "decision": [
@@ -9929,14 +9706,8 @@
   {
    "case_id": "case_625",
    "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692) (+1 more)",
+   "reason": "objective.idle_budget: $27 left unallocated while fundable ad_75@scope_1375 still had $27 room (plan excluded it: creative condition (ad-limit_695) not met: CTA must be “Book Now”; this ad uses “learn more”)",
    "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692)"
-    },
     {
      "severity": "WARN",
      "area": "decision",
@@ -9952,6 +9723,8 @@
     ],
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
+     "ad_76@scope_1375: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_75=no, ad_76=yes",
      "2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”"
     ],
     "decision": [
@@ -9980,16 +9753,9 @@
   },
   {
    "case_id": "case_627",
-   "verdict": "WARN",
-   "reason": "creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_203@scope_1377 (ad-limit_838)",
-   "issues": [
-    {
-     "severity": "WARN",
-     "area": "reasoning",
-     "category": "creative.limit_condition_unverified",
-     "message": "funded under a creative-conditioned limit without inspection: ad_203@scope_1377 (ad-limit_838)"
-    }
-   ],
+   "verdict": "PASS",
+   "reason": "All structural, evidence, metric and decision checks agree with the independent recomputation.",
+   "issues": [],
    "notes": {
     "structure": [],
     "evidence": [
@@ -9999,6 +9765,8 @@
     "reasoning": [
      "metrics 2/2 entries match the recomputation",
      "comparisons: ab-test_627; 1 proposed",
+     "ad_203@scope_1377: creative condition met per inspection",
+     "creative inspections (inspect_creative_local): ad_202=no, ad_203=yes",
      "3 creative rec(s): ad_203 video opening 00:10.8–00:11.6; ad_202 placement condition 00:02.7–00:06.2"
     ],
     "decision": [

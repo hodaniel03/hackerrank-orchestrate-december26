@@ -964,8 +964,18 @@ def check_creative(cm: CaseModel, p: dict, res: CaseResult, cited: set, trace: O
                 b = (int(m.group(3)) * 60 + float(m.group(4))) * 1000
                 if abs(a - seg["segment_start_ms"]) > 1000 or abs(b - seg["segment_end_ms"]) > 1000:
                     res.add(WARN, "reasoning", "creative.timestamp", f"{src}: reference {r['reference']} vs segment {seg['segment_start_ms']}–{seg['segment_end_ms']} ms")
-    tools = {s.get("tool") for s in (trace or {}).get("steps", [])}
-    creative_checked = bool(tools & {"inspect_creative", "creative_verdicts", "inspect_media", "creative"})
+    steps = (trace or {}).get("steps", [])
+    insp = [st for st in steps if st.get("tool") in ("inspect_creative", "inspect_creative_local")]
+    creative_checked = bool(insp)
+    verdict: dict = {}
+    for st in insp:
+        a, r = st.get("args") or {}, st.get("result") or {}
+        v = r.get("verdict") or r.get("satisfies")
+        k = (a.get("scope_id"), a.get("ad_id"))
+        # several conditions on one scope x ad: any "no" wins, then "uncertain"
+        order = {"no": 0, "uncertain": 1, "yes": 2}
+        if k not in verdict or order.get(v, 1) < order.get(verdict[k], 1):
+            verdict[k] = v or "uncertain"
     if cm.rr.placement_requirement and not creative_checked:
         res.add(WARN, "reasoning", "creative.requirement_unverified",
                 f"placement requires creative to use '{cm.rr.placement_requirement[:60]}' but no creative inspection in trace")
@@ -974,11 +984,26 @@ def check_creative(cm: CaseModel, p: dict, res: CaseResult, cited: set, trace: O
         sid, ad = key_of(a)
         c = cm.cands.get((sid, ad))
         lim = c and c["limit"]
-        if lim and CREATIVE_COND.search(lim["reason"]):
+        conditioned = bool(lim and CREATIVE_COND.search(lim["reason"])) or bool(cm.rr.placement_requirement)
+        if not conditioned:
+            continue
+        v = verdict.get((sid, ad))
+        if v == "no":
+            res.add(FAIL, "decision", "creative.funded_failed_condition",
+                    f"{ad}@{sid} funded although its creative inspection says it does not meet the condition")
+        elif v == "uncertain":
+            res.add(WARN, "reasoning", "creative.condition_uncertain",
+                    f"{ad}@{sid} funded; creative inspection could not decide the condition")
+        elif v == "yes":
+            res.note("reasoning", f"{ad}@{sid}: creative condition met per inspection")
+        elif lim and CREATIVE_COND.search(lim["reason"]):
             funded_cond.append(f"{ad}@{sid} ({lim['limit_id']})")
     if funded_cond and not creative_checked:
         res.add(WARN, "reasoning", "creative.limit_condition_unverified",
                 f"funded under a creative-conditioned limit without inspection: {', '.join(funded_cond)}")
+    if insp:
+        res.note("reasoning", f"creative inspections ({insp[0]['tool']}): " +
+                 ", ".join(f"{k[1]}={v}" for k, v in sorted(verdict.items())))
     if recs:
         res.note("reasoning", f"{len(recs)} creative rec(s): " + "; ".join(
             f"{r.get('ad_variant_id')} {r.get('element')} {r.get('reference') or ''}".strip() for r in recs[:2]))

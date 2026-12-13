@@ -44,7 +44,26 @@ class Ledger:
         p = PRICES.get(model, PRICES[DEFAULT_MODEL])
         return (m["input"] * p[0] + m["output"] * p[1] + m["cache_read"] * p[2] + m["cache_write"] * p[3]) / 1e6
 
-    def write_report(self, path: str, n_requests: int):
+    def write_report(self, path: str, n_requests: int, creative_mode: str = "api"):
+        if not self.by_model:
+            lines = ["# Token usage and cost report", "",
+                     f"Run: full scored dataset, {n_requests} requests (the run that generated the submitted output.csv).", "", "Model providers and models used: none (no model calls in this run).",
+                     "", "| Model | Calls | Input tokens | Output tokens | Total tokens | Est. cost (USD) |",
+                     "|---|---|---|---|---|---|", "| **Total** | 0 | 0 | 0 | 0 | 0.0000 |", "",
+                     "- Model calls: **0**. Tokens: **0**. Cost: **$0.00** (average $0 per request).",
+                     f"- Creative checker used: `{creative_mode}`. The local checker runs Apple's on-device Vision "
+                     "framework (`code/tools/vision_probe.swift`: OCR, scene labels, face pose, hands) plus "
+                     "deterministic rules. It makes no network calls and has no token cost.",
+                     "- Everything else (retrieval, cutoff filtering, metric math, allocation, feasibility, "
+                     "composition) is deterministic Python.",
+                     "- The optional Claude vision path (`--creative api`, needs `ANTHROPIC_API_KEY`) was not used for "
+                     "this run. A dry run (`code/scripts/creative_dryrun.py`) sizes it at 128 checks, about "
+                     "$1.5–4.3 on claude-opus-5-5. When it is used, this report lists per-model calls, tokens and cost "
+                     "from the API `usage` fields."]
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+            return
         lines = ["# Token usage and cost report", "",
                  f"Run: full scored dataset, {n_requests} requests. Provider: Anthropic (Claude API).",
                  "Token counts are those reported by the API (`usage`) for the call that produced each response. "

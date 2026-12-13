@@ -6,8 +6,8 @@ Checks recompute every number independently from the raw dataset tables (cutoff 
 
 ## Summary
 
-- Cases evaluated: **500** · PASS **438** · WARN **62** · FAIL **0**
-- Top WARN categories: `creative.limit_condition_unverified` ×42 (e.g. case_52, case_71, case_75); `creative.requirement_unverified` ×20 (e.g. case_61, case_64, case_132); `objective.idle_budget` ×5 (e.g. case_103, case_188, case_236)
+- Cases evaluated: **500** · PASS **481** · WARN **19** · FAIL **0**
+- Top WARN categories: `creative.condition_uncertain` ×14 (e.g. case_52, case_78, case_86); `objective.idle_budget` ×5 (e.g. case_103, case_188, case_236)
 
 ## Verdicts
 
@@ -78,9 +78,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_01@scope_287 $47 / scope cap $99 / limit ad-limit_10 $47 / sec 8.33% <= 12; ad_05@scope_288 $68 / scope cap $68 / sec 8.89% <= 12; unallocated $51 of $166
 
 ### case_52 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_71@scope_191 (ad-limit_703)
+creative.condition_uncertain: ad_71@scope_191 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (1 eligible); 4 ad×scope retrieved at 2026-05-22; 23 refs (delivery 4, outcome 4, limit 4, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_622, outcome-report_1300, secondary-report_715, delivery_621, outcome-report_1298, secondary-report_714
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_52; 0 proposed; 2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_71@scope_191 (ad-limit_703)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_52; 0 proposed; creative inspections (inspect_creative_local): ad_167=uncertain, ad_71=uncertain; 2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren” | issues: [WARN] ad_71@scope_191 funded; creative inspection could not decide the condition
 - Decision: ad_71@scope_191 $150 / scope cap $150 / limit ad-limit_703 $150 / sec 9.17% <= 10; unallocated $0 of $150
 
 ### case_54 — PASS
@@ -119,10 +119,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_71@scope_343 $150 / scope cap $150 / sec 8.00% <= 10; unallocated $0 of $150
 
-### case_61 — WARN
-creative.requirement_unverified: placement requires creative to use 'football-season first-app-session explainer' but no creative inspection in trace
+### case_61 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1968, outcome-report_4136, secondary-report_2035, delivery_1969, outcome-report_4138, secondary-report_2036
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for” | issues: [WARN] placement requires creative to use 'football-season first-app-session explainer' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_64@scope_1087: creative condition met per inspection; creative inspections (inspect_creative_local): ad_63=no, ad_64=yes; 2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”
 - Decision: ad_64@scope_1087 $140 / scope cap $140 / sec 2.27% <= 5; unallocated $0 of $140
 
 ### case_62 — PASS
@@ -137,10 +137,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_28@scope_345 $131 / limit ad-limit_707 $131 / sec 7.69% <= 10; unallocated $14 of $145
 
-### case_64 — WARN
-creative.requirement_unverified: placement requires creative to use 'views-without-conversions creative and copy' but no creative inspection in trace
+### case_64 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1971, outcome-report_4142, secondary-report_2038, delivery_1972, outcome-report_4144, secondary-report_2039
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.” | issues: [WARN] placement requires creative to use 'views-without-conversions creative and copy' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_132@scope_1089: creative condition met per inspection; creative inspections (inspect_creative_local): ad_131=no, ad_132=yes; 2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”
 - Decision: ad_132@scope_1089 $120 / scope cap $120 / sec 6.35% <= 10; unallocated $0 of $120
 
 ### case_65 — PASS
@@ -167,10 +167,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_92@scope_351 $125 / sec 7.89% <= 10; unallocated $0 of $125
 
-### case_71 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)
+### case_71 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1978, outcome-report_5234, secondary-report_2044, delivery_1979, outcome-report_5235, secondary-report_2045
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_71; 1 proposed; 3 creative rec(s): ad_200 video opening 00:03.2–00:04.4; ad_200 placement condition 00:00.4–00:04.4 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_200@scope_1094 (ad-limit_819)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_71; 1 proposed; ad_200@scope_1094: creative condition met per inspection; creative inspections (inspect_creative_local): ad_200=yes, ad_201=no; 3 creative rec(s): ad_200 video opening 00:03.2–00:04.4; ad_200 placement condition 00:00.4–00:04.4
 - Decision: ad_200@scope_1094 $150 / scope cap $150 / limit ad-limit_819 $150 / sec 6.67% <= 10; unallocated $0 of $150
 
 ### case_72 — PASS
@@ -191,10 +191,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_127@scope_352 $160 / sec 7.27% <= 10; unallocated $0 of $160
 
-### case_75 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_54@scope_1102 (ad-limit_638)
+### case_75 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_1989, outcome-report_4180, secondary-report_2053, delivery_1990, outcome-report_4182, secondary-report_2054
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_54@scope_1102 (ad-limit_638)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_54@scope_1102: creative condition met per inspection; creative inspections (inspect_creative_local): ad_54=yes, ad_55=no; 2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”
 - Decision: ad_54@scope_1102 $130 / scope cap $130 / limit ad-limit_638 $130 / sec 17.74% <= 20; unallocated $0 of $130
 
 ### case_76 — PASS
@@ -210,9 +210,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_158@scope_167 $120 / scope cap $120 / sec 7.14% <= 8; unallocated $0 of $120
 
 ### case_78 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_219@scope_1104 (ad-limit_927)
+creative.condition_uncertain: ad_219@scope_1104 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25; 20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1993, outcome-report_5271, secondary-report_2057, delivery_1992, outcome-report_5270, secondary-report_2056
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_78; 1 proposed; 2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_219@scope_1104 (ad-limit_927)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_78; 1 proposed; creative inspections (inspect_creative_local): ad_218=uncertain, ad_219=uncertain; 2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.” | issues: [WARN] ad_219@scope_1104 funded; creative inspection could not decide the condition
 - Decision: ad_219@scope_1104 $125 / scope cap $125 / limit ad-limit_927 $125 / sec 7.02% <= 10; unallocated $0 of $125
 
 ### case_80 — PASS
@@ -246,9 +246,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_97@scope_213 $130 / scope cap $130 / sec 9.47% <= 10; unallocated $0 of $130
 
 ### case_86 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_208@scope_1106 (ad-limit_867)
+creative.condition_uncertain: ad_208@scope_1106 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07; 26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1995, outcome-report_5250, secondary-report_2059, delivery_1996, outcome-report_5251, secondary-report_2060
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_86; 1 proposed; 3 creative rec(s): ad_208 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_208@scope_1106 (ad-limit_867)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_86; 1 proposed; creative inspections (inspect_creative_local): ad_208=uncertain, ad_209=uncertain; 3 creative rec(s): ad_208 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1 | issues: [WARN] ad_208@scope_1106 funded; creative inspection could not decide the condition
 - Decision: ad_208@scope_1106 $160 / scope cap $160 / limit ad-limit_867 $160 / sec 6.52% <= 10; unallocated $0 of $160
 
 ### case_87 — PASS
@@ -281,10 +281,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation; priced test $48 vs available $27, fits=False; comparisons: none analyzed; 1 proposed
 - Decision: ad_58@scope_313 $83 / scope cap $101 / limit ad-limit_49 $83 / sec 9.43% <= 12; ad_61@scope_314 $64 / scope cap $64 / sec 10.00% <= 12; unallocated $27 of $174
 
-### case_93 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)
+### case_93 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1998, outcome-report_5262, secondary-report_2062, delivery_1999, outcome-report_5263, secondary-report_2063
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_93; 1 proposed; 2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_214@scope_1108 (ad-limit_903)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_93; 1 proposed; ad_214@scope_1108: creative condition met per inspection; creative inspections (inspect_creative_local): ad_214=yes, ad_215=no; 2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”
 - Decision: ad_214@scope_1108 $155 / scope cap $155 / limit ad-limit_903 $155 / sec 4.76% <= 8; unallocated $0 of $155
 
 ### case_94 — PASS
@@ -305,10 +305,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation; comparisons: none analyzed; 1 proposed
 - Decision: ad_127@scope_1383 $95 / scope cap $160 / limit ad-limit_494 $95 / sec 7.98% <= 10; ad_128@scope_1384 $65 / scope cap $160 / limit ad-limit_495 $90 / sec 7.62% <= 10; unallocated $0 of $160
 
-### case_101 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)
+### case_101 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2006, outcome-report_4215, secondary-report_2069, delivery_2005, outcome-report_4213, secondary-report_2068
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_102@scope_1113 (ad-limit_650)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_102@scope_1113: creative condition met per inspection; creative inspections (inspect_creative_local): ad_101=no, ad_102=yes; 2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao”
 - Decision: ad_102@scope_1113 $135 / scope cap $135 / limit ad-limit_650 $135 / sec 5.88% <= 8; unallocated $0 of $135
 
 ### case_102 — PASS
@@ -318,9 +318,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_13@scope_361 $130 / scope cap $130 / sec 7.38% <= 10; unallocated $0 of $130
 
 ### case_103 — WARN
-creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644) (+1 more)
+objective.idle_budget: $22 left unallocated while fundable ad_54@scope_1115 still had $22 room (plan excluded it: creative condition (ad-limit_647) not met: CTA must be “Request A Demo”; this ad uses “learn more”)
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ramp.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-15; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2008, outcome-report_4219, secondary-report_2071, delivery_2009, outcome-report_4221, secondary-report_2072
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_55@scope_1115 (ad-limit_644)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_55@scope_1115: creative condition met per inspection; creative inspections (inspect_creative_local): ad_54=no, ad_55=yes; 2 creative rec(s): ad_54 placement condition OCR “See spend by team, project or key where available.”; ad_55 placement condition OCR “Trace changes by provider and model.”
 - Decision: ad_55@scope_1115 $108 / scope cap $130 / limit ad-limit_644 $108 / sec 16.98% <= 20; unallocated $22 of $130 | issues: [WARN] $22 left unallocated while fundable ad_54@scope_1115 still had $22 room (plan excluded it: creative condition (ad-limit_647) not met: CTA must be “Request A Demo”; this ad uses “learn more”)
 
 ### case_106 — PASS
@@ -419,16 +419,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_114@scope_381 $72 / scope cap $145 / limit ad-limit_83 $72 / sec 7.48% <= 10; unallocated $73 of $145
 
-### case_126 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_199@scope_1120 (ad-limit_807)
+### case_126 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2016, outcome-report_5231, secondary-report_2078, delivery_2015, outcome-report_5230, secondary-report_2077
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_126; 1 proposed; 3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_199@scope_1120 (ad-limit_807)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_126; 1 proposed; ad_199@scope_1120: creative condition met per inspection; creative inspections (inspect_creative_local): ad_198=no, ad_199=yes; 3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5
 - Decision: ad_199@scope_1120 $145 / scope cap $145 / limit ad-limit_807 $145 / sec 6.45% <= 10; unallocated $0 of $145
 
-### case_127 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)
+### case_127 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2018, outcome-report_5226, secondary-report_2080, delivery_2019, outcome-report_5227, secondary-report_2081
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_127; 1 proposed; 3 creative rec(s): ad_196 video opening 00:04.3–00:05.4; ad_196 placement condition 00:01.7–00:05.4 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_196@scope_1122 (ad-limit_795)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_127; 1 proposed; ad_196@scope_1122: creative condition met per inspection; creative inspections (inspect_creative_local): ad_196=yes, ad_197=no; 3 creative rec(s): ad_196 video opening 00:04.3–00:05.4; ad_196 placement condition 00:01.7–00:05.4
 - Decision: ad_196@scope_1122 $145 / scope cap $145 / limit ad-limit_795 $145 / sec 7.35% <= 10; unallocated $0 of $145
 
 ### case_128 — PASS
@@ -449,10 +449,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_09@scope_1125 $125 / scope cap $125 / sec 2.70% <= 6; unallocated $0 of $125
 
-### case_132 — WARN
-creative.requirement_unverified: placement requires creative to use 'Apple Watch close-up' but no creative inspection in trace
+### case_132 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2025, outcome-report_4255, secondary-report_2086, delivery_2026, outcome-report_4257, secondary-report_2087
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2” | issues: [WARN] placement requires creative to use 'Apple Watch close-up' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_09@scope_1127: creative condition met per inspection; creative inspections (inspect_creative_local): ad_09=yes, ad_11=no; 2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”
 - Decision: ad_09@scope_1127 $125 / scope cap $125 / sec 4.17% <= 6; unallocated $0 of $125
 
 ### case_133 — PASS
@@ -570,9 +570,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_09@scope_725 $62 / scope cap $62 / limit ad-limit_186 $62 / sec 2.41% <= 6; ad_11@scope_726 $35 / scope cap $35 / sec 3.45% <= 6; unallocated $28 of $125
 
 ### case_157 — WARN
-creative.requirement_unverified: placement requires creative to use 'first app order browsing wording and visual' but no creative inspection in trace
+creative.condition_uncertain: ad_97@scope_1141 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2044, outcome-report_4295, secondary-report_2101, delivery_2045, outcome-report_4297, secondary-report_2102
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y” | issues: [WARN] placement requires creative to use 'first app order browsing wording and visual' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_97=uncertain, ad_98=uncertain; 2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y” | issues: [WARN] ad_97@scope_1141 funded; creative inspection could not decide the condition
 - Decision: ad_97@scope_1141 $130 / scope cap $130 / sec 7.41% <= 10; unallocated $0 of $130
 
 ### case_158 — PASS
@@ -593,10 +593,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_161; 0 proposed
 - Decision: ad_92@scope_208 $125 / scope cap $125 / sec 9.35% <= 10; unallocated $0 of $125
 
-### case_162 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_75@scope_1146 (ad-limit_686)
+### case_162 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2051, outcome-report_4310, secondary-report_2107, delivery_2052, outcome-report_4312, secondary-report_2108
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_75@scope_1146 (ad-limit_686)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_75@scope_1146: creative condition met per inspection; creative inspections (inspect_creative_local): ad_75=yes, ad_76=no; 2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”
 - Decision: ad_75@scope_1146 $155 / scope cap $155 / limit ad-limit_686 $155 / sec 14.00% <= 18; unallocated $0 of $155
 
 ### case_164 — PASS
@@ -635,10 +635,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_107@scope_1149 $140 / scope cap $140 / sec 0.00% <= 2; unallocated $0 of $140
 
-### case_171 — WARN
-creative.requirement_unverified: placement requires creative to use 'weekend retailer availability multipack video' but no creative inspection in trace
+### case_171 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2058, outcome-report_4325, secondary-report_2113, delivery_2059, outcome-report_4327, secondary-report_2114
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.” | issues: [WARN] placement requires creative to use 'weekend retailer availability multipack video' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_68@scope_1151: creative condition met per inspection; creative inspections (inspect_creative_local): ad_67=no, ad_68=yes; 2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”
 - Decision: ad_68@scope_1151 $145 / scope cap $145 / sec 6.00% <= 8; unallocated $0 of $145
 
 ### case_172 — PASS
@@ -708,9 +708,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_169@scope_196 $155 / scope cap $155 / sec 17.36% <= 18; unallocated $0 of $155
 
 ### case_188 — WARN
-creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662) (+1 more)
+objective.idle_budget: $32 left unallocated while fundable ad_33@scope_1156 still had $32 room (plan excluded it: creative condition (ad-limit_665) not met: exactly one image required; this ad is gallery)
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2065, outcome-report_4340, secondary-report_2119, delivery_2066, outcome-report_4342, secondary-report_2120
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_34@scope_1156 (ad-limit_662)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_34@scope_1156: creative condition met per inspection; creative inspections (inspect_creative_local): ad_33=no, ad_34=yes; 2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”
 - Decision: ad_34@scope_1156 $118 / scope cap $150 / limit ad-limit_662 $118 / sec 7.55% <= 10; unallocated $32 of $150 | issues: [WARN] $32 left unallocated while fundable ad_33@scope_1156 still had $32 room (plan excluded it: creative condition (ad-limit_665) not met: exactly one image required; this ad is gallery)
 
 ### case_189 — PASS
@@ -731,10 +731,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_118@scope_757 $75 / limit ad-limit_203 $75 / sec 4.76% <= 10; unallocated $75 of $150
 
-### case_192 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_201@scope_1161 (ad-limit_826)
+### case_192 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/jbl.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-16; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2072, outcome-report_5236, secondary-report_2125, delivery_2073, outcome-report_5237, secondary-report_2126
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_192; 1 proposed; 3 creative rec(s): ad_201 video opening 00:34.6–00:35.8; ad_200 placement condition 00:00.4–00:04.4 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_201@scope_1161 (ad-limit_826)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_192; 1 proposed; ad_201@scope_1161: creative condition met per inspection; creative inspections (inspect_creative_local): ad_200=no, ad_201=yes; 3 creative rec(s): ad_201 video opening 00:34.6–00:35.8; ad_200 placement condition 00:00.4–00:04.4
 - Decision: ad_201@scope_1161 $150 / scope cap $150 / limit ad-limit_826 $150 / sec 6.35% <= 10; unallocated $0 of $150
 
 ### case_193 — PASS
@@ -851,10 +851,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_82@scope_781 $160 / scope cap $160 / sec 7.55% <= 10; unallocated $0 of $160
 
-### case_216 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_195@scope_1169 (ad-limit_783)
+### case_216 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2084, outcome-report_5223, secondary-report_2135, delivery_2083, outcome-report_5222, secondary-report_2134
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_216; 1 proposed; 3 creative rec(s): ad_195 video opening 00:03.7–00:05.2; ad_194 placement condition 00:07.8–00:12 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_195@scope_1169 (ad-limit_783)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_216; 1 proposed; ad_195@scope_1169: creative condition met per inspection; creative inspections (inspect_creative_local): ad_194=no, ad_195=yes; 3 creative rec(s): ad_195 video opening 00:03.7–00:05.2; ad_194 placement condition 00:07.8–00:12
 - Decision: ad_195@scope_1169 $160 / scope cap $160 / limit ad-limit_783 $160 / sec 6.56% <= 10; unallocated $0 of $160
 
 ### case_217 — PASS
@@ -912,9 +912,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_124@scope_435 $77 / scope cap $155 / limit ad-limit_92 $77 / sec 5.83% <= 8; unallocated $78 of $155
 
 ### case_228 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_199@scope_1174 (ad-limit_813)
+creative.condition_uncertain: ad_199@scope_1174 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/lovable.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-06; 26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2091, outcome-report_5233, secondary-report_2141, delivery_2090, outcome-report_5232, secondary-report_2140
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_228; 1 proposed; 3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_199@scope_1174 (ad-limit_813)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_228; 1 proposed; creative inspections (inspect_creative_local): ad_198=uncertain, ad_199=uncertain; 3 creative rec(s): ad_199 video opening 00:03.7–00:05.2; ad_198 placement condition 00:06.3–00:11.5 | issues: [WARN] ad_199@scope_1174 funded; creative inspection could not decide the condition
 - Decision: ad_199@scope_1174 $145 / scope cap $145 / limit ad-limit_813 $145 / sec 6.45% <= 10; unallocated $0 of $145
 
 ### case_229 — PASS
@@ -954,15 +954,15 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_55@scope_442 $65 / limit ad-limit_94 $65 / sec 18.06% <= 20; unallocated $65 of $130
 
 ### case_236 — WARN
-creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626) (+1 more)
+objective.idle_budget: $25 left unallocated while fundable ad_12@scope_1179 still had $25 room (plan excluded it: creative condition (ad-limit_629) not met: the requirement must be visible in the media and this ad is text-only)
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04; 24 refs (limit 5, segment 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2098, outcome-report_4408, secondary-report_2147, delivery_2097, outcome-report_4406, secondary-report_2146
-- Reasoning: metrics 2/2 entries match the recomputation; 3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_13@scope_1179 (ad-limit_626)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_13@scope_1179: creative condition met per inspection; creative inspections (inspect_creative_local): ad_12=no, ad_13=yes; 3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”
 - Decision: ad_13@scope_1179 $105 / scope cap $130 / limit ad-limit_626 $105 / sec 7.84% <= 10; unallocated $25 of $130 | issues: [WARN] $25 left unallocated while fundable ad_12@scope_1179 still had $25 room (plan excluded it: creative condition (ad-limit_629) not met: the requirement must be visible in the media and this ad is text-only)
 
-### case_237 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)
+### case_237 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11; 26 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2100, outcome-report_4412, secondary-report_2149, delivery_2101, outcome-report_4414, secondary-report_2150
-- Reasoning: metrics 2/2 entries match the recomputation; 3 creative rec(s): ad_23 video opening 00:04–00:10.0; ad_21 placement condition 00:00–00:06.1 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_23@scope_1181 (ad-limit_674)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_23@scope_1181: creative condition met per inspection; creative inspections (inspect_creative_local): ad_21=no, ad_23=yes; 3 creative rec(s): ad_23 video opening 00:04–00:10.0; ad_21 placement condition 00:00–00:06.1
 - Decision: ad_23@scope_1181 $135 / scope cap $135 / limit ad-limit_674 $135 / sec 4.55% <= 8; unallocated $0 of $135
 
 ### case_238 — PASS
@@ -977,16 +977,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_135@scope_1184 $125 / scope cap $125 / sec 10.00% <= 12; unallocated $0 of $125
 
-### case_241 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)
+### case_241 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2108, outcome-report_5255, secondary-report_2156, delivery_2107, outcome-report_5254, secondary-report_2155
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_241; 1 proposed; 2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_211@scope_1186 (ad-limit_879)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_241; 1 proposed; ad_211@scope_1186: creative condition met per inspection; creative inspections (inspect_creative_local): ad_210=no, ad_211=yes; 2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”
 - Decision: ad_211@scope_1186 $140 / scope cap $140 / limit ad-limit_879 $140 / sec 5.56% <= 8; unallocated $0 of $140
 
-### case_242 — WARN
-creative.requirement_unverified: placement requires creative to use 'early-access drop wording and visual' but no creative inspection in trace
+### case_242 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/puma.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-16; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2110, outcome-report_4433, secondary-report_2158, delivery_2111, outcome-report_4435, secondary-report_2159
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y” | issues: [WARN] placement requires creative to use 'early-access drop wording and visual' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_97@scope_1188: creative condition met per inspection; creative inspections (inspect_creative_local): ad_97=yes, ad_98=no; 2 creative rec(s): ad_97 served creative copy “Looking for early-access drops? Check what’s available in the PUMA app before pl”; ad_98 served creative copy “Shopping PUMA on your phone? Open the app to browse what’s available and place y”
 - Decision: ad_97@scope_1188 $130 / scope cap $130 / sec 7.41% <= 10; unallocated $0 of $130
 
 ### case_243 — PASS
@@ -1007,10 +1007,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_33@scope_449 $150 / scope cap $150 / limit ad-limit_743 $150 / sec 7.63% <= 10; unallocated $0 of $150
 
-### case_246 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_207@scope_1190 (ad-limit_856)
+### case_246 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2113, outcome-report_5246, secondary-report_2161, delivery_2114, outcome-report_5247, secondary-report_2162
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_246; 1 proposed; 3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_207@scope_1190 (ad-limit_856)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_246; 1 proposed; ad_207@scope_1190: creative condition met per inspection; creative inspections (inspect_creative_local): ad_206=no, ad_207=yes; 3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9
 - Decision: ad_207@scope_1190 $125 / scope cap $125 / limit ad-limit_856 $125 / sec 8.70% <= 12; unallocated $0 of $125
 
 ### case_247 — PASS
@@ -1019,10 +1019,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_132@scope_451 $107 / scope cap $120 / limit ad-limit_733 $107 / sec 7.04% <= 10; unallocated $13 of $120
 
-### case_249 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)
+### case_249 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05; 34 refs (delivery 6, outcome 6, segment 6, limit 5, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1531, outcome-report_5218, secondary-report_1600, delivery_1532, outcome-report_5219, secondary-report_1601
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_249; 1 proposed; 3 creative rec(s): ad_192 video opening 00:02.8–00:03.9; ad_192 placement condition 00:00–00:03.9 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_192@scope_792 (ad-limit_771)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_249; 1 proposed; ad_192@scope_792: creative condition met per inspection; creative inspections (inspect_creative_local): ad_192=yes, ad_193=no; 3 creative rec(s): ad_192 video opening 00:02.8–00:03.9; ad_192 placement condition 00:00–00:03.9
 - Decision: ad_192@scope_792 $130 / scope cap $130 / limit ad-limit_771 $130 / sec 5.13% <= 10; unallocated $0 of $130
 
 ### case_250 — PASS
@@ -1061,10 +1061,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation
 - Decision: ad_86@scope_800 $60 / scope cap $60 / limit ad-limit_230 $60 / sec 7.14% <= 10; ad_86@scope_801 $35 / scope cap $35 / sec 7.41% <= 10; unallocated $25 of $120
 
-### case_257 — WARN
-creative.requirement_unverified: placement requires creative to use 'Battle Royale first-session explainer' but no creative inspection in trace
+### case_257 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/draftkings.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-17; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2116, outcome-report_4445, secondary-report_2164, delivery_2117, outcome-report_4447, secondary-report_2165
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for” | issues: [WARN] placement requires creative to use 'Battle Royale first-session explainer' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_63@scope_1192: creative condition met per inspection; creative inspections (inspect_creative_local): ad_63=yes, ad_64=no; 2 creative rec(s): ad_63 served creative OCR “(NY. Help is available for problem gambling.”; ad_64 served creative OCR “871-8-HOPENY/text HOPENY (467369) (VY). Help is available for”
 - Decision: ad_63@scope_1192 $140 / scope cap $140 / sec 1.67% <= 5; unallocated $0 of $140
 
 ### case_258 — PASS
@@ -1109,16 +1109,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation
 - Decision: ad_54@scope_810 $65 / scope cap $65 / limit ad-limit_240 $65 / sec 17.97% <= 20; ad_55@scope_811 $35 / scope cap $35 / sec 17.71% <= 20; unallocated $30 of $130
 
-### case_267 — WARN
-creative.requirement_unverified: placement requires creative to use 'cost and capacity sizing guide message' but no creative inspection in trace
+### case_267 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2119, outcome-report_4451, secondary-report_2167, delivery_2120, outcome-report_4453, secondary-report_2168
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an” | issues: [WARN] placement requires creative to use 'cost and capacity sizing guide message' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_47@scope_1194: creative condition met per inspection; creative inspections (inspect_creative_local): ad_46=no, ad_47=yes; 2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”
 - Decision: ad_47@scope_1194 $120 / scope cap $120 / sec 6.12% <= 8; unallocated $0 of $120
 
-### case_268 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)
+### case_268 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2122, outcome-report_5238, secondary-report_2170, delivery_2123, outcome-report_5239, secondary-report_2171
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_268; 1 proposed; 3 creative rec(s): ad_202 video opening 00:05.2–00:06.2; ad_202 placement condition 00:02.7–00:06.2 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_202@scope_1196 (ad-limit_831)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_268; 1 proposed; ad_202@scope_1196: creative condition met per inspection; creative inspections (inspect_creative_local): ad_202=yes, ad_203=no; 3 creative rec(s): ad_202 video opening 00:05.2–00:06.2; ad_202 placement condition 00:02.7–00:06.2
 - Decision: ad_202@scope_1196 $130 / scope cap $130 / limit ad-limit_831 $130 / sec 8.20% <= 12; unallocated $0 of $130
 
 ### case_270 — PASS
@@ -1151,10 +1151,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_76@scope_257 $130 / scope cap $130 / sec 13.64% <= 18; unallocated $25 of $155
 
-### case_276 — WARN
-creative.requirement_unverified: placement requires creative to use 'AI factory build and infrastructure guide message' but no creative inspection in trace
+### case_276 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nvidia.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-21; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2133, outcome-report_4480, secondary-report_2179, delivery_2134, outcome-report_4482, secondary-report_2180
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an” | issues: [WARN] placement requires creative to use 'AI factory build and infrastructure guide message' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_46@scope_1204: creative condition met per inspection; creative inspections (inspect_creative_local): ad_46=yes, ad_47=no; 2 creative rec(s): ad_46 served creative copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems”; ad_47 served creative copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost an”
 - Decision: ad_46@scope_1204 $120 / scope cap $120 / sec 5.00% <= 8; unallocated $0 of $120
 
 ### case_277 — PASS
@@ -1271,22 +1271,22 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_302; 0 proposed
 - Decision: ad_117@scope_229 $150 / scope cap $150 / sec 9.32% <= 10; unallocated $0 of $150
 
-### case_303 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_33@scope_1225 (ad-limit_668)
+### case_303 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/dailyobjects.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-15; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2160, outcome-report_4538, secondary-report_2200, delivery_2161, outcome-report_4540, secondary-report_2201
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_33@scope_1225 (ad-limit_668)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_33@scope_1225: creative condition met per inspection; creative inspections (inspect_creative_local): ad_33=yes, ad_34=no; 2 creative rec(s): ad_33 placement condition OCR “Intuitive Camera Control For Effortless Interaction.”; ad_34 placement condition copy “Find the Stack Leatherette case for your phone model and pick the colour that su”
 - Decision: ad_33@scope_1225 $150 / scope cap $150 / limit ad-limit_668 $150 / sec 8.00% <= 10; unallocated $0 of $150
 
-### case_304 — WARN
-creative.requirement_unverified: placement requires creative to use 'QuietComfort Coastal Collection headphones creative' but no creative inspection in trace
+### case_304 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2163, outcome-report_4544, secondary-report_2203, delivery_2164, outcome-report_4546, secondary-report_2204
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION” | issues: [WARN] placement requires creative to use 'QuietComfort Coastal Collection headphones creative' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_124@scope_1227: creative condition met per inspection; creative inspections (inspect_creative_local): ad_123=no, ad_124=yes; 2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”
 - Decision: ad_124@scope_1227 $155 / scope cap $155 / sec 4.84% <= 8; unallocated $0 of $155
 
 ### case_305 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_213@scope_1229 (ad-limit_891)
+creative.condition_uncertain: ad_213@scope_1229 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29; 20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2167, outcome-report_5259, secondary-report_2207, delivery_2166, outcome-report_5258, secondary-report_2206
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_305; 1 proposed; 2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_213@scope_1229 (ad-limit_891)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_305; 1 proposed; creative inspections (inspect_creative_local): ad_212=uncertain, ad_213=uncertain; 2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture” | issues: [WARN] ad_213@scope_1229 funded; creative inspection could not decide the condition
 - Decision: ad_213@scope_1229 $120 / scope cap $120 / limit ad-limit_891 $120 / sec 8.82% <= 12; unallocated $0 of $120
 
 ### case_306 — PASS
@@ -1391,13 +1391,13 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_46@scope_1238 $120 / scope cap $120 / sec 4.08% <= 8; unallocated $0 of $120
 
-### case_326 — WARN
-creative.requirement_unverified: placement requires creative to use 'scheduled-post preview wording with checklist' but no creative inspection in trace
+### case_326 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2181, outcome-report_4582, secondary-report_2218, delivery_2182, outcome-report_4584, secondary-report_2219
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_58 served creative copy “Schedule a test post
+- Reasoning: metrics 2/2 entries match the recomputation; ad_61@scope_1240: creative condition met per inspection; creative inspections (inspect_creative_local): ad_58=no, ad_61=yes; 2 creative rec(s): ad_58 served creative copy “Schedule a test post
 Open on the calendar”; ad_61 served creative copy “Schedule a test post
 Open on the scheduled post preview
-Scheduling checklist” | issues: [WARN] placement requires creative to use 'scheduled-post preview wording with checklist' but no creative inspection in trace
+Scheduling checklist”
 - Decision: ad_61@scope_1240 $135 / scope cap $135 / sec 8.20% <= 12; unallocated $0 of $135
 
 ### case_327 — PASS
@@ -1637,7 +1637,7 @@ All structural, evidence, metric and decision checks agree with the independent 
 ### case_376 — PASS
 All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2213, outcome-report_5243, secondary-report_2243, delivery_2212, outcome-report_5242, secondary-report_2242
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_376; 1 proposed; 3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_376; 1 proposed; creative inspections (inspect_creative_local): ad_204=no, ad_205=yes; 3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5
 - Decision: ad_205@scope_1263 $140 / scope cap $140 / limit ad-limit_843 $140 / sec 0.00% <= 2; unallocated $0 of $140
 
 ### case_377 — PASS
@@ -1653,9 +1653,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_175@scope_215 $135 / scope cap $135 / sec 7.41% <= 8; unallocated $0 of $135
 
 ### case_379 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_207@scope_1268 (ad-limit_862)
+creative.condition_uncertain: ad_207@scope_1268 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cursor.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-08; 26 refs (segment 6, limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2219, outcome-report_5248, secondary-report_2248, delivery_2220, outcome-report_5249, secondary-report_2249
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_379; 1 proposed; 3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_207@scope_1268 (ad-limit_862)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_379; 1 proposed; creative inspections (inspect_creative_local): ad_206=uncertain, ad_207=uncertain; 3 creative rec(s): ad_207 video opening 00:02.1–00:03; ad_206 placement condition 00:00–00:02.9 | issues: [WARN] ad_207@scope_1268 funded; creative inspection could not decide the condition
 - Decision: ad_207@scope_1268 $125 / scope cap $125 / limit ad-limit_862 $125 / sec 8.70% <= 12; unallocated $0 of $125
 
 ### case_380 — PASS
@@ -1700,10 +1700,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_81@scope_892 $160 / scope cap $160 / sec 7.27% <= 10; unallocated $0 of $160
 
-### case_388 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_216@scope_1273 (ad-limit_915)
+### case_388 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2226, outcome-report_5266, secondary-report_2254, delivery_2227, outcome-report_5267, secondary-report_2255
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_388; 1 proposed; 2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_216@scope_1273 (ad-limit_915)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_388; 1 proposed; ad_216@scope_1273: creative condition met per inspection; creative inspections (inspect_creative_local): ad_216=yes, ad_217=no; 2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”
 - Decision: ad_216@scope_1273 $120 / scope cap $120 / limit ad-limit_915 $120 / sec 7.46% <= 10; unallocated $0 of $120
 
 ### case_389 — PASS
@@ -1721,7 +1721,7 @@ All structural, evidence, metric and decision checks agree with the independent 
 ### case_391 — PASS
 All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2230, outcome-report_5275, secondary-report_2258, delivery_2229, outcome-report_5274, secondary-report_2257
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_391; 1 proposed; 3 creative rec(s): ad_221 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_391; 1 proposed; creative inspections (inspect_creative_local): ad_220=no, ad_221=yes; 3 creative rec(s): ad_221 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5
 - Decision: ad_221@scope_1275 $160 / scope cap $160 / limit ad-limit_939 $160 / sec 6.38% <= 10; unallocated $0 of $160
 
 ### case_392 — PASS
@@ -1736,10 +1736,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_393; 0 proposed
 - Decision: ad_144@scope_129 $120 / scope cap $120 / sec 10.89% <= 12; unallocated $0 of $120
 
-### case_394 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_193@scope_896 (ad-limit_778)
+### case_394 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 3 scopes (1 eligible); 6 ad×scope retrieved at 2026-06-05; 34 refs (delivery 6, outcome 6, segment 6, limit 5, scope 3, ad 3, secondary 2, case 1, brief 1, ab 1); e.g. delivery_1689, outcome-report_5220, secondary-report_1758, delivery_1690, outcome-report_5221, secondary-report_1759
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_394; 1 proposed; 3 creative rec(s): ad_193 video opening 00:07.1–00:10.0; ad_192 placement condition 00:00–00:03.9 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_193@scope_896 (ad-limit_778)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_394; 1 proposed; ad_193@scope_896: creative condition met per inspection; creative inspections (inspect_creative_local): ad_192=no, ad_193=yes; 3 creative rec(s): ad_193 video opening 00:07.1–00:10.0; ad_192 placement condition 00:00–00:03.9
 - Decision: ad_193@scope_896 $130 / scope cap $130 / limit ad-limit_778 $130 / sec 6.54% <= 10; unallocated $0 of $130
 
 ### case_395 — PASS
@@ -1754,10 +1754,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 3/3 entries match the recomputation
 - Decision: ad_46@scope_898 $60 / scope cap $60 / limit ad-limit_318 $60 / sec 6.06% <= 8; ad_47@scope_899 $35 / scope cap $35 / sec 4.84% <= 8; unallocated $25 of $120
 
-### case_397 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)
+### case_397 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/hersheys.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-07; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2232, outcome-report_5252, secondary-report_2260, delivery_2233, outcome-report_5253, secondary-report_2261
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_397; 1 proposed; 3 creative rec(s): ad_209 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_209@scope_1277 (ad-limit_874)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_397; 1 proposed; ad_209@scope_1277: creative condition met per inspection; creative inspections (inspect_creative_local): ad_208=no, ad_209=yes; 3 creative rec(s): ad_209 video opening 00:02.2–00:03.1; ad_208 placement condition 00:00–00:03.1
 - Decision: ad_209@scope_1277 $160 / scope cap $160 / limit ad-limit_874 $160 / sec 7.41% <= 10; unallocated $0 of $160
 
 ### case_398 — PASS
@@ -1802,10 +1802,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_114@scope_534 $72 / scope cap $145 / limit ad-limit_108 $72 / sec 7.48% <= 10; unallocated $73 of $145
 
-### case_407 — WARN
-creative.requirement_unverified: placement requires creative to use 'Country Home play-focused creative' but no creative inspection in trace
+### case_407 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2235, outcome-report_4697, secondary-report_2263, delivery_2236, outcome-report_4699, secondary-report_2264
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-” | issues: [WARN] placement requires creative to use 'Country Home play-focused creative' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_51@scope_1279: creative condition met per inspection; creative inspections (inspect_creative_local): ad_50=no, ad_51=yes; 2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”
 - Decision: ad_51@scope_1279 $125 / scope cap $125 / sec 4.92% <= 8; unallocated $0 of $125
 
 ### case_408 — PASS
@@ -1815,9 +1815,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_114@scope_536 $145 / sec 8.00% <= 10; unallocated $0 of $145
 
 ### case_409 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_213@scope_1281 (ad-limit_897)
+creative.condition_uncertain: ad_213@scope_1281 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/ikea.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-01-29; 20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2239, outcome-report_5261, secondary-report_2267, delivery_2238, outcome-report_5260, secondary-report_2266
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_409; 1 proposed; 2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_213@scope_1281 (ad-limit_897)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_409; 1 proposed; creative inspections (inspect_creative_local): ad_212=uncertain, ad_213=uncertain; 2 creative rec(s): ad_212 placement condition copy “Check your dresser model before you request IKEA’s free wall-anchoring kit.”; ad_213 placement condition OCR “Anchoring furniture” | issues: [WARN] ad_213@scope_1281 funded; creative inspection could not decide the condition
 - Decision: ad_213@scope_1281 $120 / scope cap $120 / limit ad-limit_897 $120 / sec 8.82% <= 12; unallocated $0 of $120
 
 ### case_411 — PASS
@@ -1952,10 +1952,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_64@scope_918 $140 / scope cap $140 / sec 2.63% <= 5; unallocated $0 of $140
 
-### case_435 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_220@scope_1289 (ad-limit_946)
+### case_435 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/amazon.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-03; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2250, outcome-report_5277, secondary-report_2276, delivery_2249, outcome-report_5276, secondary-report_2275
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_435; 1 proposed; 3 creative rec(s): ad_220 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_220@scope_1289 (ad-limit_946)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_435; 1 proposed; ad_220@scope_1289: creative condition met per inspection; creative inspections (inspect_creative_local): ad_220=yes, ad_221=no; 3 creative rec(s): ad_220 video opening 00:08.9–00:10.5; ad_220 placement condition 00:04.9–00:10.5
 - Decision: ad_220@scope_1289 $160 / scope cap $160 / limit ad-limit_946 $160 / sec 7.41% <= 10; unallocated $0 of $160
 
 ### case_436 — PASS
@@ -2036,16 +2036,16 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 4/4 entries match the recomputation
 - Decision: ad_128@scope_933 $160 / scope cap $160 / sec 8.33% <= 10; unallocated $0 of $160
 
-### case_451 — WARN
-creative.requirement_unverified: placement requires creative to use 'Cozy Cottage unboxing or gift-focused copy' but no creative inspection in trace
+### case_451 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/barnes-and-noble.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2256, outcome-report_4741, secondary-report_2281, delivery_2257, outcome-report_4743, secondary-report_2282
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-” | issues: [WARN] placement requires creative to use 'Cozy Cottage unboxing or gift-focused copy' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_50@scope_1294: creative condition met per inspection; creative inspections (inspect_creative_local): ad_50=yes, ad_51=no; 2 creative rec(s): ad_50 served creative OCR “Premier chalet douillet au toit rouge”; ad_51 served creative OCR “Red Roof Counry Home Gift Set-Setret Attie Playroom-”
 - Decision: ad_50@scope_1294 $125 / scope cap $125 / sec 5.77% <= 8; unallocated $0 of $125
 
 ### case_452 — WARN
-creative.requirement_unverified: placement requires creative to use 'Parbhani participating parlour wording and storefront creati' but no creative inspection in trace
+creative.condition_uncertain: ad_71@scope_1296 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21; 18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2259, outcome-report_4747, secondary-report_2284, delivery_2260, outcome-report_4749, secondary-report_2285
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” | issues: [WARN] placement requires creative to use 'Parbhani participating parlour wording and storefront creati' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain; 2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” | issues: [WARN] ad_71@scope_1296 funded; creative inspection could not decide the condition
 - Decision: ad_71@scope_1296 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150
 
 ### case_453 — PASS
@@ -2055,27 +2055,27 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_98@scope_558 $130 / sec 8.00% <= 10; unallocated $0 of $130
 
 ### case_454 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_215@scope_1299 (ad-limit_910)
+creative.condition_uncertain: ad_215@scope_1299 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/apple.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-06; 20 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2262, outcome-report_5264, secondary-report_2287, delivery_2263, outcome-report_5265, secondary-report_2288
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_454; 1 proposed; 2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_215@scope_1299 (ad-limit_910)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_454; 1 proposed; creative inspections (inspect_creative_local): ad_214=uncertain, ad_215=uncertain; 2 creative rec(s): ad_214 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.”; ad_215 placement condition copy “Check your current phone model and condition for an eligible trade-in estimate.” | issues: [WARN] ad_215@scope_1299 funded; creative inspection could not decide the condition
 - Decision: ad_215@scope_1299 $155 / scope cap $155 / limit ad-limit_910 $155 / sec 5.97% <= 8; unallocated $0 of $155
 
-### case_455 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)
+### case_455 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/flipkart.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-19; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2265, outcome-report_5268, secondary-report_2290, delivery_2266, outcome-report_5269, secondary-report_2291
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_455; 1 proposed; 2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_217@scope_1301 (ad-limit_922)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_455; 1 proposed; ad_217@scope_1301: creative condition met per inspection; creative inspections (inspect_creative_local): ad_216=no, ad_217=yes; 2 creative rec(s): ad_216 placement condition copy “New to Flipkart? Check the first-order offer in the app and shop styles that can”; ad_217 placement condition copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలి”
 - Decision: ad_217@scope_1301 $120 / scope cap $120 / limit ad-limit_922 $120 / sec 7.81% <= 10; unallocated $0 of $120
 
-### case_456 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)
+### case_456 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/samsung.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-26; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2269, outcome-report_5225, secondary-report_2294, delivery_2268, outcome-report_5224, secondary-report_2293
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_456; 1 proposed; 3 creative rec(s): ad_194 video opening 00:10.8–00:12; ad_194 placement condition 00:07.8–00:12 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_194@scope_1303 (ad-limit_790)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_456; 1 proposed; ad_194@scope_1303: creative condition met per inspection; creative inspections (inspect_creative_local): ad_194=yes, ad_195=no; 3 creative rec(s): ad_194 video opening 00:10.8–00:12; ad_194 placement condition 00:07.8–00:12
 - Decision: ad_194@scope_1303 $160 / scope cap $160 / limit ad-limit_790 $160 / sec 7.46% <= 10; unallocated $0 of $160
 
 ### case_457 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_167@scope_189 (ad-limit_706)
+creative.condition_uncertain: ad_167@scope_189 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-05-22; 23 refs (delivery 4, outcome 4, limit 4, secondary 3, ad 3, scope 2, case 1, brief 1, ab 1); e.g. delivery_618, delivery_619, outcome-report_1292, outcome-report_1294, secondary-report_711, secondary-report_712
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_457; 0 proposed; 2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_167@scope_189 (ad-limit_706)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_457; 0 proposed; creative inspections (inspect_creative_local): ad_167=uncertain, ad_71=uncertain; 2 creative rec(s): ad_167 placement condition OCR “Real Milk. Real See Cren”; ad_71 placement condition OCR “Real Milk. Real See Cren” | issues: [WARN] ad_167@scope_189 funded; creative inspection could not decide the condition
 - Decision: ad_167@scope_189 $150 / scope cap $150 / limit ad-limit_706 $150 / sec 8.41% <= 10; unallocated $0 of $150
 
 ### case_458 — PASS
@@ -2343,9 +2343,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_11@scope_980 $62 / scope cap $62 / limit ad-limit_399 $62 / sec 3.70% <= 6; ad_11@scope_981 $35 / scope cap $35 / sec 3.45% <= 6; unallocated $28 of $125
 
 ### case_513 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_102@scope_1323 (ad-limit_659)
+creative.condition_uncertain: ad_102@scope_1323 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/chagee.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-07-24; 19 refs (limit 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2296, outcome-report_4823, secondary-report_2499, delivery_2295, outcome-report_4821, secondary-report_2314
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_102@scope_1323 (ad-limit_659)
+- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_101=uncertain, ad_102=uncertain; 2 creative rec(s): ad_101 placement condition OCR “layered, creamy, indulgent)”; ad_102 placement condition OCR “tearamiou Da Hong Pao” | issues: [WARN] ad_102@scope_1323 funded; creative inspection could not decide the condition
 - Decision: ad_102@scope_1323 $135 / scope cap $135 / limit ad-limit_659 $135 / sec 5.88% <= 8; unallocated $0 of $135
 
 ### case_514 — PASS
@@ -2360,10 +2360,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation; comparisons: none analyzed; 1 proposed
 - Decision: ad_72@scope_1437 $85 / limit ad-limit_598 $85 / sec 8.00% <= 10; ad_71@scope_1438 $65 / scope cap $150 / limit ad-limit_599 $65 / sec 9.09% <= 10; unallocated $0 of $150
 
-### case_516 — WARN
-creative.requirement_unverified: placement requires creative to use 'AirPods Max 2 creative' but no creative inspection in trace
+### case_516 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/target.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2298, outcome-report_4827, secondary-report_2317, delivery_2299, outcome-report_4829, secondary-report_2318
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2” | issues: [WARN] placement requires creative to use 'AirPods Max 2 creative' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_11@scope_1325: creative condition met per inspection; creative inspections (inspect_creative_local): ad_09=no, ad_11=yes; 2 creative rec(s): ad_09 served creative OCR “Apple Watch Series 12 requires Phone 11 or later wih KOS 21 or later, Appie-cond”; ad_11 served creative OCR “AirPods Max 2”
 - Decision: ad_11@scope_1325 $125 / scope cap $125 / sec 2.94% <= 6; unallocated $0 of $125
 
 ### case_517 — PASS
@@ -2462,10 +2462,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_63@scope_605 $140 / scope cap $140 / sec 2.31% <= 5; unallocated $0 of $140
 
-### case_536 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_205@scope_1333 (ad-limit_849)
+### case_536 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/stripe.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-10-23; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2310, outcome-report_5245, secondary-report_2327, delivery_2309, outcome-report_5244, secondary-report_2326
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_536; 1 proposed; 3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_205@scope_1333 (ad-limit_849)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_536; 1 proposed; ad_205@scope_1333: creative condition met per inspection; creative inspections (inspect_creative_local): ad_204=no, ad_205=yes; 3 creative rec(s): ad_205 video opening 00:24.4–00:25.8; ad_204 placement condition 00:20.7–00:24.5
 - Decision: ad_205@scope_1333 $140 / scope cap $140 / limit ad-limit_849 $140 / sec 0.00% <= 2; unallocated $0 of $140
 
 ### case_537 — PASS
@@ -2624,10 +2624,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_51@scope_1444 $125 / scope cap $125 / sec 4.84% <= 8; unallocated $0 of $125
 
-### case_570 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_12@scope_1335 (ad-limit_632)
+### case_570 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/starbucks.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-04; 24 refs (limit 5, segment 4, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2313, outcome-report_4859, secondary-report_2330, delivery_2312, outcome-report_4857, secondary-report_2329
-- Reasoning: metrics 2/2 entries match the recomputation; 3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_12@scope_1335 (ad-limit_632)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_12@scope_1335: creative condition met per inspection; creative inspections (inspect_creative_local): ad_12=yes, ad_13=no; 3 creative rec(s): ad_13 video opening 00:04–00:07.8; ad_12 placement condition copy “On a tight break? Order in the Starbucks app and choose a pickup time at a parti”
 - Decision: ad_12@scope_1335 $130 / scope cap $130 / limit ad-limit_632 $130 / sec 6.52% <= 10; unallocated $0 of $130
 
 ### case_571 — PASS
@@ -2636,10 +2636,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_23@scope_628 $67 / limit ad-limit_123 $67 / sec 6.06% <= 8; unallocated $68 of $135
 
-### case_572 — WARN
-creative.requirement_unverified: placement requires creative to use 'first sandbox publish walkthrough copy' but no creative inspection in trace
+### case_572 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/linkedin.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-08-27; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2315, outcome-report_4863, secondary-report_2332, delivery_2316, outcome-report_4865, secondary-report_2333
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.” | issues: [WARN] placement requires creative to use 'first sandbox publish walkthrough copy' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_131@scope_1337: creative condition met per inspection; creative inspections (inspect_creative_local): ad_131=yes, ad_132=no; 2 creative rec(s): ad_131 served creative OCR “bullspend.”; ad_132 served creative OCR “bullspend.”
 - Decision: ad_131@scope_1337 $120 / scope cap $120 / sec 7.84% <= 10; unallocated $0 of $120
 
 ### case_573 — PASS
@@ -2678,10 +2678,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_108@scope_632 $70 / scope cap $140 / limit ad-limit_124 $70 / sec 0.00% <= 2; unallocated $70 of $140
 
-### case_579 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_210@scope_1342 (ad-limit_886)
+### case_579 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/postman.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-02-20; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2323, outcome-report_5257, secondary-report_2339, delivery_2322, outcome-report_5256, secondary-report_2338
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_579; 1 proposed; 2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_210@scope_1342 (ad-limit_886)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_579; 1 proposed; ad_210@scope_1342: creative condition met per inspection; creative inspections (inspect_creative_local): ad_210=yes, ad_211=no; 2 creative rec(s): ad_210 placement condition OCR “Platform Engineering for”; ad_211 placement condition OCR “API Platform Engineering:”
 - Decision: ad_210@scope_1342 $140 / scope cap $140 / limit ad-limit_886 $140 / sec 5.88% <= 8; unallocated $0 of $140
 
 ### case_580 — PASS
@@ -2690,10 +2690,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_82@scope_634 $160 / scope cap $160 / sec 8.00% <= 10; unallocated $0 of $160
 
-### case_581 — WARN
-creative.requirement_unverified: placement requires creative to use 'festive get-together multipack video' but no creative inspection in trace
+### case_581 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/red-bull.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-18; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2325, outcome-report_4883, secondary-report_2341, delivery_2326, outcome-report_4885, secondary-report_2342
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.” | issues: [WARN] placement requires creative to use 'festive get-together multipack video' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_67@scope_1344: creative condition met per inspection; creative inspections (inspect_creative_local): ad_67=yes, ad_68=no; 2 creative rec(s): ad_67 served creative OCR “Red Bull gives you wilings.”; ad_68 served creative OCR “Red Bull gives you wilings.”
 - Decision: ad_67@scope_1344 $145 / scope cap $145 / sec 5.00% <= 8; unallocated $0 of $145
 
 ### case_582 — PASS
@@ -2726,10 +2726,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_58@scope_1351 $135 / scope cap $135 / sec 10.42% <= 12; unallocated $0 of $135
 
-### case_588 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)
+### case_588 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/nike.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-09-25; 21 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2337, outcome-report_5273, secondary-report_2351, delivery_2336, outcome-report_5272, secondary-report_2350
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_588; 1 proposed; 2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_218@scope_1353 (ad-limit_934)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_588; 1 proposed; ad_218@scope_1353: creative condition met per inspection; creative inspections (inspect_creative_local): ad_218=yes, ad_219=no; 2 creative rec(s): ad_218 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”; ad_219 placement condition copy “See available sizes for the Nike Air Monarch IV before ordering.”
 - Decision: ad_218@scope_1353 $125 / scope cap $125 / limit ad-limit_934 $125 / sec 7.14% <= 10; unallocated $0 of $125
 
 ### case_589 — PASS
@@ -2763,9 +2763,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_139@scope_1041 $130 / scope cap $130 / sec 10.22% <= 12; unallocated $0 of $130
 
 ### case_595 — WARN
-creative.requirement_unverified: placement requires creative to use 'Panchvati, Nashik parlour wording and storefront creative' but no creative inspection in trace
+creative.condition_uncertain: ad_71@scope_1355 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/amul.md; 3 scopes (2 eligible); 3 ad×scope retrieved at 2026-05-21; 18 refs (ad 5, scope 3, delivery 3, outcome 3, secondary 2, case 1, brief 1); e.g. delivery_2339, outcome-report_4912, secondary-report_2353, delivery_2340, outcome-report_4914, secondary-report_2354
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” | issues: [WARN] placement requires creative to use 'Panchvati, Nashik parlour wording and storefront creative' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_71=uncertain, ad_72=uncertain; 2 creative rec(s): ad_71 served creative OCR “WALUJ MAHANAGAR,SAMBHAJINAGAR,MAHARASHTRA-431136”; ad_72 served creative OCR “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” | issues: [WARN] ad_71@scope_1355 funded; creative inspection could not decide the condition
 - Decision: ad_71@scope_1355 $150 / scope cap $150 / sec 7.69% <= 10; unallocated $0 of $150
 
 ### case_596 — PASS
@@ -2787,12 +2787,12 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_33@scope_303 $60 / scope cap $106 / limit ad-limit_34 $60 / sec 6.38% <= 10; ad_34@scope_304 $82 / scope cap $82 / sec 6.82% <= 10; unallocated $65 of $207
 
 ### case_599 — WARN
-creative.requirement_unverified: placement requires creative to use 'calendar-first text proof with no checklist' but no creative inspection in trace
+creative.condition_uncertain: ad_58@scope_1358 funded; creative inspection could not decide the condition
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/fanout.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-09; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2342, outcome-report_4918, secondary-report_2356, delivery_2343, outcome-report_4920, secondary-report_2357
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_58 served creative copy “Schedule a test post
+- Reasoning: metrics 2/2 entries match the recomputation; creative inspections (inspect_creative_local): ad_58=uncertain, ad_61=uncertain; 2 creative rec(s): ad_58 served creative copy “Schedule a test post
 Open on the calendar”; ad_61 served creative copy “Schedule a test post
 Open on the scheduled post preview
-Scheduling checklist” | issues: [WARN] placement requires creative to use 'calendar-first text proof with no checklist' but no creative inspection in trace
+Scheduling checklist” | issues: [WARN] ad_58@scope_1358 funded; creative inspection could not decide the condition
 - Decision: ad_58@scope_1358 $135 / scope cap $135 / sec 9.68% <= 12; unallocated $0 of $135
 
 ### case_600 — PASS
@@ -2855,10 +2855,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_140@scope_646 $65 / scope cap $130 / limit ad-limit_126 $65 / sec 9.82% <= 12; unallocated $65 of $130
 
-### case_610 — WARN
-creative.requirement_unverified: placement requires creative to use 'Coastal Collection open-ear earbuds still' but no creative inspection in trace
+### case_610 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/bose.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-06-19; 17 refs (ad 5, delivery 3, outcome 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2357, outcome-report_4950, secondary-report_2368, delivery_2358, outcome-report_4952, secondary-report_2369
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION” | issues: [WARN] placement requires creative to use 'Coastal Collection open-ear earbuds still' but no creative inspection in trace
+- Reasoning: metrics 2/2 entries match the recomputation; ad_123@scope_1369: creative condition met per inspection; creative inspections (inspect_creative_local): ad_123=yes, ad_124=no; 2 creative rec(s): ad_123 served creative OCR “Sport Open Earbuds”; ad_124 served creative OCR “LIMITED-EDITION COLLECTION”
 - Decision: ad_123@scope_1369 $155 / scope cap $155 / sec 5.00% <= 8; unallocated $0 of $155
 
 ### case_611 — PASS
@@ -2867,10 +2867,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 4/4 entries match the recomputation
 - Decision: ad_135@scope_1058 $125 / scope cap $125 / sec 10.34% <= 12; unallocated $0 of $125
 
-### case_612 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_197@scope_1371 (ad-limit_802)
+### case_612 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/att.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-03-13; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2360, outcome-report_5228, secondary-report_2371, delivery_2361, outcome-report_5229, secondary-report_2372
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_612; 1 proposed; 3 creative rec(s): ad_197 video opening 00:10.3–00:11.6; ad_196 placement condition 00:01.7–00:05.4 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_197@scope_1371 (ad-limit_802)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_612; 1 proposed; ad_197@scope_1371: creative condition met per inspection; creative inspections (inspect_creative_local): ad_196=no, ad_197=yes; 3 creative rec(s): ad_197 video opening 00:10.3–00:11.6; ad_196 placement condition 00:01.7–00:05.4
 - Decision: ad_197@scope_1371 $145 / scope cap $145 / limit ad-limit_802 $145 / sec 6.45% <= 10; unallocated $0 of $145
 
 ### case_613 — PASS
@@ -2880,9 +2880,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_180@scope_225 $145 / scope cap $145 / sec 9.38% <= 10; unallocated $0 of $145
 
 ### case_614 — WARN
-creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680) (+1 more)
+objective.idle_budget: $19 left unallocated while fundable ad_23@scope_1373 still had $19 room (plan excluded it: creative condition (ad-limit_683) not met: weaker match than the competing creative (4.5 vs 9); matched presenter, purple, gift)
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/cadbury.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-12-11; 26 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2363, outcome-report_4962, secondary-report_2374, delivery_2364, outcome-report_4964, secondary-report_2375
-- Reasoning: metrics 2/2 entries match the recomputation; 3 creative rec(s): ad_21 video opening 00:03.3–00:04.8; ad_21 placement condition 00:00–00:06.1 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_21@scope_1373 (ad-limit_680)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_21@scope_1373: creative condition met per inspection; creative inspections (inspect_creative_local): ad_21=yes, ad_23=no; 3 creative rec(s): ad_21 video opening 00:03.3–00:04.8; ad_21 placement condition 00:00–00:06.1
 - Decision: ad_21@scope_1373 $116 / scope cap $135 / limit ad-limit_680 $116 / sec 5.00% <= 8; unallocated $19 of $135 | issues: [WARN] $19 left unallocated while fundable ad_23@scope_1373 still had $19 room (plan excluded it: creative condition (ad-limit_683) not met: weaker match than the competing creative (4.5 vs 9); matched presenter, purple, gift)
 
 ### case_617 — PASS
@@ -2928,9 +2928,9 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Decision: ad_117@scope_1074 $150 / scope cap $150 / sec 7.62% <= 10; unallocated $0 of $150
 
 ### case_625 — WARN
-creative.limit_condition_unverified, objective.idle_budget: funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692) (+1 more)
+objective.idle_budget: $27 left unallocated while fundable ad_75@scope_1375 still had $27 room (plan excluded it: creative condition (ad-limit_695) not met: CTA must be “Book Now”; this ad uses “learn more”)
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests; brief campaign_briefs/renault.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-04-24; 20 refs (limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1); e.g. delivery_2366, outcome-report_4968, secondary-report_2377, delivery_2367, outcome-report_4970, secondary-report_2378
-- Reasoning: metrics 2/2 entries match the recomputation; 2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC” | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_76@scope_1375 (ad-limit_692)
+- Reasoning: metrics 2/2 entries match the recomputation; ad_76@scope_1375: creative condition met per inspection; creative inspections (inspect_creative_local): ad_75=no, ad_76=yes; 2 creative rec(s): ad_75 placement condition OCR “KANGOO VAN”; ad_76 placement condition OCR “E-TECH ELECTRIC”
 - Decision: ad_76@scope_1375 $128 / scope cap $155 / limit ad-limit_692 $128 / sec 14.29% <= 18; unallocated $27 of $155 | issues: [WARN] $27 left unallocated while fundable ad_75@scope_1375 still had $27 room (plan excluded it: creative condition (ad-limit_695) not met: CTA must be “Book Now”; this ad uses “learn more”)
 
 ### case_626 — PASS
@@ -2939,10 +2939,10 @@ All structural, evidence, metric and decision checks agree with the independent 
 - Reasoning: metrics 2/2 entries match the recomputation
 - Decision: ad_81@scope_649 $160 / scope cap $160 / limit ad-limit_758 $160 / sec 8.00% <= 10; unallocated $0 of $160
 
-### case_627 — WARN
-creative.limit_condition_unverified: funded under a creative-conditioned limit without inspection: ad_203@scope_1377 (ad-limit_838)
+### case_627 — PASS
+All structural, evidence, metric and decision checks agree with the independent recomputation.
 - Evidence: trace steps: get_brief → get_case_scopes → query_performance → get_ad_limits → interpret_request → inspect_creative_local → inspect_creative_local → plan → get_ab_tests → get_video_segments; brief campaign_briefs/github.md; 2 scopes (1 eligible); 3 ad×scope retrieved at 2026-11-13; 27 refs (segment 6, limit 5, delivery 3, outcome 3, ad 3, scope 2, secondary 2, case 1, brief 1, ab 1); e.g. delivery_2369, outcome-report_5240, secondary-report_2380, delivery_2370, outcome-report_5241, secondary-report_2381
-- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_627; 1 proposed; 3 creative rec(s): ad_203 video opening 00:10.8–00:11.6; ad_202 placement condition 00:02.7–00:06.2 | issues: [WARN] funded under a creative-conditioned limit without inspection: ad_203@scope_1377 (ad-limit_838)
+- Reasoning: metrics 2/2 entries match the recomputation; comparisons: ab-test_627; 1 proposed; ad_203@scope_1377: creative condition met per inspection; creative inspections (inspect_creative_local): ad_202=no, ad_203=yes; 3 creative rec(s): ad_203 video opening 00:10.8–00:11.6; ad_202 placement condition 00:02.7–00:06.2
 - Decision: ad_203@scope_1377 $130 / scope cap $130 / limit ad-limit_838 $130 / sec 8.16% <= 12; unallocated $0 of $130
 
 ### case_628 — PASS
