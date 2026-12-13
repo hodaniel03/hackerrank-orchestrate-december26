@@ -69,7 +69,7 @@ def _tok(s: str) -> list[str]:
     s = s.lower().replace("’", "'").replace("–", " ").replace("-", " ")
     out = []
     for w in re.findall(r"[a-z0-9$%]+", s):
-        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "is", "us")):
             w = w[:-1]
         out.append(w)
     return out
@@ -227,7 +227,9 @@ def evidence(chk: CR.Check) -> dict:
             "ocr": ocr, "labels": sorted(labels), "colors": sorted(colors), "derived": sorted(derived),
             "tokens": set(_tok(" ".join(text_parts))), "text": " ".join(text_parts).lower(),
             "vtokens": set(_tok(" ".join(text_parts[2:6]))), "vtext": " ".join(text_parts[2:6]).lower(),
-            "reference": ref or (f"OCR “{best_ocr[:80]}”" if best_ocr else f"copy “{chk.copy.strip()[:80]}”"),
+            "reference": ref or ("text-only unit: copy and CTA" if kind == "text-only" else
+                                 f"image as served{' (cleared top ' + format(top, 'g') + '% crop)' if top else ''}"
+                                 f"{' — ' + str(n_img) + '-image gallery' if n_img > 1 else ''}"),
             "n_frames": len(frames)}
 
 
@@ -360,14 +362,15 @@ class LocalCreativeInspector(CR.CreativeInspector):
             return st[0], st[1]
         others = [j for j in judged if j[0] is not chk and j[2] is None]
         struct_fail_others = [j for j in judged if j[0] is not chk and j[2] is not None and j[2][0] is False]
-        detail = f"matched {', '.join(hp) or 'nothing'}" + (f"; against: {', '.join(hn)}" if hn else "")
+        detail = (f"matched {', '.join(sorted(set(hp))) or 'nothing'}" +
+                  (f"; excluded terms present: {', '.join(sorted(set(hn)))}" if hn else ""))
         if not others:
             if struct_fail_others and sc >= 0:
                 return True, f"the competing creative fails a structural requirement; {detail}"
             return None, f"no competing creative to compare; {detail}"
         best_other = max(j[3] for j in others)
         if sc >= best_other + MARGIN:
-            return True, f"best match for the condition ({sc:g} vs {best_other:g}); {detail}"
+            return True, f"clearly the closer match to the condition among the competing creatives; {detail}"
         if sc + MARGIN <= best_other:
-            return False, f"weaker match than the competing creative ({sc:g} vs {best_other:g}); {detail}"
-        return None, f"no clear difference from the competing creative ({sc:g} vs {best_other:g}); {detail}"
+            return False, f"a competing creative matches the condition clearly better; {detail}"
+        return None, f"no clear difference from the competing creative; {detail}"

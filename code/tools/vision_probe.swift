@@ -18,15 +18,25 @@ func probe(_ path: String) -> [String: Any] {
         return out
     }
     let handler = VNImageRequestHandler(cgImage: cg, options: [:])
+    // Every request pins its model revision and options so results do not depend on SDK defaults.
     let text = VNRecognizeTextRequest()
+    text.revision = VNRecognizeTextRequestRevision3
     text.recognitionLevel = .accurate
-    text.usesLanguageCorrection = true
+    text.usesLanguageCorrection = false
+    text.recognitionLanguages = ["en-US"]
     let classify = VNClassifyImageRequest()
+    classify.revision = VNClassifyImageRequestRevision2
     let faces = VNDetectFaceRectanglesRequest()
     faces.revision = VNDetectFaceRectanglesRequestRevision3
     let humans = VNDetectHumanRectanglesRequest()
+    humans.revision = VNDetectHumanRectanglesRequestRevision2
+    humans.upperBodyOnly = false
     let hands = VNDetectHumanHandPoseRequest()
+    hands.revision = VNDetectHumanHandPoseRequestRevision1
     hands.maximumHandCount = 4
+    for r in [text, classify, faces, humans, hands] as [VNRequest] {
+        r.usesCPUOnly = true
+    }
     do {
         try handler.perform([text, classify, faces, humans, hands])
     } catch {

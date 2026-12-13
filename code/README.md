@@ -114,6 +114,6 @@ We tested the evaluator by planting errors (overspend, cap breach, ineligible sc
 ## Cost and reproducibility
 
 - The default run makes **0 model calls** ($0). See `evaluation/usage_report.md`.
-- The output is deterministic for a given machine. OCR results are cached under `code/cache/vision/`, keyed by frame content hash. Different `ffmpeg` or macOS versions can produce slightly different frames or OCR, which could only affect the undecided creative checks.
+- The output is deterministic. The Vision probe pins every request's model revision and runs on the CPU only, because unpinned defaults gave different person counts in two separately compiled binaries. Output text never quotes raw OCR strings or scores (both stay in the traces). Check: a fresh extract of `code.zip` with empty caches reproduces `output.csv` byte for byte. Different macOS or `ffmpeg` versions could still shift OCR slightly; that can only affect the creative checks.
 - In API mode, responses are cached on disk (`code/cache/llm/`) so reruns are free and repeatable. The usage report then lists calls, tokens and cost per model.
 - No secrets are read from files. The API path uses only `ANTHROPIC_API_KEY` from the environment.
