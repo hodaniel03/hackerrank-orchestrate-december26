@@ -602,6 +602,27 @@ def check_single_pick(cm: CaseModel, per_pair, res: CaseResult):
                 f"{', '.join(f'{a}@{s}' for s, a in chosen) or 'nothing'}")
 
 
+def projected_primary(cm: CaseModel, sid: str, ad: str, c: dict, name: str) -> Optional[float]:
+    """floor(signed price x historical outcomes / historical spend); net value subtracts incentive and price."""
+    if not c["spend"] or c["outcomes"] is None:
+        return None
+    pattern = FINANCE_RE if name == "net_value" else BLOCK_RE
+    row = signed_term_row(sid, ad, cm.as_of, pattern)
+    rows = [l for l in IDX.limits_by_scope_ad.get((sid, ad), [])
+            if l["effective_on"] <= cm.as_of and l["reported_on"] <= cm.as_of and pattern.search(l["reason"])
+            and "Not approved for the current booking" not in l["reason"]]
+    row = sorted(rows, key=lambda l: (l["effective_on"], l["reported_on"]))[-1] if rows else row
+    if row is None:
+        return None
+    m = pattern.search(row["reason"])
+    price = float(m.group(1).replace(",", ""))
+    proj = math.floor(price * c["outcomes"] / c["spend"] + 1e-9)
+    if name != "net_value":
+        return float(proj)
+    inc = _fnum(cm.req.get("incentive_cost_usd")) or 0.0
+    return proj * (float(m.group(2).replace(",", "")) - inc) - price
+
+
 def check_metrics(cm: CaseModel, p: dict, res: CaseResult):
     req = cm.req
     entries = p["decision_metrics_json"]
@@ -620,12 +641,24 @@ def check_metrics(cm: CaseModel, p: dict, res: CaseResult):
         bad = False
         name = pr.get("name")
         exp_status = c["out_status"]
-        if pr.get("status") not in (exp_status, "projected", "partial_window"):
+        if pr.get("status") == "projected":
+            # Forecast for a signed block / full-budget alternative: recompute it independently.
+            expv = projected_primary(cm, sid, ad, c, name)
+            if expv is None or not close(pr.get("value"), round(expv, 2)):
+                res.add(FAIL, "reasoning", "metrics.projected_value",
+                        f"{tag}: projected {name}={pr.get('value')} vs recomputed {None if expv is None else round(expv, 2)}")
+                bad = True
+            ok += not bad
+            continue
+        expv = cm.primary(name, sid, ad)
+        allowed = {exp_status, "partial_window"}
+        if exp_status == "confirmed" and expv is None:
+            allowed.add("unavailable")  # zero settled outcomes: cost per outcome has a zero denominator
+        if pr.get("status") not in allowed:
             res.add(FAIL, "reasoning", "metrics.primary_status", f"{tag}: primary status {pr.get('status')} vs recomputed {exp_status}")
             bad = True
         if name != exp_name:
             res.add(WARN, "reasoning", "metrics.primary_name", f"{tag}: primary name {name} but objective is {req['objective']}")
-        expv = cm.primary(name, sid, ad)
         if exp_status != "confirmed":
             if pr.get("value") is not None:
                 res.add(FAIL, "reasoning", "metrics.pending_not_null", f"{tag}: primary value {pr.get('value')} reported for {exp_status} outcomes")
@@ -931,8 +964,24 @@ def check_creative(cm: CaseModel, p: dict, res: CaseResult, cited: set, trace: O
                 b = (int(m.group(3)) * 60 + float(m.group(4))) * 1000
                 if abs(a - seg["segment_start_ms"]) > 1000 or abs(b - seg["segment_end_ms"]) > 1000:
                     res.add(WARN, "reasoning", "creative.timestamp", f"{src}: reference {r['reference']} vs segment {seg['segment_start_ms']}–{seg['segment_end_ms']} ms")
-    tools = {s.get("tool") for s in (trace or {}).get("steps", [])}
-    creative_checked = bool(tools & {"inspect_creative", "creative_verdicts", "inspect_media", "creative"})
+    steps = (trace or {}).get("steps", [])
+    insp = [st for st in steps if st.get("tool") in ("inspect_creative", "inspect_creative_local")]
+    creative_checked = bool(insp)
+    verdict: dict = {}
+    for st in insp:
+        a, r = st.get("args") or {}, st.get("result") or {}
+        v = r.get("verdict") or r.get("satisfies")
+        k = (a.get("scope_id"), a.get("ad_id"))
+        # several conditions on one scope x ad: any "no" wins, then "uncertain"
+        order = {"no": 0, "uncertain": 1, "yes": 2}
+        if k not in verdict or order.get(v, 1) < order.get(verdict[k], 1):
+            verdict[k] = v or "uncertain"
+    comb = [st for st in steps if st.get("tool") == "combine_creative_verdicts"]
+    if comb:  # hybrid run: the combined final verdict is what the planner used
+        fv = {"True": "yes", "False": "no", "None": "uncertain"}
+        for k, r in (comb[-1].get("result") or {}).items():
+            sid, ad = k.split("/", 1)
+            verdict[(sid, ad)] = fv.get(str(r.get("final")), "uncertain")
     if cm.rr.placement_requirement and not creative_checked:
         res.add(WARN, "reasoning", "creative.requirement_unverified",
                 f"placement requires creative to use '{cm.rr.placement_requirement[:60]}' but no creative inspection in trace")
@@ -941,11 +990,26 @@ def check_creative(cm: CaseModel, p: dict, res: CaseResult, cited: set, trace: O
         sid, ad = key_of(a)
         c = cm.cands.get((sid, ad))
         lim = c and c["limit"]
-        if lim and CREATIVE_COND.search(lim["reason"]):
+        conditioned = bool(lim and CREATIVE_COND.search(lim["reason"])) or bool(cm.rr.placement_requirement)
+        if not conditioned:
+            continue
+        v = verdict.get((sid, ad))
+        if v == "no":
+            res.add(FAIL, "decision", "creative.funded_failed_condition",
+                    f"{ad}@{sid} funded although its creative inspection says it does not meet the condition")
+        elif v == "uncertain":
+            res.add(WARN, "reasoning", "creative.condition_uncertain",
+                    f"{ad}@{sid} funded; creative inspection could not decide the condition")
+        elif v == "yes":
+            res.note("reasoning", f"{ad}@{sid}: creative condition met per inspection")
+        elif lim and CREATIVE_COND.search(lim["reason"]):
             funded_cond.append(f"{ad}@{sid} ({lim['limit_id']})")
     if funded_cond and not creative_checked:
         res.add(WARN, "reasoning", "creative.limit_condition_unverified",
                 f"funded under a creative-conditioned limit without inspection: {', '.join(funded_cond)}")
+    if insp:
+        res.note("reasoning", f"creative inspections ({insp[0]['tool']}): " +
+                 ", ".join(f"{k[1]}={v}" for k, v in sorted(verdict.items())))
     if recs:
         res.note("reasoning", f"{len(recs)} creative rec(s): " + "; ".join(
             f"{r.get('ad_variant_id')} {r.get('element')} {r.get('reference') or ''}".strip() for r in recs[:2]))

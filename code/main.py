@@ -28,7 +28,10 @@ def compact(o) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--samples", action="store_true", help="run on the 37 sample requests")
-    ap.add_argument("--no-llm", action="store_true", help="skip creative vision and prose polish")
+    ap.add_argument("--no-llm", action="store_true", help="never call a model (creative checks run locally)")
+    ap.add_argument("--creative", choices=["auto", "local", "api", "off"], default="auto",
+                    help="creative checker: api = Claude vision, local = on-device Apple Vision + rules, "
+                         "auto = hybrid when a key is set or recorded responses exist, else local")
     ap.add_argument("--only", nargs="*", help="case ids to run")
     ap.add_argument("--out", help="output CSV path")
     args = ap.parse_args()
@@ -46,17 +49,28 @@ def main():
         reqs = [r for r in reqs if r["case_id"] in set(args.only)]
 
     creative = polisher = None
-    if not args.no_llm:
+    mode = args.creative
+    if mode == "auto":
+        from agent import llm as _llm
+        has_key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("MODEL_API_KEY")
+        recorded = os.path.isdir(_llm.CACHE_DIR) and any(f.endswith(".json") for _, _, fs in os.walk(_llm.CACHE_DIR)
+                                                         for f in fs)
+        # recorded responses replay without a key; a cache miss without a key falls back to the local checker
+        mode = "api" if ((has_key or recorded) and not args.no_llm) else "local"
+    if mode == "api" and args.no_llm:
+        mode = "local"
+    if mode == "api":
         try:
-            from agent import creative as creative_mod
-            creative = creative_mod.CreativeInspector()
-        except Exception as e:  # missing key / module: fall back loudly
-            print(f"[warn] creative inspector unavailable ({e}); creative conditions not checked", file=sys.stderr)
-        try:
-            from agent import llm_polish
-            polisher = llm_polish.Polisher()
+            from agent import creative as creative_mod, creative_local, llm
+            creative = creative_local.HybridInspector(creative_mod.CreativeInspector())
+            print(f"creative model: {llm.DEFAULT_MODEL} ({llm.provider_of(llm.DEFAULT_MODEL)})", file=sys.stderr)
         except Exception as e:
-            print(f"[warn] prose polisher unavailable ({e}); using templated text", file=sys.stderr)
+            print(f"[warn] API creative inspector unavailable ({e}); using local checker", file=sys.stderr)
+            mode = "local"
+    if mode == "local":
+        from agent import creative_local
+        creative = creative_local.LocalCreativeInspector()
+    print(f"creative checker: {mode}", file=sys.stderr)
 
     rows = []
     for i, req in enumerate(reqs, 1):
@@ -73,9 +87,21 @@ def main():
             w.writerow([r["case_id"], compact(r["allocations_json"]), r["unallocated_budget_usd"],
                         compact(r["decision_metrics_json"]), compact(r["creative_recommendations_json"]),
                         compact(r["comparisons_json"]), compact(r["evidence_refs_json"]), r["rationale"]])
-    if polisher is not None or creative is not None:
+    if getattr(creative, "model", None) is not None:
+        mode = "hybrid (local checker first, vision model for undecided checks)"
+        if creative.model.disabled:
+            print("[warn] model path became unavailable; local verdicts used where it was missing", file=sys.stderr)
+            mode += "; model unavailable for part of the run"
+        print(f"model filled {creative.filled} undecided creative verdict(s)", file=sys.stderr)
+    if not args.samples and not args.only:
         from agent import llm
-        llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs))
+        if llm.USED_KEYS and os.path.isdir(llm.CACHE_DIR):  # keep only responses this full run used
+            for dp, _, fs in os.walk(llm.CACHE_DIR):
+                for f in fs:
+                    if f.endswith(".json") and f[:-5] not in llm.USED_KEYS:
+                        os.remove(os.path.join(dp, f))
+        llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs),
+                                creative_mode=mode)
     print(f"wrote {len(rows)} rows to {out}", file=sys.stderr)
 
 

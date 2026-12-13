@@ -341,11 +341,12 @@ def media_plan(chk: Check) -> list[tuple]:
             for t in frame_times(s, e):
                 items.append((f"Video frame at {ts(t)}", video_frame(rel, t)))
         else:
+            if top:  # only the cleared crop will run, so only the crop is judged
+                items.append((f"Cleared render (the only version that will run): top {top:g}% of the image's "
+                              f"height", still_image(rel, top_pct=top)))
+                continue
             lab = (f"Image {i} of {n_img} in served gallery order" if n_img > 1 else "Attached image (full render)")
             items.append((lab, still_image(rel)))
-            if top:
-                items.append((f"Same image cropped to the cleared render: top {top:g}% of its height",
-                              still_image(rel, top_pct=top)))
     return items
 
 
@@ -371,6 +372,11 @@ def build_content(chk: Check) -> list:
     n_img = sum(1 for p in chk.media if not is_video(p))
     if n_img:
         lines.append(f"Attached image(s): {n_img}" + (" (swipe gallery, served order)" if n_img > 1 else ""))
+    if chk.kind == "placement_requirement":
+        lines += ["", "This requirement names a creative concept that one of the client's existing ads embodies. "
+                  "Answer yes if this ad is that creative: its message, wording and visual subject match the "
+                  "named concept. Answer no if it is a different creative concept. Do not demand elements the "
+                  "name does not state."]
     lines += ["", "Frames/images follow, each preceded by its label. Decide whether the package satisfies the "
               "condition."]
     content: list = [{"type": "text", "text": "\n".join(lines)}]
