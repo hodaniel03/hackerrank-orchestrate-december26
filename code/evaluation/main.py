@@ -976,6 +976,12 @@ def check_creative(cm: CaseModel, p: dict, res: CaseResult, cited: set, trace: O
         order = {"no": 0, "uncertain": 1, "yes": 2}
         if k not in verdict or order.get(v, 1) < order.get(verdict[k], 1):
             verdict[k] = v or "uncertain"
+    comb = [st for st in steps if st.get("tool") == "combine_creative_verdicts"]
+    if comb:  # hybrid run: the combined final verdict is what the planner used
+        fv = {"True": "yes", "False": "no", "None": "uncertain"}
+        for k, r in (comb[-1].get("result") or {}).items():
+            sid, ad = k.split("/", 1)
+            verdict[(sid, ad)] = fv.get(str(r.get("final")), "uncertain")
     if cm.rr.placement_requirement and not creative_checked:
         res.add(WARN, "reasoning", "creative.requirement_unverified",
                 f"placement requires creative to use '{cm.rr.placement_requirement[:60]}' but no creative inspection in trace")

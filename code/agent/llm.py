@@ -17,16 +17,20 @@ import threading
 from collections import defaultdict
 
 CODE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.environ.get("CAMPAIGN_LLM_CACHE", os.path.join(CODE_DIR, "cache", "llm"))
+# Recorded model responses, keyed by a hash of the full request. Shipped with the code so output.csv can be
+# reproduced exactly without an API key; delete the folder (or point CAMPAIGN_LLM_CACHE elsewhere) to re-query.
+CACHE_DIR = os.environ.get("CAMPAIGN_LLM_CACHE", os.path.join(CODE_DIR, "recorded_responses"))
+USED_KEYS: set = set()
 META_BASE_URL = os.environ.get("META_MODEL_BASE_URL", "https://api.meta.ai/v1")
+META_MIN_COMPLETION_TOKENS = int(os.environ.get("META_MIN_COMPLETION_TOKENS", "16000"))
 
 
 def _default_model() -> str:
     if os.environ.get("CAMPAIGN_MODEL"):
         return os.environ["CAMPAIGN_MODEL"]
-    if os.environ.get("MODEL_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"):
-        return "muse-spark-1.3"
-    return "claude-opus-5-5"
+    if os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("MODEL_API_KEY"):
+        return "claude-opus-5-5"
+    return "muse-spark-1.3"  # the model behind the recorded responses
 
 
 DEFAULT_MODEL = _default_model()
@@ -117,7 +121,11 @@ class Ledger:
                   "; ".join(f"{k} {v[0]}/{v[1]}/{v[2]}/{v[3]}" for k, v in PRICES.items()) + ".",
                   "", "Deterministic steps (retrieval, metric math, allocation, verification) make no model calls. "
                   "Model calls are used only for creative inspection (vision): one structured-output call per "
-                  "(placement condition, creative) pair."]
+                  "(placement condition, creative) pair.", "",
+                  f"Creative checker mode: {creative_mode}. The on-device checker (Apple Vision OCR, labels, face "
+                  "pose, hands, plus rules) runs first at no token cost; the model's verdict is used where the local "
+                  "checker is undecided. Calls served from the on-disk response cache are counted with the tokens "
+                  "of the original call."]
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
@@ -146,13 +154,14 @@ def call_json(system: str, content: list, schema: dict, model: str = DEFAULT_MOD
     payload = {"model": model, "system": system, "content": content, "schema": schema, "effort": effort,
                "max_tokens": max_tokens}
     k = _key(payload)
+    USED_KEYS.add(k)
     path = os.path.join(CACHE_DIR, k[:2], k + ".json")
     if os.path.exists(path):
         rec = json.load(open(path, encoding="utf-8"))
         LEDGER.add(model, rec["usage"], cached=True)
         return rec["result"]
     if model.startswith("muse-"):
-        result, usage = _call_meta(system, content, schema, model, max_tokens, tag)
+        result, usage = _call_meta(system, content, schema, model, max_tokens, tag, effort)
         LEDGER.add(model, usage, cached=False)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -191,7 +200,8 @@ def _to_openai_parts(content: list) -> list:
     return parts
 
 
-def _call_meta(system: str, content: list, schema: dict, model: str, max_tokens: int, tag: str):
+def _call_meta(system: str, content: list, schema: dict, model: str, max_tokens: int, tag: str,
+               effort: str = "medium"):
     """Meta Model API chat completions with a JSON-schema response format (stdlib HTTP, retries on 429/5xx)."""
     import random
     import time
@@ -205,7 +215,9 @@ def _call_meta(system: str, content: list, schema: dict, model: str, max_tokens:
         "model": model,
         "messages": [{"role": "developer", "content": system},
                      {"role": "user", "content": _to_openai_parts(content)}],
-        "max_completion_tokens": max_tokens,
+        # muse models reason before answering and the reasoning shares this budget
+        "max_completion_tokens": max(max_tokens, META_MIN_COMPLETION_TOKENS),
+        "reasoning_effort": effort,
         "temperature": 0,
         "response_format": {"type": "json_schema",
                             "json_schema": {"name": "creative_verdict", "schema": schema, "strict": True}},

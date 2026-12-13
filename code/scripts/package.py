@@ -24,7 +24,7 @@ for dirpath, dirs, files in os.walk(SRC):
         shutil.copy2(os.path.join(dirpath, f), dst)
 
 for need in ("README.md", "main.py", "requirements.txt", "evaluation/evaluation.md",
-             "evaluation/usage_report.md", "tools/vision_probe.swift"):
+             "evaluation/usage_report.md", "tools/vision_probe.swift", "recorded_responses"):
     assert os.path.exists(os.path.join(STAGE, need)), f"missing {need}"
 n_traces = len(os.listdir(os.path.join(STAGE, "traces")))
 assert n_traces >= 500, f"only {n_traces} traces"

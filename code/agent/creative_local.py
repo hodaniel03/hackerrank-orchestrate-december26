@@ -398,3 +398,35 @@ class FallbackInspector:
             self.local = LocalCreativeInspector()
         self.fallback_cases.append(ctx.req["case_id"])
         return self.local.verdicts(ctx, rr, trace)
+
+
+class HybridInspector:
+    """Local checker first; the vision model decides only what the local checker leaves undecided.
+
+    The local checker is exact on structural rules and had no wrong verdicts on the held-out labels, but it
+    abstains on about a fifth of checks. The model sees every check (its answers are traced) and fills those
+    gaps. If the model path is unavailable, the local verdicts stand alone.
+    """
+
+    def __init__(self, model_inspector):
+        self.model = model_inspector
+        self.local = LocalCreativeInspector()
+        self.filled = 0
+
+    def verdicts(self, ctx, rr, trace=None):
+        lok, lnotes = self.local.verdicts(ctx, rr, trace)
+        if self.model.disabled or not CR.enumerate_checks(ctx, rr):
+            return lok, lnotes
+        mok, mnotes = self.model.verdicts(ctx, rr, trace)
+        ok, notes = dict(lok), dict(lnotes)
+        for k, v in mok.items():
+            if k not in lok or lok[k][0] is None:
+                ok[k] = (v[0], v[1] + " [decided by vision model; local checker undecided]", v[2])
+                if k in mnotes:
+                    notes[k] = mnotes[k]
+                self.filled += 1
+        if trace is not None:
+            trace.log("combine_creative_verdicts", {"rule": "local verdict if decided, else model verdict"},
+                      {f"{k[0]}/{k[1]}": {"local": lok.get(k, (None,))[0], "model": mok.get(k, (None,))[0],
+                                          "final": ok[k][0]} for k in ok})
+        return ok, notes
