@@ -376,3 +376,25 @@ class LocalCreativeInspector(CR.CreativeInspector):
         if sc + MARGIN <= best_other:
             return False, f"a competing creative matches the condition clearly better; {detail}"
         return None, f"no clear difference from the competing creative; {detail}"
+
+
+class FallbackInspector:
+    """Model inspector first; the local checker for any case the model path cannot serve
+    (no credentials, repeated errors), so a failed API never silently drops creative checks."""
+
+    def __init__(self, primary):
+        self.primary = primary
+        self.local = None
+        self.fallback_cases = []
+
+    def verdicts(self, ctx, rr, trace=None):
+        if not self.primary.disabled:
+            ok, notes = self.primary.verdicts(ctx, rr, trace)
+            if not self.primary.disabled:
+                return ok, notes
+        if not CR.enumerate_checks(ctx, rr):
+            return {}, {}
+        if self.local is None:
+            self.local = LocalCreativeInspector()
+        self.fallback_cases.append(ctx.req["case_id"])
+        return self.local.verdicts(ctx, rr, trace)

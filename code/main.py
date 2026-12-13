@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--no-llm", action="store_true", help="never call a model (creative checks run locally)")
     ap.add_argument("--creative", choices=["auto", "local", "api", "off"], default="auto",
                     help="creative checker: api = Claude vision, local = on-device Apple Vision + rules, "
-                         "auto = api when ANTHROPIC_API_KEY is set, else local")
+                         "auto = api when ANTHROPIC_API_KEY or MODEL_API_KEY is set, else local")
     ap.add_argument("--only", nargs="*", help="case ids to run")
     ap.add_argument("--out", help="output CSV path")
     args = ap.parse_args()
@@ -51,13 +51,15 @@ def main():
     creative = polisher = None
     mode = args.creative
     if mode == "auto":
-        mode = "api" if (os.environ.get("ANTHROPIC_API_KEY") and not args.no_llm) else "local"
+        has_key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("MODEL_API_KEY")
+        mode = "api" if (has_key and not args.no_llm) else "local"
     if mode == "api" and args.no_llm:
         mode = "local"
     if mode == "api":
         try:
-            from agent import creative as creative_mod
-            creative = creative_mod.CreativeInspector()
+            from agent import creative as creative_mod, creative_local, llm
+            creative = creative_local.FallbackInspector(creative_mod.CreativeInspector())
+            print(f"creative model: {llm.DEFAULT_MODEL} ({llm.provider_of(llm.DEFAULT_MODEL)})", file=sys.stderr)
         except Exception as e:
             print(f"[warn] API creative inspector unavailable ({e}); using local checker", file=sys.stderr)
             mode = "local"
@@ -81,6 +83,11 @@ def main():
             w.writerow([r["case_id"], compact(r["allocations_json"]), r["unallocated_budget_usd"],
                         compact(r["decision_metrics_json"]), compact(r["creative_recommendations_json"]),
                         compact(r["comparisons_json"]), compact(r["evidence_refs_json"]), r["rationale"]])
+    fb = getattr(creative, "fallback_cases", None)
+    if fb:
+        print(f"[warn] model creative path unavailable for {len(fb)} case(s); local checker used: "
+              f"{', '.join(fb[:10])}", file=sys.stderr)
+        mode = "api+local-fallback"
     if not args.samples and not args.only:
         from agent import llm
         llm.LEDGER.write_report(os.path.join(CODE_DIR, "evaluation", "usage_report.md"), n_requests=len(reqs),
